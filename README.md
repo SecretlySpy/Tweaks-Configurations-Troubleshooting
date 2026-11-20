@@ -17,8 +17,8 @@ Tweaks-Configurations-Troubleshooting/
 │   │   └── Windows/                               # Windows batch scripts, registry tweaks, and guides
 │   ├── Programming Related/                       # Developer tool troubleshooting & setups
 │   └── Softwares_Apps_Extensions Configurations/  # App profiles, adblock rules, browser flags, router setup
-├── knowledge-base/                                # FIELDNOTES Astro/Starlight static website
-│   ├── Project Guidelines/                        # FIELDNOTES architecture, QA & handover records
+├── knowledge-base/                                # Technical Resources Astro/Starlight static website
+│   ├── Project Guidelines/                        # Technical Resources architecture, QA & handover records
 │   ├── scripts/                                   # Read-only content ingestion & verification
 │   ├── src/                                       # Pages, components, styles & generated content data
 │   └── tests/                                     # Content, state, browser & accessibility checks
@@ -40,13 +40,13 @@ Tweaks-Configurations-Troubleshooting/
 | [`Setups/OS Environment/Android/`](Setups/OS%20Environment/Android/) | Xiaomi/MIUI package debloat list via ADB, and Termux framework installation procedures | `.txt` | ADB User 0 / Termux CLI |
 | [`Setups/Softwares_Apps_Extensions Configurations/`](Setups/Softwares_Apps_Extensions%20Configurations/) | Browser extensions, system tools (Process Lasso, Revo, W10Privacy, UniGetUI), adblock filters, browser flags, and Xiaomi AX6000 Wi-Fi 6 router setup | `.json`, `.ini`, `.cfg`, `.adg`, `.rupset`, `.csv`, `.png`, `.docx`, `.pdf` | User / App Import |
 | [`Setups/Programming Related/`](Setups/Programming%20Related/) | Developer environment, toolchain troubleshooting, and runtime setup reference guide | `.docx`, `.pdf` | Reference only |
-| [`knowledge-base/`](knowledge-base/) | FIELDNOTES static website, source manifest, migration pipeline, UI, automated checks, and project-specific handover records | Astro, TypeScript, CSS, JSON, Playwright | Build-time read only; no source commands are executed |
+| [`knowledge-base/`](knowledge-base/) | Technical Resources static website, source manifest, migration pipeline, UI, automated checks, and project-specific handover records | Astro, TypeScript, CSS, JSON, Playwright | Build-time read only; no source commands are executed |
 
 ---
 
-## FIELDNOTES Knowledge Base
+## Technical Resources Knowledge Base
 
-FIELDNOTES converts reviewed repository sources into searchable, web-native articles while retaining source paths, SHA-256 hashes, Git revisions, compatibility notes, and migration status. Potentially harmful or licensing-circumvention material is not published as operational copy; it remains represented in the audit manifest so coverage is explicit.
+Technical Resources converts reviewed repository sources into searchable, web-native articles while retaining source paths, SHA-256 hashes, Git revisions, compatibility notes, and migration status. Potentially harmful or licensing-circumvention material is not published as operational copy; it remains represented in the audit manifest so coverage is explicit.
 
 ```powershell
 # Enter the isolated website workspace.
@@ -59,7 +59,7 @@ npm ci
 npm test
 ```
 
-See the [FIELDNOTES README](knowledge-base/README.md) and [project records](knowledge-base/Project%20Guidelines/) for architecture, source migration, local development, verification evidence, deployment preparation, known limitations, and rollback guidance. GitHub Pages publication and original-source relocation are separately gated operations; the website build never executes the documented operating-system commands.
+See the [Technical Resources README](knowledge-base/README.md) and [project records](knowledge-base/Project%20Guidelines/) for architecture, source migration, local development, verification evidence, deployment preparation, known limitations, and rollback guidance. GitHub Pages publication and original-source relocation are separately gated operations; the website build never executes the documented operating-system commands.
 
 ---
 
