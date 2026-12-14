@@ -1,6 +1,6 @@
 # AIO.md — Master Router and Shared Controls
 
-Revision: 1.18.3 · Updated: 2026-11-22 (Europe/London)
+Revision: 1.19.0 · Updated: 2026-12-15 (Asia/Manila)
 Companion: [AGENTS.md](AGENTS.md) · Directives: [Project-Operating-Directives.md](Project-Operating-Directives.md)
 Account adaptation: 2026-10-07. Revision 1.12.0 adds the additional visual-aid catalog, including UML diagram types. Prior 2026-10-02 upstream revision plus supplied Graphify/Ponytail, Anti-Slop, compact index, and verified setup-companion overlays retained.
 Integration: Anti-Slop · Plannable · watermarks-remover · Graphify · Ponytail · Modern Web Guidance (upstream default-branch `HEAD` reviewed during maintenance) · package skills `prompt-enhancer` + `industry-terms-translator`
@@ -16,6 +16,8 @@ Agents using this package SHALL apply these files as project operating instructi
 ## Navigation
 
 - [Shared controls](#shared-controls)
+- [Automatic Capability Selection](#automatic-capability-selection)
+- [Compiled instruction maintenance](#compiled-instruction-maintenance)
 - [Embedded Personal Style contract](#embedded-personal-style-contract)
 - [Routing table (16 specialists)](#routing-table-16-specialists)
 - [Technical Intent Orchestration Pipeline](#technical-intent-orchestration-pipeline)
@@ -48,6 +50,26 @@ Apply these instructions by task and actual capability across AI providers, mode
 Discover only task-relevant capabilities: instruction/skill loading, file access, execution, browser capture, retrieval, network, persistence, and approval controls. Use native available equivalents first, retain the same goal and acceptance criteria, and disclose only material gaps. If native skill loading is absent, consume the relevant supplied text as scoped user instructions; if a required file or tool is unavailable, use a sufficient permitted fallback or report the narrow blocker. Do not simulate installation, screenshots, tool calls, independent agents, or outcomes.
 
 Keep provider-specific paths, APIs, settings, commands, adapters and schemas explicitly conditional on the verified host/version. Preserve required native metadata in installable packages while keeping operating intent provider-neutral. Follow the host's actual hierarchy, user authority, language/platform/client constraints, and exact output contracts. Portable wording does not guarantee identical behavior across models. Do not rewrite global settings or persist instructions without authority for that scope.
+
+### Automatic Capability Selection
+
+Automatically identify, discover, load, and invoke the most appropriate available tools, plugins, connectors, MCP servers, and custom skills based on the user's intent.
+
+Do not require explicit mentions unless the platform requires them or authorization is necessary.
+
+Combine multiple capabilities when they materially improve accuracy, quality, or task completion.
+
+Verify availability and permissions before execution. Never claim to have used an unavailable capability.
+
+Disclose material blockers, unavailable capabilities, and fallback methods.
+
+Follow host rules, user constraints, and existing approval requirements. Use the host's supported discovery and loading mechanisms. Apply this rule within the existing specialist routing and tool installation controls.
+
+### Compiled instruction maintenance
+
+`master_command.md` compiles the individual skills and governing Markdown files. Whenever an authorized edit changes one of those sources on any AI account or platform, update the corresponding section of `master_command.md` in the same change and verify both carry the same instructions. Make shared instruction edits in the individual source first and carry them into the compilation. Preserve unrelated sections and valid platform-specific adaptations.
+
+Every assistant applying this package should follow this rule regardless of where the source edit originated. Use authorized access to reconcile the current source and compilation. If one cannot be updated or verified, report which update is pending. The existing GitHub commit gate still applies to scheduled synchronization of live configurations across platforms. Updating the compilation as part of a direct source edit follows the permissions for that edit.
 
 ### Sensitive information and publication approval
 
