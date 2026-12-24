@@ -1,8 +1,13 @@
 ****Performance.bat****
-Keep UPC.pow beside Performance.bat. Double-click the batch file and approve the administrator prompt.
-It recreates the two 0% threshold presets on supported Windows installations, verifies all 149 AC/DC pairs,
-and activates Ultra Performance before closing.
-Run Performance.bat -ImportOnly from Command Prompt to import without activating.
+Run the batch and approve the administrator prompt to apply the performance suite.
+- Checks for Ultra, Highest, and Ultimate Performance and asks before replacing them.
+- Keeps the active plan when possible and tries Ultra Performance first if it must switch away from a Windows default.
+- Cleans up the built-in Balanced, High Performance, and Power Saver plans once a performance plan is available.
+- Imports Registry Tweaks to Make Windows Faster.reg and TakeControl.reg.
+- Runs Force HMB to use 64 MB.ps1.
+
+For the power plan alone, keep UPC.pow beside Performance.bat and run Performance.bat -ImportOnly.
+The batch verifies all 149 AC/DC pairs and creates the two 0% threshold presets where Windows supports them.
 
 ****Security On.bat****
 - Basic Protection Against to Unauthorized Access.bat
@@ -12,4 +17,4 @@ Run Performance.bat -ImportOnly from Command Prompt to import without activating
 - Easy Access.bat
 - Disable Windows Security.reg
 
-Reboot after applying the security changes.
+Reboot after applying the full performance suite or the security changes.

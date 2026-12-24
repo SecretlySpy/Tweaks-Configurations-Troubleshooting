@@ -57,7 +57,7 @@ Executable files with direct OS side effects. Require elevated Administrator pri
 | `Basic Protection Against to Unauthorized Access.bat` | Vista+ full; XP partial | Version-adaptive: `netsh advfirewall` on Vista+, legacy `netsh firewall` on XP; skips unsupported audit policies | Partial (Security Off / Easy Access reverses sections) |
 | `Compact Windows.bat` | Windows 10 (1709+) / 11 | OS guard: cleanly exits below Windows 10 | **Yes — `Uncompact Windows.bat`** |
 | `Uncompact Windows.bat` | Windows 10 (1709+) / 11 | OS guard: cleanly exits below Windows 10 | Reverses `Compact Windows.bat` |
-| `Performance.bat` | Windows 10 / 11 | Imports and verifies `UPC.pow`. Threshold presets depend on Windows support. | Select the previous power plan to switch back. |
+| `Performance.bat` | Windows 10 (2004+) / 11 | Restores the Windows version guard and checks plans before replacement or cleanup. | Partial (`Restore Windows Services…` and `TakeControl (Revert).reg`) |
 | `Security On.bat` | Windows 10 (1709+) / 11 | OS guard: cleanly exits below Windows 10 | Yes — `Security Off.bat` |
 | `Security Off.bat` | Vista+ / 8+ | Document-and-warn only; lowers protection | Yes — `Security On.bat` |
 | `Easy Access.bat` | Vista+ / 8+ | Document-and-warn only; enables SMBv1 | Yes — `Basic Protection…bat` |
@@ -114,9 +114,10 @@ Executable files with direct OS side effects. Require elevated Administrator pri
   - **Behavior:** Elevates $\rightarrow$ checks Windows 10+ guard $\rightarrow$ applies registry policies $\rightarrow$ imports hardening registry pack $\rightarrow$ calls firewall script.
 
 - **`Performance.bat`**
-  - Double-click to import and activate Ultra Performance, or pass `-ImportOnly` to keep the current plan active.
-  - Requires Windows PowerShell, `powercfg.exe`, administrator privileges, and `UPC.pow` next to the launcher.
-  - The embedded importer provisions the two 0% class 1 threshold presets where supported and verifies all 149 AC/DC pairs before activation.
+  - Applies the device, TCP, registry, BCD, NVMe HMB, and TRIM tweaks.
+  - Checks for Ultra, Highest, and Ultimate Performance plans. Replacement requires confirmation. Cleanup targets the Windows Balanced, High Performance, and Power Saver GUIDs.
+  - Keeps the active plan when possible. When switching from a Windows default, it tries Ultra, Highest, then Ultimate Performance.
+  - The embedded importer verifies all 149 AC/DC pairs and restores both 0% class 1 threshold presets where supported. Pass `-ImportOnly` to stage just Ultra Performance.
 
 - **`TakeControl.reg` & `TakeControl (Revert).reg`**
   - **Purpose:** `TakeControl.reg` unlocks hidden power settings (~104 GUIDs), disables telemetry, adds "Acquire Admin Ownership" context menu verbs (`takeown` + `icacls`), and restores Windows Update automatic download policies. `TakeControl (Revert).reg` cleans up ownership context entries, re-enables telemetry defaults, and re-hides all unlocked power option GUIDs.
@@ -256,7 +257,7 @@ graph TD
 
 - **Architecture** Categorized document and configuration store. Windows launchers depend on the files listed below.
 - **Call Chains (Windows):**
-  - `Performance.bat` runs its embedded importer and reads the adjacent `UPC.pow`.
+  - `Performance.bat` runs its embedded power-plan importer, imports `Registry Tweaks to Make Windows Faster.reg` and `TakeControl.reg`, and invokes `Force HMB to use 64 MB.ps1`.
   - `Security On.bat` $\rightarrow$ calls `Basic Protection Against to Unauthorized Access.bat` $\rightarrow$ imports `Enable Windows Security.reg`.
   - `Security Off.bat` $\rightarrow$ calls `Easy Access.bat` $\rightarrow$ imports `Disable Windows Security.reg`.
 - **Data Flow:** Strictly unidirectional and operator-mediated: File $\rightarrow$ (manual operator execution / import) $\rightarrow$ OS / Application state. No telemetry returns to the repository.

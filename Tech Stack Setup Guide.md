@@ -159,16 +159,19 @@ sudo apt update
 All Windows executable scripts are located in:
 [`Setups/OS Environment/Windows/Tweaks for Windows/`](Setups/OS%20Environment/Windows/Tweaks%20for%20Windows/)
 
-#### A. Import Ultra Performance (`Performance.bat`)
+#### A. Performance tuning (`Performance.bat`)
 
-Keep `Performance.bat` and `UPC.pow` in the same folder. Double-click the batch file and approve the Windows administrator prompt. It sets up the two 0% threshold presets on supported Windows installations, verifies all 149 AC/DC pairs, and activates Ultra Performance before closing.
+Double-click the batch file and approve the administrator prompt. The batch applies the device, network, boot, registry, NVMe HMB, and TRIM tweaks. Keep the companion files in the same folder.
 
-To import the plan without activating it, run `Performance.bat -ImportOnly` from Command Prompt in that folder.
+When an Ultra, Highest, or Ultimate Performance plan already exists, the batch asks before replacing it. It verifies each new plan before deleting any replaced copies. It keeps the active plan when possible and tries Ultra, Highest, then Ultimate Performance if it needs to switch away from a Windows default. The cleanup removes the built-in Balanced, High Performance, and Power Saver plans by GUID once a performance plan is available and the active plan is safe.
+
+To import Ultra Performance alone, run `Performance.bat -ImportOnly` from Command Prompt. It recreates the two 0% threshold presets where supported and verifies all 149 AC/DC pairs. You can then select the imported plan in Power Options.
 
 To verify Host Memory Buffer status on NVMe SSDs separately, run:
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File "Setups\OS Environment\Windows\Tweaks for Windows\HMB Configuration Verification.ps1"
-  ```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "Setups\OS Environment\Windows\Tweaks for Windows\HMB Configuration Verification.ps1"
+```
 
 #### B. Storage Footprint Compression (`Compact Windows.bat`)
 - **What it does:** Applies Windows CompactOS compression and compresses key application folders using the NTFS LZX compression algorithm.
