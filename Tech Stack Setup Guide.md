@@ -159,15 +159,13 @@ sudo apt update
 All Windows executable scripts are located in:
 [`Setups/OS Environment/Windows/Tweaks for Windows/`](Setups/OS%20Environment/Windows/Tweaks%20for%20Windows/)
 
-#### A. Comprehensive Performance Tuning (`Performance.bat`)
-- **What it does:** Configures device sleep policies, disables DPTF, adjusts TCP chimney and autotuning, imports power schemes, optimizes BCD timers, merges registry speed tweaks, imports power settings GUIDs, and executes HMB allocation.
-- **Execution:**
-  Right-click `Performance.bat` $\rightarrow$ select **Run as administrator** (or double-click; the script will prompt for UAC elevation).
-- **Power Schemes:** The folder contains pre-configured power plan exports (`UPC.pow` and `HPC.pow`). You can also import them manually:
-  ```cmd
-  powercfg -import "Setups\OS Environment\Windows\Tweaks for Windows\UPC.pow"
-  ```
-- **HMB Verification:** To verify Host Memory Buffer status on NVMe SSDs, run:
+#### A. Import Ultra Performance (`Performance.bat`)
+
+Keep `Performance.bat` and `UPC.pow` in the same folder. Double-click the batch file and approve the Windows administrator prompt. It sets up the two 0% threshold presets on supported Windows installations, verifies all 149 AC/DC pairs, and activates Ultra Performance before closing.
+
+To import the plan without activating it, run `Performance.bat -ImportOnly` from Command Prompt in that folder.
+
+To verify Host Memory Buffer status on NVMe SSDs separately, run:
   ```powershell
   powershell -ExecutionPolicy Bypass -File "Setups\OS Environment\Windows\Tweaks for Windows\HMB Configuration Verification.ps1"
   ```

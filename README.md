@@ -125,10 +125,7 @@ flowchart TD
 ```mermaid
 graph LR
     subgraph Windows Tweaks Call Hierarchy
-        Perf["Performance.bat"] --> RegFaster["Registry Tweaks to Make Windows Faster.reg"]
-        Perf --> TakeCtrl["TakeControl.reg"]
-        Perf --> ForceHMB["Force HMB to use 64 MB.ps1"]
-        Perf --> PowerPlan["Import UPC.pow / HPC.pow"]
+        Perf["Performance.bat"] --> PowerPlan["Import and activate UPC.pow"]
 
         SecOn["Security On.bat"] --> BasicProt["Basic Protection Against to Unauthorized Access.bat"]
         SecOn --> EnSecReg["Enable Windows Security.reg"]

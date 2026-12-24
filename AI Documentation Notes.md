@@ -57,7 +57,7 @@ Executable files with direct OS side effects. Require elevated Administrator pri
 | `Basic Protection Against to Unauthorized Access.bat` | Vista+ full; XP partial | Version-adaptive: `netsh advfirewall` on Vista+, legacy `netsh firewall` on XP; skips unsupported audit policies | Partial (Security Off / Easy Access reverses sections) |
 | `Compact Windows.bat` | Windows 10 (1709+) / 11 | OS guard: cleanly exits below Windows 10 | **Yes — `Uncompact Windows.bat`** |
 | `Uncompact Windows.bat` | Windows 10 (1709+) / 11 | OS guard: cleanly exits below Windows 10 | Reverses `Compact Windows.bat` |
-| `Performance.bat` | Windows 10 (2004+) / 11 | OS guard: cleanly exits below Windows 10 | Partial (`Restore Windows Services…` + `TakeControl (Revert).reg`) |
+| `Performance.bat` | Windows 10 / 11 | Imports and verifies `UPC.pow`. Threshold presets depend on Windows support. | Select the previous power plan to switch back. |
 | `Security On.bat` | Windows 10 (1709+) / 11 | OS guard: cleanly exits below Windows 10 | Yes — `Security Off.bat` |
 | `Security Off.bat` | Vista+ / 8+ | Document-and-warn only; lowers protection | Yes — `Security On.bat` |
 | `Easy Access.bat` | Vista+ / 8+ | Document-and-warn only; enables SMBv1 | Yes — `Basic Protection…bat` |
@@ -114,11 +114,9 @@ Executable files with direct OS side effects. Require elevated Administrator pri
   - **Behavior:** Elevates $\rightarrow$ checks Windows 10+ guard $\rightarrow$ applies registry policies $\rightarrow$ imports hardening registry pack $\rightarrow$ calls firewall script.
 
 - **`Performance.bat`**
-  - **Purpose:** Latency reduction and throughput tuning: disables device sleep states, disables DPTF, configures TCP autotuning, imports power plans (`UPC.pow`/`HPC.pow`), disables dynamic tick/synthetic timers (`bcdedit`), imports registry tweaks, and executes HMB allocation.
-  - **Inputs:** None.
-  - **Outputs:** CIM/WMI device power management mutations, driver state changes (`pnputil`), BCD parameters, power scheme GUID imports, and registry modifications.
-  - **Dependencies:** PowerShell, `pnputil.exe`, `powercfg.exe`, `bcdedit.exe`, `reg.exe`, Administrator privileges, Windows 10 (2004+).
-  - **Behavior:** Standardized elevation $\rightarrow$ OS guard $\rightarrow$ tunes power and TCP $\rightarrow$ imports power schemes $\rightarrow$ imports `TakeControl.reg` and `Registry Tweaks to Make Windows Faster.reg` $\rightarrow$ executes `Force HMB to use 64 MB.ps1`.
+  - Double-click to import and activate Ultra Performance, or pass `-ImportOnly` to keep the current plan active.
+  - Requires Windows PowerShell, `powercfg.exe`, administrator privileges, and `UPC.pow` next to the launcher.
+  - The embedded importer provisions the two 0% class 1 threshold presets where supported and verifies all 149 AC/DC pairs before activation.
 
 - **`TakeControl.reg` & `TakeControl (Revert).reg`**
   - **Purpose:** `TakeControl.reg` unlocks hidden power settings (~104 GUIDs), disables telemetry, adds "Acquire Admin Ownership" context menu verbs (`takeown` + `icacls`), and restores Windows Update automatic download policies. `TakeControl (Revert).reg` cleans up ownership context entries, re-enables telemetry defaults, and re-hides all unlocked power option GUIDs.
@@ -256,9 +254,9 @@ graph TD
 
 ## 6. Systemic Operational Mechanics
 
-- **Architecture:** Categorized document and configuration store. Zero runtime dependencies between modules, except explicit Windows script invocation chains (`Performance.bat` and `Security On.bat`).
+- **Architecture** Categorized document and configuration store. Windows launchers depend on the files listed below.
 - **Call Chains (Windows):**
-  - `Performance.bat` $\rightarrow$ imports `Registry Tweaks to Make Windows Faster.reg` $\rightarrow$ imports `TakeControl.reg` $\rightarrow$ imports `UPC.pow` / `HPC.pow` $\rightarrow$ invokes `Force HMB to use 64 MB.ps1`.
+  - `Performance.bat` runs its embedded importer and reads the adjacent `UPC.pow`.
   - `Security On.bat` $\rightarrow$ calls `Basic Protection Against to Unauthorized Access.bat` $\rightarrow$ imports `Enable Windows Security.reg`.
   - `Security Off.bat` $\rightarrow$ calls `Easy Access.bat` $\rightarrow$ imports `Disable Windows Security.reg`.
 - **Data Flow:** Strictly unidirectional and operator-mediated: File $\rightarrow$ (manual operator execution / import) $\rightarrow$ OS / Application state. No telemetry returns to the repository.
