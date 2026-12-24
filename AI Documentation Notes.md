@@ -115,8 +115,8 @@ Executable files with direct OS side effects. Require elevated Administrator pri
 
 - **`Performance.bat`**
   - Applies device, TCP, registry, BCD, NVMe HMB, and TRIM tweaks where those features exist. Intel DPTF targets matched device instance IDs.
-  - Checks for Ultra, Highest, and Ultimate Performance plans. Replacement requires confirmation. It can restore a missing Ultimate Performance plan from the native Windows template. Cleanup targets the Windows Balanced, High Performance, and Power Saver GUIDs.
-  - Keeps the active plan when possible. When switching from a Windows default, it tries Ultra, Highest, then Ultimate Performance.
+  - Checks for Ultra and Highest Performance and asks before replacing either. A separate prompt offers the built-in Ultimate Performance plan, with No as the default. Cleanup targets the Windows Balanced, High Performance, and Power Saver GUIDs.
+  - Keeps the active plan when possible. When switching from a Windows default, it tries Ultra, Highest, then an opted-in Ultimate Performance plan.
   - The embedded importer verifies all 149 AC/DC pairs and restores both 0% class 1 threshold presets where supported. Pass `-ImportOnly` to stage just Ultra Performance.
 
 - **`TakeControl.reg` & `TakeControl (Revert).reg`**
