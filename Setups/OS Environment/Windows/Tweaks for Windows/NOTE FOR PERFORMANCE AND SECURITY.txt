@@ -1,10 +1,8 @@
-Use bat file to automatically add those reg file and run script at once!
-
-
 ****Performance.bat****
-- Registry Tweaks to Make Windows Faster.reg
-- TakeControl.reg
-- Force HMB to use 64 MB.ps1
+Keep UPC.pow beside Performance.bat. Double-click the batch file and approve the administrator prompt.
+It recreates the two 0% threshold presets on supported Windows installations, verifies all 149 AC/DC pairs,
+and activates Ultra Performance before closing.
+Run Performance.bat -ImportOnly from Command Prompt to import without activating.
 
 ****Security On.bat****
 - Basic Protection Against to Unauthorized Access.bat
@@ -14,4 +12,4 @@ Use bat file to automatically add those reg file and run script at once!
 - Easy Access.bat
 - Disable Windows Security.reg
 
-Reboot once done.
+Reboot after applying the security changes.
