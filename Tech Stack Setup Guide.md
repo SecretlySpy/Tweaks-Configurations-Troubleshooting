@@ -161,9 +161,13 @@ All Windows executable scripts are located in:
 
 #### A. Performance tuning (`Performance.bat`)
 
-Double-click the batch file and approve the administrator prompt. The batch applies the device, network, boot, registry, NVMe HMB, and TRIM tweaks. Keep the companion files in the same folder.
+Double-click the batch file from an administrator account and approve the Windows prompt if shown. Keep the companion files in the same folder.
 
-When an Ultra, Highest, or Ultimate Performance plan already exists, the batch asks before replacing it. It verifies each new plan before deleting any replaced copies. It keeps the active plan when possible and tries Ultra, Highest, then Ultimate Performance if it needs to switch away from a Windows default. The cleanup removes the built-in Balanced, High Performance, and Power Saver plans by GUID once a performance plan is available and the active plan is safe.
+On Windows 10 and 11, the batch runs the full device, network, boot, registry, power-plan, NVMe HMB, and TRIM workflow. On Windows XP through 8.1, it applies the supported desktop and service settings and checks for network, boot, TRIM, and device-management features before using them. Ultra Performance import requires Windows 10 or 11 and Windows PowerShell 5.
+
+The Intel DPTF module targets only the listed Intel device IDs. Unsupported features, including TCP Chimney on newer Windows builds, are reported as skipped. The Explorer PowerShell menu entries in TakeControl apply to the current user.
+
+When an Ultra, Highest, or Ultimate Performance plan already exists, the batch asks before replacing it. It verifies each new plan before deleting any replaced copies. If Ultimate Performance is missing, the batch can restore that plan from the Windows default store when the template is present. It keeps the active plan when possible and tries Ultra, Highest, then Ultimate Performance if it needs to switch away from a Windows default. The cleanup removes the built-in Balanced, High Performance, and Power Saver plans by GUID once a performance plan is available and the active plan is safe.
 
 To import Ultra Performance alone, run `Performance.bat -ImportOnly` from Command Prompt. It recreates the two 0% threshold presets where supported and verifies all 149 AC/DC pairs. You can then select the imported plan in Power Options.
 

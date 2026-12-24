@@ -14,6 +14,8 @@ if /i "%~1"=="-ImportOnly" set "_SPP_IMPORT_ONLY=-ImportOnly"
 set "_SPP_POWERSHELL=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 net session >nul 2>&1
 if %errorlevel% equ 0 goto :gotAdmin
+fsutil dirty query %SystemDrive% >nul 2>&1
+if not errorlevel 1 goto :gotAdmin
 if exist "%_SPP_POWERSHELL%" (
     "%_SPP_POWERSHELL%" -NoProfile -NonInteractive -Command "if (([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { exit 0 }; exit 1"
     if not errorlevel 1 goto :gotAdmin
@@ -31,166 +33,317 @@ if exist "%_SPP_POWERSHELL%" (
 exit /b %errorlevel%
 
 :gotAdmin
-if defined _SPP_IMPORT_ONLY goto :importOnly
 cd /d "%~dp0"
-
-:: ===========================================================================
-:: Windows 10+ guard
-:: This script relies on features that do not exist before Windows 10:
-:: `pnputil /disable-device` (10 2004+), the Ultimate Performance power scheme
-:: (10 1803+), Modern Standby / PlatformAoAcOverride, and StorPort HMB tuning.
-:: Refuse cleanly on older Windows instead of emitting a cascade of errors.
-:: ===========================================================================
+if errorlevel 1 exit /b 1
 set "_maj=0"
+set "_min=0"
+set "_v="
 for /f "tokens=2 delims=[]" %%i in ('ver') do set "_v=%%i"
-for /f "tokens=2 delims=. " %%a in ("%_v%") do set "_maj=%%a"
-if %_maj% LSS 10 (
-    echo.
-    echo   This performance script requires Windows 10 or later.
-    echo   Detected major version %_maj%. No changes have been made.
-    echo.
-    pause
+for /f "tokens=2,3 delims=. " %%a in ("%_v%") do (
+    set "_maj=%%a"
+    set "_min=%%b"
+)
+if %_maj% LSS 5 (
+    echo Windows XP or later is required.
     exit /b 1
 )
 
-:: ============================================================
-:: Disable all Device Manager power management.
-:: Try the modern CIM cmdlet first; fall back to WMI (Get-WmiObject)
-:: if CIM is unavailable for any reason.
-:: ============================================================
-echo [*] Disabling Device Manager power management...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "try { Get-CimInstance -ClassName MSPower_DeviceEnable -Namespace root/WMI -ErrorAction Stop | Set-CimInstance -Property @{Enable=$false} } catch { Get-WmiObject -Class MSPower_DeviceEnable -Namespace root/WMI | ForEach-Object { $_.Enable = $false; $_.Put() | Out-Null } }"
+set "_SPP_MODERN_PS="
+if %_maj% GEQ 6 if exist "%_SPP_POWERSHELL%" (
+    "%_SPP_POWERSHELL%" -NoProfile -NonInteractive -Command "if ($PSVersionTable.PSVersion.Major -lt 5) { exit 1 }"
+    if not errorlevel 1 set "_SPP_MODERN_PS=1"
+)
+if defined _SPP_IMPORT_ONLY goto :importOnly
 
-:: ============================================================
-:: Disable the Intel Dynamic Platform and Thermal Framework (DPTF).
-:: Errors are suppressed: not every device ID exists on every machine.
-:: ============================================================
-echo [*] Disabling Intel DPTF devices (absent IDs are skipped)...
-PNPUTIL /disable-device /deviceid "*INT3400" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INT3402" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INT3403" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INT3404" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INT3407" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INT3409" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INTC1040" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INTC1041" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INTC1043" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INTC1044" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INTC1045" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INTC1046" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INTC10A0" >nul 2>&1
-PNPUTIL /disable-device /deviceid "*INTC10A1" >nul 2>&1
-PNPUTIL /disable-device /deviceid "PCI\VEN_8086&DEV_1603&CC_1180" >nul 2>&1
-PNPUTIL /disable-device /deviceid "PCI\VEN_8086&DEV_1903&CC_1180" >nul 2>&1
-PNPUTIL /disable-device /deviceid "PCI\VEN_8086&DEV_461D&CC_1180" >nul 2>&1
-PNPUTIL /disable-device /deviceid "PCI\VEN_8086&DEV_8A03&CC_1180" >nul 2>&1
-PNPUTIL /disable-device /deviceid "PCI\VEN_8086&DEV_9A03&CC_1180" >nul 2>&1
-PNPUTIL /disable-device /deviceid "PCI\VEN_8086&DEV_9C24&CC_1180" >nul 2>&1
-PNPUTIL /disable-device /deviceid "PCI\VEN_8086&DEV_A131&CC_1180" >nul 2>&1
-PNPUTIL /disable-device /deviceid "PCI\VEN_8086&DEV_A71D&CC_1180" >nul 2>&1
-
-:: ============================================================
-:: Disable telemetry (DiagTrack) service.
-:: ============================================================
-echo [*] Disabling telemetry (DiagTrack) service...
-sc config DiagTrack start= disabled >nul 2>&1
-sc stop DiagTrack >nul 2>&1
-
-:: ============================================================
-:: Optimize the TCP/IP stack.
-:: ============================================================
-echo [*] Applying network optimizations...
-netsh int tcp set global chimney=enabled >nul 2>&1
-netsh int tcp set heuristics disabled >nul 2>&1
-netsh int tcp set global autotuninglevel=normal >nul 2>&1
-netsh int tcp set global rss=enabled >nul 2>&1
-netsh int tcp set global rsc=enabled >nul 2>&1
-netsh int tcp set global ecncapability=enabled >nul 2>&1
-netsh int tcp set supplemental custom congestionprovider=ctcp >nul 2>&1
-reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Psched" /v NonBestEffortLimit /t REG_DWORD /d 0 /f >nul 2>&1
-
-:: ============================================================
-:: Install or replace power plans, then remove Windows defaults.
-:: The PowerShell section at the end of this file handles GUIDs,
-:: confirmation, active-plan switching and verification.
-:: ============================================================
-echo [*] Checking installed power plans...
-call :runPowerPlans
-if errorlevel 1 echo WARNING: Some power plan changes could not be completed. Review the messages above.
-
-:: ============================================================
-:: Remove the High Precision Event Timer (HPET) / dynamic tick.
-:: ============================================================
-echo [*] Adjusting platform timers (HPET / dynamic tick)...
-bcdedit /deletevalue useplatformclock >nul 2>&1
-bcdedit /set disabledynamictick yes >nul 2>&1
-
-:: ============================================================
-:: Disable Modern Standby (AoAc).
-:: ============================================================
-echo [*] Disabling Modern Standby...
-reg add "HKLM\System\CurrentControlSet\Control\Power" /v PlatformAoAcOverride /t REG_DWORD /d 0 /f >nul 2>&1
-
-:: ============================================================
-:: Restore the classic (Windows 10) context menu on Windows 11.
-:: ============================================================
-echo [*] Setting classic context menu...
-reg add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /f /ve >nul 2>&1
-
-:: ============================================================
-:: Ensure AVX is enabled (clear xsavedisable).
-:: ============================================================
-echo [*] Ensuring AVX is enabled...
-bcdedit /set xsavedisable 0 >nul 2>&1
+call :devicePower
+call :dptf
+call :telemetry
+call :network
+call :powerPlans
+call :boot
+call :platform
 
 echo.
-echo Press any key to import the registry tweak packs...
+echo Press any key to apply the registry tweaks...
 pause
+call :registryPacks
+call :hmb
+call :trim
 
-:: ============================================================
-:: Import registry tweak packs (relative to this script's folder).
-:: ============================================================
+echo.
+echo ============================================================
+echo Performance tweak run finished. Review any SKIP or WARNING messages.
+echo Restart Windows for settings that require it to take effect.
+echo ============================================================
+echo.
+pause
+exit /b 0
+
+:devicePower
+echo [*] Disabling Device Manager power management...
+if defined _SPP_MODERN_PS (
+    "%_SPP_POWERSHELL%" -NoProfile -Command "try { Get-CimInstance -ClassName MSPower_DeviceEnable -Namespace root/WMI -ErrorAction Stop | Set-CimInstance -Property @{Enable=$false} -ErrorAction Stop } catch { Get-WmiObject -Class MSPower_DeviceEnable -Namespace root/WMI -ErrorAction Stop | ForEach-Object { $_.Enable = $false; $_.Put() | Out-Null } }"
+    if errorlevel 1 echo [WARNING] Windows could not update Device Manager power management.
+    exit /b
+)
+if exist "%SystemRoot%\System32\wbem\wmic.exe" (
+    "%SystemRoot%\System32\wbem\wmic.exe" /namespace:\\root\wmi path MSPower_DeviceEnable set Enable=FALSE
+    if errorlevel 1 echo [WARNING] WMI could not update Device Manager power management.
+    exit /b
+)
+if exist "%_SPP_POWERSHELL%" (
+    "%_SPP_POWERSHELL%" -NoProfile -Command "$ErrorActionPreference = 'Stop'; Get-WmiObject -Class MSPower_DeviceEnable -Namespace root/WMI | ForEach-Object { $_.Enable = $false; $_.Put() | Out-Null }"
+    if errorlevel 1 echo [WARNING] Windows could not update Device Manager power management.
+    exit /b
+)
+echo [SKIP] Device power management requires Windows PowerShell or WMIC.
+exit /b
+
+:dptf
+if %_maj% LSS 10 goto :skipDptf
+if not defined _SPP_MODERN_PS goto :skipDptf
+call :runEmbedded -Dptf
+if errorlevel 1 echo [WARNING] Some targeted Intel DPTF devices could not be disabled.
+exit /b
+
+:skipDptf
+echo [SKIP] Intel DPTF device control requires Windows 10 or later and Windows PowerShell 5.
+exit /b
+
+:telemetry
+sc query DiagTrack >nul 2>&1
+if errorlevel 1 (
+    echo [SKIP] DiagTrack is not installed.
+    exit /b
+)
+echo [*] Disabling telemetry (DiagTrack) service...
+sc config DiagTrack start= disabled >nul
+if errorlevel 1 echo [WARNING] Could not disable the DiagTrack service.
+sc query DiagTrack | findstr /i /c:"STOPPED" >nul
+if errorlevel 1 sc stop DiagTrack >nul
+exit /b
+
+:network
+echo [*] Applying network optimizations...
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Psched" /v NonBestEffortLimit /t REG_DWORD /d 0 /f >nul
+netsh int tcp show global >nul 2>&1
+if errorlevel 1 (
+    echo [SKIP] This Windows TCP stack has no global autotuning or offload controls.
+    exit /b
+)
+netsh int tcp set global help 2>&1 | findstr /i /c:"chimney" >nul
+if not errorlevel 1 (
+    netsh int tcp set global chimney=enabled >nul
+    if errorlevel 1 echo [WARNING] The TCP stack rejected Chimney Offload.
+) else (
+    echo [SKIP] TCP Chimney Offload is unavailable. Supported TCP tweaks continue.
+)
+netsh int tcp set global help 2>&1 | findstr /i /c:"autotuninglevel=" >nul
+if not errorlevel 1 netsh int tcp set global autotuninglevel=normal >nul
+netsh int tcp set global help 2>&1 | findstr /i /c:"rss=" >nul
+if not errorlevel 1 netsh int tcp set global rss=enabled >nul
+netsh int tcp set global help 2>&1 | findstr /i /c:"rsc=" >nul
+if not errorlevel 1 netsh int tcp set global rsc=enabled >nul
+netsh int tcp set global help 2>&1 | findstr /i /c:"ecncapability=" >nul
+if not errorlevel 1 netsh int tcp set global ecncapability=enabled >nul
+netsh int tcp show heuristics >nul 2>&1
+if not errorlevel 1 netsh int tcp set heuristics disabled >nul
+netsh int tcp set supplemental custom congestionprovider=ctcp >nul 2>&1
+if errorlevel 1 (
+    netsh int tcp set global congestionprovider=ctcp >nul 2>&1
+    if errorlevel 1 echo [SKIP] This TCP stack does not accept the CTCP setting.
+)
+exit /b
+
+:powerPlans
+if %_maj% LSS 10 goto :skipPowerPlans
+if not defined _SPP_MODERN_PS goto :skipPowerPlans
+echo [*] Checking installed power plans...
+call :runEmbedded
+if errorlevel 1 echo [WARNING] Some power plan changes could not be completed. Review the messages above.
+exit /b
+
+:skipPowerPlans
+echo [SKIP] The modern power plans require Windows 10 or later and Windows PowerShell 5.
+exit /b
+
+:boot
+if %_maj% LSS 6 goto :skipBoot
+if not exist "%SystemRoot%\System32\bcdedit.exe" goto :skipBoot
+echo [*] Adjusting platform timers and AVX boot options...
+bcdedit /enum ACTIVE | findstr /i /c:"useplatformclock" >nul
+if not errorlevel 1 bcdedit /deletevalue useplatformclock >nul
+if %_maj% GEQ 10 goto :applyDynamicTick
+if %_min% GEQ 2 goto :applyDynamicTick
+goto :applyXsave
+
+:skipBoot
+echo [SKIP] Boot Configuration Data is unavailable on this Windows version.
+exit /b
+
+:applyDynamicTick
+bcdedit /set disabledynamictick yes >nul
+if errorlevel 1 echo [WARNING] Could not set disabledynamictick.
+
+:applyXsave
+if %_maj% EQU 6 if %_min% LSS 1 exit /b
+bcdedit /set xsavedisable 0 >nul
+if errorlevel 1 echo [WARNING] Could not set xsavedisable.
+exit /b
+
+:platform
+if %_maj% LSS 10 (
+    echo [SKIP] The Modern Standby override and Windows 11 context-menu setting require newer Windows.
+    exit /b
+)
+echo [*] Disabling Modern Standby and setting the classic context menu...
+reg add "HKLM\System\CurrentControlSet\Control\Power" /v PlatformAoAcOverride /t REG_DWORD /d 0 /f >nul
+reg add "HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" /f /ve >nul
+exit /b
+
+:registryPacks
+if %_maj% LSS 10 goto :legacyRegistry
 echo [*] Importing "Registry Tweaks to Make Windows Faster.reg"...
-regedit /s "%~dp0Registry Tweaks to Make Windows Faster.reg"
+reg import "%~dp0Registry Tweaks to Make Windows Faster.reg"
+if errorlevel 1 echo [WARNING] Windows reported an error importing the performance registry pack.
 echo [*] Importing "TakeControl.reg"...
-regedit /s "%~dp0TakeControl.reg"
+reg import "%~dp0TakeControl.reg"
+if errorlevel 1 echo [WARNING] Windows reported an error importing TakeControl.reg.
+exit /b
 
-:: ============================================================
-:: Apply the NVMe Host Memory Buffer tweak. We are already elevated,
-:: so call the PowerShell script directly (no second RunAs prompt).
-:: ============================================================
+:legacyRegistry
+echo [*] Applying desktop and service settings for older Windows...
+reg add "HKCR\AllFilesystemObjects\shellex\ContextMenuHandlers\Copy To" /ve /d "{C2FBB630-2971-11D1-A18C-00C04FD75D13}" /f >nul
+reg add "HKCR\AllFilesystemObjects\shellex\ContextMenuHandlers\Move To" /ve /d "{C2FBB631-2971-11D1-A18C-00C04FD75D13}" /f >nul
+for %%i in ("AutoEndTasks=1" "HungAppTimeout=1000" "MenuShowDelay=6" "WaitToKillAppTimeout=2000" "LowLevelHooksTimeout=1000") do (
+    for /f "tokens=1,2 delims==" %%a in ("%%~i") do reg add "HKCU\Control Panel\Desktop" /v "%%a" /d "%%b" /f >nul
+)
+reg add "HKCU\Control Panel\Mouse" /v MouseHoverTime /d 8 /f >nul
+for %%i in (NoLowDiskSpaceChecks LinkResolveIgnoreLinkInfo NoResolveSearch NoResolveTrack NoInternetOpenWith) do (
+    reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v %%i /t REG_DWORD /d 1 /f >nul
+)
+reg add "HKLM\SYSTEM\CurrentControlSet\Control" /v WaitToKillServiceTimeout /d 2000 /f >nul
+echo [SKIP] Windows 10 and 11 registry sections were skipped on this older release.
+exit /b
+
+:hmb
+if %_maj% LSS 10 (
+    echo [SKIP] This NVMe Host Memory Buffer tweak requires Windows 10 or later.
+    exit /b
+)
+if not defined _SPP_MODERN_PS (
+    echo [SKIP] The NVMe Host Memory Buffer script requires Windows PowerShell 5.
+    exit /b
+)
 if exist "%~dp0Force HMB to use 64 MB.ps1" (
     echo [*] Applying "Force HMB to use 64 MB.ps1"...
     powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Force HMB to use 64 MB.ps1"
+    if errorlevel 1 echo [WARNING] The NVMe Host Memory Buffer script failed.
 ) else (
-    echo WARNING: "Force HMB to use 64 MB.ps1" not found. Skipping.
+    echo [WARNING] "Force HMB to use 64 MB.ps1" not found.
 )
+exit /b
 
-:: Re-enable TRIM notifications (undo any prior DisableDeleteNotify=1).
-fsutil behavior set DisableDeleteNotify 0 >nul 2>&1
-
-echo.
-echo ============================================================
-echo Performance tweaks have been applied.
-echo Please restart your computer for all changes to take effect.
-echo ============================================================
-echo.
-pause
+:trim
+fsutil behavior query DisableDeleteNotify >nul 2>&1
+if errorlevel 1 (
+    echo [SKIP] This Windows version has no TRIM notification setting.
+    exit /b
+)
+fsutil behavior set DisableDeleteNotify 0 >nul
+if errorlevel 1 echo [WARNING] Could not enable TRIM notifications.
 exit /b
 
 :importOnly
-call :runPowerPlans
+if %_maj% LSS 10 goto :unsupportedImport
+if not defined _SPP_MODERN_PS goto :unsupportedImport
+call :runEmbedded
 exit /b %errorlevel%
 
-:runPowerPlans
-"%_SPP_POWERSHELL%" -NoProfile -Command "$ErrorActionPreference = 'Stop'; try { $parts = [IO.File]::ReadAllText($env:_SPP_BATCH) -split '(?m)^:SPP_POWER_PLAN_SCRIPT\r?$', 2; if ($parts.Count -ne 2) { throw 'Embedded power plan script marker not found.' }; & ([scriptblock]::Create($parts[1])) -ImportOnly:([bool]$env:_SPP_IMPORT_ONLY) } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }"
+:unsupportedImport
+echo The Ultra Performance import requires Windows 10 or later and Windows PowerShell 5.
+exit /b 1
+
+:runEmbedded
+set "_SPP_TASK=%~1"
+"%_SPP_POWERSHELL%" -NoProfile -Command "$ErrorActionPreference = 'Stop'; try { $parts = [IO.File]::ReadAllText($env:_SPP_BATCH) -split '(?m)^:SPP_POWER_PLAN_SCRIPT\r?$', 2; if ($parts.Count -ne 2) { throw 'Embedded script marker not found.' }; & ([scriptblock]::Create($parts[1])) -ImportOnly:([bool]$env:_SPP_IMPORT_ONLY) -Dptf:($env:_SPP_TASK -eq '-Dptf') } catch { [Console]::Error.WriteLine($_.Exception.Message); exit 1 }"
 exit /b %errorlevel%
 
 :SPP_POWER_PLAN_SCRIPT
 # PowerShell payload. CMD exits before reaching this section.
-param([switch]$ImportOnly)
+param([switch]$ImportOnly, [switch]$Dptf)
 
 $ErrorActionPreference = 'Stop'
+function Disable-TargetedDptfDevices {
+    $deviceIds = @(
+        '*INT3400',
+        '*INT3402',
+        '*INT3403',
+        '*INT3404',
+        '*INT3407',
+        '*INT3409',
+        '*INTC1040',
+        '*INTC1041',
+        '*INTC1043',
+        '*INTC1044',
+        '*INTC1045',
+        '*INTC1046',
+        '*INTC10A0',
+        '*INTC10A1',
+        'PCI\VEN_8086&DEV_1603&CC_1180',
+        'PCI\VEN_8086&DEV_1903&CC_1180',
+        'PCI\VEN_8086&DEV_461D&CC_1180',
+        'PCI\VEN_8086&DEV_8A03&CC_1180',
+        'PCI\VEN_8086&DEV_9A03&CC_1180',
+        'PCI\VEN_8086&DEV_9C24&CC_1180',
+        'PCI\VEN_8086&DEV_A131&CC_1180',
+        'PCI\VEN_8086&DEV_A71D&CC_1180'
+    )
+    $devices = Get-CimInstance -ClassName Win32_PnPEntity -Filter 'Present = TRUE' -Property PNPDeviceID, HardwareID, CompatibleID, ConfigManagerErrorCode
+    $targetDevices = @(foreach ($device in $devices) {
+        $ids = @($device.HardwareID) + @($device.CompatibleID)
+        foreach ($pattern in $deviceIds) {
+            if ($ids -like $pattern) {
+                $device
+                break
+            }
+        }
+    })
+    if ($targetDevices.Count -eq 0) {
+        Write-Host '[SKIP] No targeted Intel DPTF devices are present.'
+        return
+    }
+
+    $disableCmdlet = Get-Command Disable-PnpDevice -ErrorAction SilentlyContinue
+    $pnp = Join-Path $env:SystemRoot 'System32\pnputil.exe'
+    $hasPnpDisable = (Test-Path -LiteralPath $pnp) -and ((& $pnp '/?' | Out-String) -match '/disable-device')
+    if (!$hasPnpDisable -and !$disableCmdlet) {
+        Write-Host '[SKIP] This Windows version has no supported way to disable the matched devices.'
+        return
+    }
+    foreach ($device in $targetDevices) {
+        $instance = $device.PNPDeviceID
+        if ($device.ConfigManagerErrorCode -eq 22) {
+            Write-Host "[SKIP] Already disabled: $instance"
+            continue
+        }
+        if ($hasPnpDisable) {
+            & $pnp '/disable-device' $instance
+            if ($LASTEXITCODE -eq 0) { continue }
+        }
+        if ($disableCmdlet) {
+            Disable-PnpDevice -InstanceId $instance -Confirm:$false -ErrorAction Stop
+        } else {
+            throw "Could not disable the target device $instance."
+        }
+    }
+}
+
+if ($Dptf) {
+    Disable-TargetedDptfDevices
+    return
+}
+
 $script:planErrors = $false
 $guidPattern = '[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}'
 $folder = [IO.Path]::GetDirectoryName($env:_SPP_BATCH)
@@ -395,10 +548,33 @@ function Undo-PlanImport {
     }
 }
 
+function Restore-BuiltInPowerPlan([guid]$Guid) {
+    if (@(Get-InstalledPlans).Guid -contains "$Guid") {
+        throw 'The built-in plan appeared during import and was preserved.'
+    }
+    if (!('SSP.NativePowerPlan' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+namespace SSP {
+    public static class NativePowerPlan {
+        [DllImport("powrprof.dll")]
+        public static extern uint PowerRestoreIndividualDefaultPowerScheme(ref Guid schemeGuid);
+    }
+}
+'@
+    }
+    $result = [SSP.NativePowerPlan]::PowerRestoreIndividualDefaultPowerScheme([ref]$Guid)
+    if ($result -ne 0) {
+        throw "Windows could not restore its built-in power plan $Guid (Win32 status $result)."
+    }
+}
+
 function Install-PerformancePlan {
     param([string]$Name, [string]$File, [string]$SourceGuid)
 
-    $existing = @(Get-InstalledPlans | Where-Object {
+    $installed = @(Get-InstalledPlans)
+    $existing = @($installed | Where-Object {
         $_.Name -eq $Name -or ($SourceGuid -and $_.Guid -eq $SourceGuid)
     })
     if ($existing.Count -gt 0) {
@@ -412,6 +588,15 @@ function Install-PerformancePlan {
 
     # Stage a fresh plan first. Do not delete old copies until the new GUID
     # and name are verified. This also handles previously imported duplicates.
+    $restoreBuiltIn = $SourceGuid -and $installed.Guid -notcontains $SourceGuid
+    if ($restoreBuiltIn) {
+        $template = "HKLM:\SYSTEM\CurrentControlSet\Control\Power\User\Default\PowerSchemes\$SourceGuid"
+        if (!(Test-Path -LiteralPath $template -PathType Container)) {
+            Write-Host "[SKIP] This Windows installation has no $Name template."
+            return $existing.Guid
+        }
+    }
+
     $previous = Get-ActivePlanGuid
     $newGuid = [guid]::NewGuid().ToString()
     $createdPresets = [Collections.Generic.List[string]]::new()
@@ -419,7 +604,12 @@ function Install-PerformancePlan {
         if ($Name -eq 'Ultra Performance') {
             Import-VerifiedUltraPlan -File $File -PlanGuid $newGuid -CreatedPresets $createdPresets | Out-Null
         } elseif ($SourceGuid) {
-            Invoke-PowerCfg -Arguments @('/duplicatescheme', $SourceGuid, $newGuid) | Out-Null
+            if ($restoreBuiltIn) {
+                Restore-BuiltInPowerPlan -Guid $SourceGuid
+                $newGuid = $SourceGuid
+            } else {
+                Invoke-PowerCfg -Arguments @('/duplicatescheme', $SourceGuid, $newGuid) | Out-Null
+            }
             # Give the new plan a consistent name, even on localized Windows.
             Invoke-PowerCfg -Arguments @('/changename', $newGuid, $Name) | Out-Null
         } else {

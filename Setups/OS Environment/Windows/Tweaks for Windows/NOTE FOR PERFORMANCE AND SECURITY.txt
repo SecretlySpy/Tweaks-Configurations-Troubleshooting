@@ -1,5 +1,5 @@
 ****Performance.bat****
-Run the batch and approve the administrator prompt to apply the performance suite.
+Run the batch from an administrator account and approve the prompt if shown. Windows XP through 8.1 run the tweaks supported by that version. The modern power plans require Windows 10 or 11 and Windows PowerShell 5.
 - Checks for Ultra, Highest, and Ultimate Performance and asks before replacing them.
 - Keeps the active plan when possible and tries Ultra Performance first if it must switch away from a Windows default.
 - Cleans up the built-in Balanced, High Performance, and Power Saver plans once a performance plan is available.

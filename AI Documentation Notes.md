@@ -57,7 +57,7 @@ Executable files with direct OS side effects. Require elevated Administrator pri
 | `Basic Protection Against to Unauthorized Access.bat` | Vista+ full; XP partial | Version-adaptive: `netsh advfirewall` on Vista+, legacy `netsh firewall` on XP; skips unsupported audit policies | Partial (Security Off / Easy Access reverses sections) |
 | `Compact Windows.bat` | Windows 10 (1709+) / 11 | OS guard: cleanly exits below Windows 10 | **Yes — `Uncompact Windows.bat`** |
 | `Uncompact Windows.bat` | Windows 10 (1709+) / 11 | OS guard: cleanly exits below Windows 10 | Reverses `Compact Windows.bat` |
-| `Performance.bat` | Windows 10 (2004+) / 11 | Restores the Windows version guard and checks plans before replacement or cleanup. | Partial (`Restore Windows Services…` and `TakeControl (Revert).reg`) |
+| `Performance.bat` | Windows XP–11 | Runs supported tweaks by OS and feature. Modern plan import requires Windows 10 or 11 and Windows PowerShell 5. | Partial (`Restore Windows Services…` and `TakeControl (Revert).reg`) |
 | `Security On.bat` | Windows 10 (1709+) / 11 | OS guard: cleanly exits below Windows 10 | Yes — `Security Off.bat` |
 | `Security Off.bat` | Vista+ / 8+ | Document-and-warn only; lowers protection | Yes — `Security On.bat` |
 | `Easy Access.bat` | Vista+ / 8+ | Document-and-warn only; enables SMBv1 | Yes — `Basic Protection…bat` |
@@ -114,8 +114,8 @@ Executable files with direct OS side effects. Require elevated Administrator pri
   - **Behavior:** Elevates $\rightarrow$ checks Windows 10+ guard $\rightarrow$ applies registry policies $\rightarrow$ imports hardening registry pack $\rightarrow$ calls firewall script.
 
 - **`Performance.bat`**
-  - Applies the device, TCP, registry, BCD, NVMe HMB, and TRIM tweaks.
-  - Checks for Ultra, Highest, and Ultimate Performance plans. Replacement requires confirmation. Cleanup targets the Windows Balanced, High Performance, and Power Saver GUIDs.
+  - Applies device, TCP, registry, BCD, NVMe HMB, and TRIM tweaks where those features exist. Intel DPTF targets matched device instance IDs.
+  - Checks for Ultra, Highest, and Ultimate Performance plans. Replacement requires confirmation. It can restore a missing Ultimate Performance plan from the native Windows template. Cleanup targets the Windows Balanced, High Performance, and Power Saver GUIDs.
   - Keeps the active plan when possible. When switching from a Windows default, it tries Ultra, Highest, then Ultimate Performance.
   - The embedded importer verifies all 149 AC/DC pairs and restores both 0% class 1 threshold presets where supported. Pass `-ImportOnly` to stage just Ultra Performance.
 
