@@ -668,7 +668,13 @@ if ($ImportOnly) {
 try {
     $ultra = @(Install-PerformancePlan -Name 'Ultra Performance' -File $ultraFile)
     $highest = @(Install-PerformancePlan -Name 'Highest Performance' -File (Join-Path $folder 'HPC.pow'))
-    $ultimate = @(Install-PerformancePlan -Name 'Ultimate Performance' -SourceGuid $ultimateGuid)
+    $ultimate = @()
+    $installUltimate = Read-Host 'Install the Windows built-in Ultimate Performance plan? (Y/N, default N)'
+    if ($installUltimate -match '^\s*(y|yes)\s*$') {
+        $ultimate = @(Install-PerformancePlan -Name 'Ultimate Performance' -SourceGuid $ultimateGuid)
+    } else {
+        Write-Host '[SKIP] Windows Ultimate Performance was not requested.'
+    }
 
     # Try Ultra Performance first when switching away from a Windows default.
     # Only clean up canonical built-in GUIDs, not unrelated custom plans
