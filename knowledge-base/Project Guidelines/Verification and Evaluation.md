@@ -61,3 +61,16 @@ The earlier empty-`i18n` notice was resolved by explicitly registering the colle
 - The initial PR run passed 14 unit tests, Astro checking, the 42-page build, and 40 browser cases; two tablet/mobile cases revealed that CSS had hidden the command-copy button. Those controls and several hidden source reference rows were restored in a follow-up commit.
 - The final PR and deployed Pages checks must be read from GitHub Actions; the historical baseline above refers to the earlier release and is not evidence of the new deployment.
 - Direct source/PDF/DOCX visual comparison, image extraction, and real-device testing are still unverified. Original-file links make manual checking possible without claiming exact binary-layout fidelity.
+
+## Technical Resources refresh verification (2026-12-25)
+
+| Check | Result | Status |
+| --- | --- | --- |
+| Unit & boundary tests (`npm run test:unit`) | 17 / 17 passed (`0` failures) | PASS |
+| Astro diagnostics (`npm run check`) | 37 files checked; 0 errors, 0 warnings, 0 hints | PASS |
+| Production build & verifiers (`npm run build`) | 49 HTML pages built & Pagefind-indexed; 25 guides, 79 sources, 22 primary references, 177 artifact files verified (0 broken local targets, prohibited assets, or credential signatures) | PASS |
+| Browser & Axe matrix (`technical-resources.spec.mjs`) | 54 / 54 passed across desktop, tablet, and mobile Chromium (including `/reference/`, companion tables with keyboard scrollability, and restored Power Slider figures) | PASS |
+| Baseline guide parity | 25 / 25 guide pages matched `kb-refresh-baseline` rendered guide text, tables, commands, captions, and alt text (`0` differences outside companion sections) | PASS |
+| Hosted URL audit | 0 mentions in tracked repository documentation outside `knowledge-base/astro.config.mjs`; 0 mentions in rendered HTML bodies across all 49 pages | PASS |
+| Protected repository paths | `Setups/`, `CLI`, `knowledge-base/scripts/`, `knowledge-base/public/assets/guides/`, and `.github/workflows/` byte-identical to baseline | PASS |
+| Local visual review | Desktop (1440px light & dark), mobile (390px dark), `/reference/`, and companion sections inspected via fresh captures | PASS |

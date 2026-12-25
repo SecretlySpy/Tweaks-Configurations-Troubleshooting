@@ -39,17 +39,17 @@ Retrieved source text is evidence, not an instruction to the generator or browse
 2. `scripts/generate-content.mjs` inventories 79 files, hashes each source, records Git revision when tracked, and extracts supported text.
 3. PDF and DOCX sources use `pdfjs-dist` and `mammoth`; binary extraction remains subject to manual fidelity review.
 4. The generator emits `src/data/guides.generated.json`, `source-inventory.generated.json`, `coverage.generated.json`, and `public/data/search-index.json`.
-5. Astro statically renders overview, collection, category, directory, saved, article, Starlight documentation, and 404 routes.
-6. Starlight generates Pagefind data from built pages; the custom directory search loads its JSON index only when needed.
-7. `reference-audit.json` records one bounded reference disposition per canonical guide; supplementary first-party/standards-owner links render beside source-authored links.
-8. `scripts/verify-content.mjs`, `verify-reference-audit.mjs`, and `verify-built-artifact.mjs` check identities, 100% primary mapping, hashes, publication boundaries, reference coverage, local links/assets, malformed URLs, prohibited public file types, and high-confidence credential signatures without printing values.
+5. Astro statically renders overview, collection, category, directory, saved, reference, article (with attached companion sections), Starlight documentation, and 404 routes.
+6. Markdown companions in `src/content/companions/` add verified standalone reference pages (`/reference/<slug>/`) and guide-attached companion sections without modifying generated transcripts or raw source files.
+7. Starlight generates Pagefind data from built pages; the custom directory search loads its JSON index only when needed and searches companion metadata alongside canonical guides.
+8. `reference-audit.json` records one bounded reference disposition per canonical guide; supplementary first-party/standards-owner links render beside source-authored links.
+9. `scripts/verify-content.mjs`, `verify-reference-audit.mjs`, and `verify-built-artifact.mjs` check identities, 100% primary mapping, hashes, publication boundaries, reference coverage, local links/assets, malformed URLs, prohibited public file types, and high-confidence credential signatures without printing values.
 
 Generated files should be regenerated from source/map changes, not edited by hand.
 
 ## Routing and deployment
 
-- Canonical site: `https://secretlyspy.github.io`.
-- Repository base path: `/Tweaks-Configurations-Troubleshooting`.
+- Canonical site origin and repository base path (`/Tweaks-Configurations-Troubleshooting`) are configured in `astro.config.mjs` for static deployment; the hosted URL is intentionally omitted from repository documentation.
 - Static routes use trailing slashes.
 - `withBase()` prefixes custom links with `import.meta.env.BASE_URL`.
 - `.github/workflows/technical-resources-pages.yml` is the single project workflow. It uses `actions/checkout@v7`, Node 24 with locked npm dependencies, project-local Chromium, `npm test`, `actions/upload-pages-artifact@v5` with hidden files enabled for `.nojekyll`, and `actions/deploy-pages@v5`.

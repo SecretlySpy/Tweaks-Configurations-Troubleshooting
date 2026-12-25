@@ -1,10 +1,10 @@
 # Technical Resources design prototype
 
-Status: Figma-aligned implementation completed from live design context on 2026-11-20. Named frames were inspected and compared with local browser captures; pixel-perfect human approval, physical-device review, and deployed-site parity remain **UNVERIFIED**.
+Status: Updated on 2026-12-25 with the **Technical Resources refresh** design system (`src/styles/library.css` layered over `src/styles/global.css`), adding search-first navigation, standalone Reference pages, and source-backed guide companion sections while preserving System, Light, and Dark color themes.
 
 ## Design intent
 
-The visual system is a “midnight emerald aurora” technical field guide: dark, calm, information-dense, and source-forward. Visual polish must never hide risk, compatibility, provenance, focus, or failure states.
+The refreshed visual system replaces decorative gradients and promotional slogans with a calm, high-contrast slate-and-cobalt editorial technical library. Visual polish never hides risk, compatibility, provenance, focus, or failure states.
 
 ## Information architecture
 
@@ -14,14 +14,16 @@ flowchart TD
   Home --> Linux[Linux]
   Home --> Android[Android]
   Home --> All[All guides and search]
+  Home --> Reference[Reference and companions]
   Home --> Saved[Saved guides]
   Windows --> WCat[Application setup / Tweaks / Troubleshooting]
   Linux --> LCat[Application setup / Tweaks / Troubleshooting]
   Android --> ACat[Application setup / Tweaks / Troubleshooting]
-  WCat --> Guide[Canonical guide article]
+  WCat --> Guide[Canonical guide article + companion]
   LCat --> Guide
   ACat --> Guide
   All --> Guide
+  Reference --> RefPage[Standalone reference guide]
   Saved --> Guide
 ```
 
@@ -29,22 +31,23 @@ One canonical article may appear in more than one OS/category collection. Breadc
 
 ## Tokens and typography
 
-The implementation source of truth is `src/styles/global.css`.
+The refreshed theme tokens live in `src/styles/library.css` (overriding the earlier emerald-aurora tokens in `src/styles/global.css`) and support dark and light modes alongside native `color-scheme`, `accent-color`, and `scrollbar-color`.
 
-| Role | Token/value |
-| --- | --- |
-| Primary background | `--fn-bg-primary: #050b09` |
-| Secondary background | `--fn-bg-secondary: #0b1711` |
-| Surface | `--fn-surface: #10241b` |
-| Accent | `--fn-accent: #22c55e` |
-| Bright accent/focus | `--fn-accent-bright: #4ade80` |
-| Primary text | `--fn-text: #f3fff7` |
-| Muted text | `--fn-text-muted: #86a18f` |
-| Warning | `--fn-warning: #f3b76a` |
-| Danger | `--fn-danger: #fb7185` |
-| Display headings | Manrope |
-| Body/UI | Inter |
-| Source/code | IBM Plex Mono |
+| Role | Dark token/value | Light token/value |
+| --- | --- | --- |
+| Primary background | `--fn-bg-primary: #0e131c` | `--fn-bg-primary: #f9fafd` |
+| Secondary background | `--fn-bg-secondary: #121925` | `--fn-bg-secondary: #f1f5fb` |
+| Surface | `--fn-surface: #17202f` | `--fn-surface: #ffffff` |
+| Elevated surface | `--fn-surface-elevated: #202d41` | `--fn-surface-elevated: #edf3fc` |
+| Accent | `--fn-accent: #8fbdff` | `--fn-accent: #134caa` |
+| Bright accent/focus | `--fn-accent-bright: #a8cbff` | `--fn-accent-bright: #2356a9` |
+| Primary text | `--fn-text: #edf3fc` | `--fn-text: #172437` |
+| Muted text | `--fn-text-muted: #a3b2c8` | `--fn-text-muted: #475c76` |
+| Warning | `--fn-warning: #f3b76a` | `--fn-warning: #854d0e` |
+| Danger | `--fn-danger: #fb7185` | `--fn-danger: #9f1239` |
+| Display headings | Manrope | Manrope |
+| Body/UI | Inter | Inter |
+| Source/code | IBM Plex Mono | IBM Plex Mono |
 
 Fonts are self-hosted through pinned Fontsource packages; the site does not depend on a third-party font request at runtime.
 
