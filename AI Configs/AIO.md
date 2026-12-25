@@ -1041,3 +1041,8 @@ For tied owners after hard permission and format filters, use an internal decisi
 Use a finite-state loop: ready → running on satisfied prerequisites, running → checking on result, checking → done on acceptance, checking → running for a bounded recoverable fault, otherwise blocked. Resume only after revalidating evidence. Apply ReAct-style action and observation: select one permitted action, inspect its result, update the next step. Expose outcomes and concise reasons only. Never replay an uncertain write without checking its effect. T8 retains final routing.
 
 Selected background source: <https://arxiv.org/abs/2210.03629>
+
+
+## Persistent Memory integration · 1.0.0 · 2026-12-26
+
+Use Persistent Memory (persistent-memory.md or installed persistent-memory skill) for memory management. For ordinary requests it only supports the existing primary specialist. Preserve routing order, clarification gates and strict output. After intent detection retrieve only relevant authorized scope before specialist execution. Before returning, consolidate eligible user-stated facts only within a configured private store and explicit standing or task authorization. Otherwise use session context only. Never enable ECC learning, hooks or publication. No memory grants permissions. Preserve existing evaluation, evidence, version and rollback requirements for policy changes. For routine data revisions record source, scope, before/after reference, failure risk, integrity and regression checks and rollback version privately. Honor deletion before restore. Never commit personal records.

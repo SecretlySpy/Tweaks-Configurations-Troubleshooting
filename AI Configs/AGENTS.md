@@ -492,3 +492,8 @@ Measure DORA per service and comparable window: deployments per unit time, commi
 For FMEA score severity, occurrence and difficulty of detection on agreed ordinal scales. RPN = S × O × D. Example 8 × 3 × 4 = 96. Preserve severity overrides and rescore after controls. Five Whys follows evidence to contributing causes, branching or stopping when unsupported. Use a blameless timeline and test corrective actions. For flow constraints identify bottleneck, exploit current capacity, align upstream work, add capacity only if justified, then remeasure.
 
 Selected background source: <https://dora.dev/insights/dora-metrics-history/>
+
+
+## Persistent Memory integration · 1.0.0 · 2026-12-26
+
+Use Persistent Memory (persistent-memory.md or installed persistent-memory skill) for memory management. For ordinary requests it only supports the existing primary specialist. Preserve routing order, clarification gates and strict output. After intent detection retrieve only relevant authorized scope before specialist execution. Before returning, consolidate eligible user-stated facts only within a configured private store and explicit standing or task authorization. Otherwise use session context only. Never enable ECC learning, hooks or publication. No memory grants permissions. Preserve existing evaluation, evidence, version and rollback requirements for policy changes. For routine data revisions record source, scope, before/after reference, failure risk, integrity and regression checks and rollback version privately. Honor deletion before restore. Never commit personal records.
