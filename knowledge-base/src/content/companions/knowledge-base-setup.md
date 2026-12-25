@@ -26,8 +26,8 @@ If you are changing styles or articles interactively, run `npm run dev` instead.
 ## Check the local preview
 
 <figure>
-  <img src="/Tweaks-Configurations-Troubleshooting/assets/companions/directory-preview.png" width="1120" height="740" loading="lazy" alt="All Guides showing Add Brave Search to Chrome with the Application setup filter selected" />
-  <figcaption>Open All Guides, search for Brave Search, and choose Application setup. Keep All operating systems selected. The Chrome shortcut guide should appear.</figcaption>
+  <img src="/Tweaks-Configurations-Troubleshooting/assets/companions/directory-preview.png" width="1120" height="740" loading="lazy" alt="All Guides showing one Chrome shortcut guide with the Application setup filter selected" />
+  <figcaption>Open All Guides, enter a guide title, and choose its category. Keep All operating systems selected. Check that the matching guide appears.</figcaption>
 </figure>
 
 ## Find the matching operating-system walkthrough
