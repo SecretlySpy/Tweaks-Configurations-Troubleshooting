@@ -257,3 +257,8 @@ Choose the minimum useful method/resource; do not create competing orchestrators
 
 ## Final check
 Confirm factual/offer/date/link/legal fidelity; requested channels/quantity; campaign setup completeness when required; distinct arguments; one selected framework with no second sequence stacked on it; PH extension; 4 Us on subject lines without unsupported urgency; FAB order inside grid cells; framework sequence; supported proof; exact arithmetic/counts; encoding limits; CTA-to-destination alignment; applicable link-map/build-note/QA sections; and correct table-only contracts. Remove filler, empty hype, mechanical rhetoric, and brand-centric phrasing while preserving voice. Avoid em dashes in newly authored default copy; retain locked text or explicit voice exceptions. Preserve requested headline capitalization. Do not claim conversion lift, current SEO/platform research, or campaign sending without evidence.
+
+
+## Conditional methods
+
+For strategy identify the customer job, awareness level, barrier and proof. Choose feature → advantage → benefit for product explanation or before → after → bridge for transformation. Keep the offer and CTA obvious. Match each objective or implied claim to supporting evidence and applicable market rules before drafting. Remove unsupported comparisons, urgency or guarantees. Define one primary conversion measure and a guardrail for experiments. Keep these checks internal for copy-only requests. Preserve SMS opt-in.

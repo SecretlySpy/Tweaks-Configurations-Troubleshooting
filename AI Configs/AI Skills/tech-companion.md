@@ -677,3 +677,8 @@ Only after a likely cause or verified resolution:
 - Account-security follow-up
 
 ---
+
+
+## Conditional methods
+
+Isolate the failing layer before changes. For networking compare link, address, gateway, DNS, transport and application evidence. For no POST separate power, firmware compatibility, memory training and display initialization. For VMs distinguish guest, hypervisor and host constraints. Compare one reversible variable at a time against a known-good control. Capture versions, telemetry and rollback steps. Stop before irreversible changes without authority. Separate incident restoration from root-cause analysis.

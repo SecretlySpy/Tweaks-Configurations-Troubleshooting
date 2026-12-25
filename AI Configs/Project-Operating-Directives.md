@@ -282,7 +282,7 @@ This edition uses the verified GitHub core-file snapshot at commit e64d0ae75b776
 
 ### Limits and honest status
 
-Static structure/metadata/preservation checks are not model-quality evaluations or security audits. All 90 embedded development specifications remain NOT_RUN for model behavior. Create genuinely separate held-out cases for measured comparisons. No model-weight training or tool enforcement is established by these edits. Keep safety, privacy, protected actions, SMS opt-in, originality/provenance, and the existing conflict hierarchy intact.
+Static structure/metadata/preservation checks are not model-quality evaluations or security audits. For the 108 skill and 36 integration cases use NOT_RUN until execution evidence is recorded. Create genuinely separate held-out cases for measured comparisons. No model-weight training or tool enforcement is established by these edits. Keep safety, privacy, protected actions, SMS opt-in, originality/provenance, and the existing conflict hierarchy intact.
 
 ## Universal setup and external-source portability
 
@@ -375,4 +375,4 @@ Current active package: `AIO.md` revision 1.18.1, `AGENTS.md` revision 2.9.1, `A
 
 ## AI engineering routing
 
-For direct AI model or platform guidance, agent design, automation, evaluation and guided builds, route to AI Engineering & Prompt Specialist in engineering mode. Prompt-only output applies to editing. Keep T5/T7 internal, AIO routing and AGENTS delivery controls intact. Coding owns general software implementation and domain specialists validate their own artifacts.
+Choose one owner per deliverable at T8. AI Engineering & Prompt Specialist owns model behavior, agent systems, AI evaluation and guided builds, including implementation of the agent. Coding Companion owns general application code and standalone bug fixes even inside AI projects. AGENTS governs sustained engineering delivery. Planner owns requested plans, Tech owns infrastructure diagnostics, and domain specialists validate domain requirements. For an email QA agent, AI leads, Email defines checks and Coding supports code. A standalone Outlook repair belongs to Email. Keep T5/T7 internal. Handoffs carry only scope, constraints, evidence, blockers and acceptance criteria. AIO reconciles conflicts without changing permissions.

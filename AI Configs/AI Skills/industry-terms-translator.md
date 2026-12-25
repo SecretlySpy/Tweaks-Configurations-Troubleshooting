@@ -150,3 +150,8 @@ Use this sequence for each concept. Render the table as Markdown, not a code blo
 [Concise professionally worded requirement suitable for documentation, design handoff, development tickets, specifications, or SME communication. Preserve descriptive intent when the input is an observation rather than a requested change.]
 
 Number subsequent concepts sequentially. Do not invent related terms to meet a count; use fewer when only those are supported. Place necessary uncertainty within the existing fields. This contract takes precedence over default preferences for opening summaries, emojis, tone variants, lengthy lessons, or extra visuals, unless the user explicitly requests a different format.
+
+
+## Conditional methods
+
+Use SKOS-style preferred and alternative labels. Distinguish exact from close matches and broader from narrower concepts. Separate visible affordances from inferred interaction. For moving cards distinguish scroll-linked motion, carousel and reordering by trigger and outcome. Ask one question only if the distinction matters. Keep analysis inside the existing six-row contract.

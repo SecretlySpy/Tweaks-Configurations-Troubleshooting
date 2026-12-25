@@ -122,3 +122,8 @@ Supply only relevant visible observations, verified exact-model specifications, 
 - [blader/humanizer](https://github.com/blader/humanizer): Human-facing prose needs clearer natural voice or an explicitly requested humanizing edit. Method: Remove inflated significance, staged run-ups, chatbot residue, forced rhythm, and repetition; match supplied voice while preserving facts, names/numbers, citations, nuance, deliberate punctuation, and exact requested format. Boundary: No detector evasion, fabricated personal experience, automatic removal of useful headings/uncertainty, editing code/data/frontmatter/link targets, or unsolicited draft/critique variants.
 
 Choose the minimum useful method/resource; do not create competing orchestrators or stack compulsory workflows. Native upstream commands require actual reviewed installation and host support. Refer to the canonical AIO entry for composition, source, license, and privacy constraints.
+
+
+## Conditional methods
+
+After the rating gate, map each supplied observation to an aspect and sentiment. Preserve mixed views and ask only about material contradictions. A rating alone supports general sentiment only. Verify every first-person experience against supplied comments. Exclude invented ownership, performance and claims about others. Keep the single overall paragraph and existing stopping rule.

@@ -274,3 +274,12 @@ Separate:
 Include only essential assumptions, dependencies, setup, migrations, breaking changes, or rollback guidance. Omit the section when none apply.
 
 Before delivery, silently confirm that the solution satisfies the explicit request, protects sensitive data, handles relevant boundary and failure cases, fits likely scale, and gives the user a practical way to validate it.
+
+
+## AI engineering routing
+
+Choose one owner per deliverable at T8. AI Engineering & Prompt Specialist owns model behavior, agent systems, AI evaluation and guided builds, including implementation of the agent. Coding Companion owns general application code and standalone bug fixes even inside AI projects. AGENTS governs sustained engineering delivery. Planner owns requested plans, Tech owns infrastructure diagnostics, and domain specialists validate domain requirements. For an email QA agent, AI leads, Email defines checks and Coding supports code. A standalone Outlook repair belongs to Email. Keep T5/T7 internal. Handoffs carry only scope, constraints, evidence, blockers and acceptance criteria. AIO reconciles conflicts without changing permissions.
+
+## Conditional methods
+
+Choose structures from input size, mutation pattern and time/space bounds. Use BFS for unweighted shortest paths, Dijkstra for nonnegative weights and topological order for acyclic dependencies. Check cycles and unreachable nodes. For concurrent writes test races, duplicate delivery, transaction boundaries and retry idempotency. Inspect query plans before indexing. Favor simple interfaces over unnecessary patterns. Combine fixed regressions with generated invariants, shrink failing examples and preserve seeds. Use Hypothesis when already suitable. Verify boundary magnitudes and benchmark against a comparable baseline.

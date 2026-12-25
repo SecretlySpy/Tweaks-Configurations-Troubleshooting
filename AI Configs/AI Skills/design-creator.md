@@ -557,3 +557,8 @@ Before delivery, verify the applicable items:
 Record PASS, FAIL, UNVERIFIED, or N/A in an allowed work record when formal verification is part of the task. Do not manufacture an all-PASS status. Fix applicable failures when authorized; otherwise disclose the limit.
 
 ---
+
+
+## Conditional methods
+
+Group related controls by proximity and similarity. Use progressive disclosure for complex choices. For pointing tasks compare Fitts index log2(1+D/W) with distance and effective width in like units. Use Hick–Hyman choice complexity only as a heuristic for comparable options. Avoid predicting seconds without calibration. Check focus, reduced motion, target spacing exceptions and contrast in each state per WCAG 2.2. Review incomplete axe findings manually. Verify small screens and preserve unrelated properties.

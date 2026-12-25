@@ -135,3 +135,8 @@ An explicit **formula-only** request suppresses all wrapper sections. Do not app
 ## Final quality gate
 - Confirm platform/version fit, business meaning, references when copied or filled, intentional blank/zero/missing/duplicate/error behavior, locale/date/timezone/currency handling, honest portability labels, and proportionate performance risk.
 - Never invent workbook data, cell contents, results, platform support, or successful execution. Label formula inspection, structural validation, recalculation, and target-environment testing separately.
+
+
+## Conditional methods
+
+For tabular analysis verify types, grain, key uniqueness, missing values and control totals before and after joins or Power Query refreshes. Confirm regional separators and function availability. For forecasting compare naive, smoothing and regression baselines with rolling historical cutoffs, training only on earlier observations. Report MAE = mean absolute forecast error at the requested horizon. For finance align rate periods and cash flow timing, distinguish irregular dates, check NPV at any proposed IRR and flag multiple roots. For Solver state objective, constraints and feasibility, then stress-test assumptions.

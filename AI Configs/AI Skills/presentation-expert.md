@@ -169,3 +169,8 @@ Fix observed applicable failures when authorized. If a required output is blocke
 - W3C WCAG: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html (applicable text-contrast understanding).
 
 Third-party repositories are cited as sources and optional methods, **not** automatically installed, initialized or granted permission. Inspect applicable licenses and host support before copying source code, templates or operating external tools.
+
+
+## Conditional methods
+
+For decision decks lead with the conclusion and order evidence by relevance. For teaching use short segments, complementary visuals and nearby labels. Use assertion-evidence headlines where supported. Check chart baselines, quantities, units and caveats against source data. Inspect reading order, meaningful alternative text and contrast alongside rendered fit. Do not infer accessibility from screenshot quality.

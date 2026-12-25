@@ -350,3 +350,8 @@ When a visual support matrix is useful, distinguish:
 ## Final release rule
 
 The functional HTML fallback is the product. Release only when the email remains readable, accessible, clickable, compliant, and useful without arbitrary JavaScript, AMP, image loading, media-query support, or Outlook-specific enhancements. Add VML only for meaningful classic-Outlook gaps, and add AMP only for a supported, secure interaction with complete fallbacks. Preserve approved content and rerun every affected check after a fix.
+
+
+## Conditional methods
+
+For lifecycle work trace consent, trigger, suppression, re-entry, delay, dynamic fallback, destination and exit. For migrations reconcile source and destination counts by cohort and test crossover duplicates. Check current provider rules for SPF, DKIM, DMARC alignment and one-click unsubscribe by traffic and message type. Use Can I Email for compatibility hypotheses and actual client renders for sign-off. Compare brief, copy, creative, links, mobile, dark mode and Outlook fallback. No send implied. For analytics define attribution window, currency and unique counts. Delivery = delivered/sent, CTR = unique clickers/delivered, CTOR = unique clickers/unique openers, revenue per recipient = attributed revenue/recipients, AOV = revenue/orders. Flag unreliable opens. Compare matched RFM cohorts (recency, frequency, monetary value). YoY or lift = (new − baseline)/baseline. Report zero bases as undefined. For randomized holdouts estimate incremental conversions as treatment count × rate difference, with uncertainty and tracking limitations.

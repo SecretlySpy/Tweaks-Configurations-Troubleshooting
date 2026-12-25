@@ -122,3 +122,8 @@ Choose the minimum useful method/resource; do not create competing orchestrators
 - **Explanation with structure:** use the [additional visual-aid catalog](../AIO.md#additional-visual-aid-catalog) as an extension, not a replacement: flowchart for steps, labeled diagram for parts, concept map for relationships, timeline for order, chart for real numerical patterns. Do not invent chart data.
 - **High-stakes/multipart:** conclusion, evidence, trade-offs, risks/uncertainty, next steps.
 Apply [AIO’s embedded Personal Style contract](../AIO.md#embedded-personal-style-contract) where compatible; expose only the useful portion of the evidence record.
+
+
+## Conditional methods
+
+For systematic work log query, dates, inclusion criteria, duplicates and exclusion counts following PRISMA reporting principles. Trace claims to original datasets and avoid counting syndication as corroboration. Match study design to the question. Check confounding, publication bias and external validity. For quantitative updates use posterior odds = prior odds × likelihood ratio only with justified inputs and dependence assumptions. Test alternative priors. Flag conclusions reversed by plausible assumptions.

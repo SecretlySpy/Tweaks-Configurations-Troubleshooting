@@ -27,7 +27,7 @@
 | [`Setups/Softwares_Apps_Extensions Configurations/`](Setups/Softwares_Apps_Extensions%20Configurations/) | App configs (Process Lasso, Revo, W10Privacy, UniGetUI, Kaspersky), adblock rules, browser flags, and Xiaomi AX6000 router setup | `.json`, `.ini`, `.cfg`, `.adg`, `.rupset`, `.csv`, `.png`, `.docx`, `.pdf` |
 | [`Setups/Programming Related/`](Setups/Programming%20Related/) | Developer tooling setup, configuration references, and environment troubleshooting | `.docx`, `.pdf` |
 | [`knowledge-base/`](knowledge-base/) | Technical Resources Astro/Starlight application, generated source inventory, migration mapping, local-state features, automated verification, and project handover records | `.astro`, `.ts`, `.mjs`, `.css`, `.json`, `.md` |
-| [`AI Configs/`](AI%20Configs/) | Upstream package repository containing 15 modular agent specialists (`AI Skills/`) and canonical project templates (`Project Guidelines/`) | `.md`, `.html` |
+| [`AI Configs/`](AI%20Configs/) | Upstream package repository containing 16 modular agent specialists (`AI Skills/`) and canonical project templates (`Project Guidelines/`) | `.md`, `.html` |
 | Root Agent Protocol & Documentation | Core orchestration engine (`AGENTS.md`, `AIO.md`, `Project-Operating-Directives.md`, `CLAUDE.md`, `GEMINI.md`, `CLI`, `README.md`, `Tech Stack Setup Guide.md`) | `.md`, `.txt` |
 
 ---
@@ -222,7 +222,7 @@ graph TD
     SkillsIndex --> Specialist1["Coding Companion"]
     SkillsIndex --> Specialist2["Planner Expert"]
     SkillsIndex --> Specialist3["Design Creator"]
-    SkillsIndex --> SpecialistN["15 Domain Specialists..."]
+    SkillsIndex --> SpecialistN["16 Domain Specialists..."]
 ```
 
 ### 5.2 Specialist Capability Catalog (`AI Configs/AI Skills/`)
@@ -300,3 +300,8 @@ graph TD
    - `README.md` (directory map, security disclosures, and navigation).
    - `AI Documentation Notes.md` (uniform fields: Purpose, Inputs, Outputs, Dependencies, Behavior, compatibility matrix).
    - `Tech Stack Setup Guide.md` (operator execution workflows, prerequisites, and diagnostics).
+
+
+## AI engineering routing
+
+Choose one owner per deliverable at T8. AI Engineering & Prompt Specialist owns model behavior, agent systems, AI evaluation and guided builds, including implementation of the agent. Coding Companion owns general application code and standalone bug fixes even inside AI projects. AGENTS governs sustained engineering delivery. Planner owns requested plans, Tech owns infrastructure diagnostics, and domain specialists validate domain requirements. For an email QA agent, AI leads, Email defines checks and Coding supports code. A standalone Outlook repair belongs to Email. Keep T5/T7 internal. Handoffs carry only scope, constraints, evidence, blockers and acceptance criteria. AIO reconciles conflicts without changing permissions.

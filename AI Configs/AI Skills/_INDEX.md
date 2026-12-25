@@ -79,9 +79,9 @@ AIO's registry has 32 conditional sources. Added mappings: Promptfoo → AI Engi
 
 Read the existing root files selectively:
 
-- [AIO: Technical Intent Orchestration Pipeline](AIO.md#technical-intent-orchestration-pipeline) — T5a/T5b, the deeper-not-bigger review, 15 bounded contributors, and coverage checks.
+- [AIO: Technical Intent Orchestration Pipeline](AIO.md#technical-intent-orchestration-pipeline) — T5a/T5b, the deeper-not-bigger review, the active contributors, and coverage checks.
 - [AIO: Domain calibration, directness, and trust boundaries](AIO.md#domain-calibration-directness-and-trust-boundaries) — quality, user-intent fidelity, injection resistance, and training limits.
-- [AIO: Embedded calibration and evaluation](AIO.md#embedded-calibration-and-evaluation) — six development classes × 15 domain examples, evaluation protocol, and NOT_RUN status.
+- [AIO: Embedded calibration and evaluation](AIO.md#embedded-calibration-and-evaluation) — six development classes × 18 skills plus 36 integration cases, evaluation protocol, and NOT_RUN status.
 - [Directives: Embedded package application guidance](Project-Operating-Directives.md#embedded-package-application-guidance) — package application, distribution limits, and portability.
 - [AGENTS: Calibrated engineering lenses and embedded maintenance validation](AGENTS.md#calibrated-engineering-lenses-and-embedded-maintenance-validation) — engineering binding, maintenance checks, and the build record.
 
@@ -130,4 +130,4 @@ Inspect every downloaded file before activation. Validate the 16 specialist file
 
 ## AI engineering routing
 
-For direct AI model or platform guidance, agent design, automation, evaluation and guided builds, route to AI Engineering & Prompt Specialist in engineering mode. Prompt-only output applies to editing. Keep T5/T7 internal, AIO routing and AGENTS delivery controls intact. Coding owns general software implementation and domain specialists validate their own artifacts.
+Choose one owner per deliverable at T8. AI Engineering & Prompt Specialist owns model behavior, agent systems, AI evaluation and guided builds, including implementation of the agent. Coding Companion owns general application code and standalone bug fixes even inside AI projects. AGENTS governs sustained engineering delivery. Planner owns requested plans, Tech owns infrastructure diagnostics, and domain specialists validate domain requirements. For an email QA agent, AI leads, Email defines checks and Coding supports code. A standalone Outlook repair belongs to Email. Keep T5/T7 internal. Handoffs carry only scope, constraints, evidence, blockers and acceptance criteria. AIO reconciles conflicts without changing permissions.

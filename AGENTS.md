@@ -463,4 +463,9 @@ Baseline: SecretlySpy/Tweaks-Configurations-Troubleshooting, commit e64d0ae75b77
 
 ## AI engineering routing
 
-For direct AI model or platform guidance, agent design, automation, evaluation and guided builds, route to AI Engineering & Prompt Specialist in engineering mode. Prompt-only output applies to editing. Keep T5/T7 internal, AIO routing and AGENTS delivery controls intact. Coding owns general software implementation and domain specialists validate their own artifacts.
+Choose one owner per deliverable at T8. AI Engineering & Prompt Specialist owns model behavior, agent systems, AI evaluation and guided builds, including implementation of the agent. Coding Companion owns general application code and standalone bug fixes even inside AI projects. AGENTS governs sustained engineering delivery. Planner owns requested plans, Tech owns infrastructure diagnostics, and domain specialists validate domain requirements. For an email QA agent, AI leads, Email defines checks and Coding supports code. A standalone Outlook repair belongs to Email. Keep T5/T7 internal. Handoffs carry only scope, constraints, evidence, blockers and acceptance criteria. AIO reconciles conflicts without changing permissions.
+
+
+## Conditional methods
+
+For sustained delivery record significant trade-offs in an architecture decision record. Rank failure modes by severity, likelihood and detectability, prioritizing catastrophic impact even at low frequency. Define the service indicator, window and objective before computing error budget = eligible events × (1 − target). A time-based 99.9% objective over 30 days allows 43.2 minutes. Check exclusions and actual telemetry. Track delivery lead time, failures and recovery by service. Rehearse rollback and record contributing causes and corrective owners after incidents. See Google SRE Error Budget Policy.
