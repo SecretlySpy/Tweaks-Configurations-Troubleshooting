@@ -226,9 +226,9 @@ Following the initial audit, the refresh phase on `docs-site-ux-audit` implement
    - `Tech Stack Setup Guide.md` → `/reference/knowledge-base-setup/`
    - `AI Documentation Notes.md` (+ `AGENTS.md`, `AIO.md`, `Project-Operating-Directives.md`) → `/reference/agent-documentation-map/`
 3. **Recovered partial guide fidelity gaps (7 guide-attached companion sections):**
-   - `windows-powershell-cmd`: restored 3 native `.docx` tables, shell scope distinctions, and corrected PowerShell quoting syntax.
+   - `windows-powershell-cmd`: summarized the Word tables and added shell distinctions and corrected PowerShell quoting.
    - `windows-block-driver-installation`: added pixel-verified screenshot map (flagging duplicate Figure 5 and publisher-logo Figure 6), Windows Home edition caveat, and rollback steps.
-   - `windows-troubleshooting-compendium`: restored all 10 inline hyperlinks, safer official Visual C++ / DISM / HPET rollback commands, and legacy labels for ReadyBoost and discontinued WSA.
+   - `windows-troubleshooting-compendium`: summarized the original hyperlink topics and added official recovery references and legacy labels.
    - `software-troubleshooting-configurations`: restored 5 numbered topics, 3 internal Windows cross-references, copyable snippets, modern Java 17/21 and WSLg notes, and flagged the dead LikeGeeks 404 URL.
    - `n8n-local-docker-compose`: added pixel-verified figure map reconciling Figures 2–6 (terminal captures vs. diagram captions) plus version-pinning and backup checks.
    - `windows-performance-suite`: reconciled table conflicts against the updated 24-page `Highest Performance.pdf` and 23-page `Ultra Performance.pdf` (`24a5733`), documented binary `.pow` import/rollback commands, indexed 18 `Ultimate Performance (Customized).pdf` subgroups, and restored all 7 PDF URI links.
@@ -247,3 +247,15 @@ Following the initial audit, the refresh phase on `docs-site-ux-audit` implement
 | Baseline guide text parity | **25 / 25 guides** matched baseline rendered text, tables, commands, captions, and alt text verbatim (`0` differences outside added companion sections) |
 | Hosted URL scan | **0** mentions in tracked documentation outside `knowledge-base/astro.config.mjs`; **0** mentions in rendered HTML bodies across all 49 pages |
 | Protected files & `.reg` check | `Setups/`, `CLI`, `knowledge-base/scripts/`, `knowledge-base/public/assets/guides/`, and `.github/workflows/` verified byte-identical to baseline |
+
+## QA follow-up
+
+The earlier inventory describes the pinned audit baseline. The three Windows companions now distinguish verified guidance from historical references.
+
+| Source file | Guide or section | Status | Notes |
+| --- | --- | --- | --- |
+| `Stop Windows from installing drivers for specific devices.pdf` | Choose the driver policy and verify what it blocks | Partial | The companion distinguishes device instance IDs from shared hardware IDs and explains the consequences of retroactive blocking. The original screenshots and captions are preserved, with a separate figure map. |
+| `Powershell and CMD Commands.docx` | PowerShell and Command Prompt side by side | OK | The companion restores three separate tables of 7, 2, and 2 rows. A dash marks each empty source cell. Examples use documented shell syntax and a placeholder user name. |
+| `Troubleshooting and Tweak Guides for Windows.docx` / `.pdf` | Windows servicing, recovery commands, and source references | Partial | The companion accounts for all ten shared hyperlinks by source and PDF page. Two historical articles link to their original destinations. The other entries record the source and point to current guidance where available. The servicing cards distinguish LTSC 2021 from the General Availability Channel. |
+
+The All Guides directory searches attached companion notes with the parent guide. Guide-type filters also include matching references that have no operating-system tag.

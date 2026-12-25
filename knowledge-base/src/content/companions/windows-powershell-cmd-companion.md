@@ -1,6 +1,6 @@
 ---
-title: Original table structure, shell differences, and working syntax
-description: Restores the three native tables from the Word document, resolves PowerShell versus Command Prompt conflicts, and verifies working command syntax.
+title: PowerShell and Command Prompt side by side
+description: Browse the original three-table layout with shell-specific examples and explanations for the blank parameter entries.
 guide: windows-powershell-cmd
 sources:
   - Setups/OS Environment/Windows/Troubleshooting and Tweak Guides for Windows/Powershell and CMD Commands.docx
@@ -9,24 +9,47 @@ platforms: [windows]
 category: application-setup
 ---
 
-## Native Word table structure
+### Table 1 · Commands
 
-The original `.docx` file stores its entries across three native tables: one 7-row command table, a 2-row `Parameter` header table, and a 2-row parameter list (`-force`, `-full`) with blank description cells. The guide tables above regroup those entries and add descriptions; the verified original cells are summarized below with working shell forms alongside them.
+The first table follows the Word document’s command order. Use the example for your shell.
 
-| Original table & entry | Shell scope | Working command & note |
-| --- | --- | --- |
-| Table 1: `get-help` (`get-help ls`, `get-help cd`, `get-help ls -full`, `get-help cd -full`) | PowerShell only | `Get-Help Get-ChildItem -Full` — shows cmdlet syntax, parameters, and examples. Run `Update-Help` in an elevated PowerShell window if local help files are not downloaded yet. |
-| Table 1: `ls` (`ls C:\`, `ls C:\(“Program Files”)\(Intel) -force`) | PowerShell alias (`Get-ChildItem`) | `Get-ChildItem -LiteralPath 'C:\Program Files\Intel' -Force` — **syntax conflict resolved:** the original example uses curly quotes and parentheses that fail in PowerShell. In Command Prompt (`cmd.exe`), use `dir /a "C:\Program Files\Intel"`. |
-| Table 1: `pwd` | PowerShell alias (`Get-Location`) | `Get-Location` in PowerShell, or `cd` (with no arguments) in Command Prompt. |
-| Table 1: `cd` (`cd C:\Users\Archim\Desktop`, `cd ..`, `Tab` auto-complete) | PowerShell (`Set-Location`) & Command Prompt | `Set-Location 'C:\Users\Archim\Desktop'` in PowerShell. In Command Prompt, add `/d` when changing drive letters (`cd /d D:\Folder`). |
-| Table 1: `net user (username) (temporary password) /add /logonpasswordchg:yes` | Elevated PowerShell or Command Prompt | `net user <username> * /add /logonpasswordchg:yes` — using `*` prompts for the temporary password interactively so it is not recorded in shell history. |
-| Table 1: `net user (username) /del` | Elevated PowerShell or Command Prompt | Removes the specified local account; verify account ownership and backups before deleting. |
-| Tables 2–3: `Parameter` → `-force`, `-full` | PowerShell parameters | Both description cells are blank in the source `.docx`. `-Force` applies to file-system cmdlets such as `Get-ChildItem` (includes hidden and system items); `-Full` applies to `Get-Help`. Neither works as a Command Prompt switch. |
+| Commands | Description |
+| --- | --- |
+| `get-help` | **PowerShell.** `Get-Help Get-ChildItem -Full` shows syntax, parameters, and examples. Use `help dir` for the Command Prompt equivalent of opening command help. |
+| `ls` | **PowerShell.** `Get-ChildItem -LiteralPath 'C:\Program Files\Intel' -Force` includes hidden and system items if that folder exists. **Command Prompt.** `dir /a "C:\Program Files\Intel"`. |
+| `pwd` | **PowerShell.** `Get-Location` displays the current directory. **Command Prompt.** Use `cd` without arguments. |
+| `cd` | **PowerShell.** `Set-Location 'D:\Folder'`. **Command Prompt.** `cd /d "D:\Folder"` changes the drive and directory. Both shells support `cd ..` to go up one level. |
+| `net user … /add` | **Elevated PowerShell or Command Prompt.** `net user ExampleUser * /add` prompts for a password and creates a local account. Replace `ExampleUser` with the intended name. |
+| `net user … /delete` | **Elevated PowerShell or Command Prompt.** `net user ExampleUser /delete` removes the specified local account. Verify the name and back up its files before removal. |
 
-## Official references
+### Table 2 · Parameter header
+
+A dash marks a cell left blank in the Word source.
+
+<table aria-label="Parameter header in the Word source">
+  <thead><tr><th scope="col">Parameter</th></tr></thead>
+  <tbody><tr><td>—</td></tr></tbody>
+</table>
+
+### Table 3 · Parameter rows
+
+<table aria-label="Parameter rows in the Word source">
+  <tbody>
+    <tr><th scope="row"><code>-force</code></th><td>—</td></tr>
+    <tr><th scope="row"><code>-full</code></th><td>—</td></tr>
+  </tbody>
+</table>
+
+In PowerShell, `-Force` on `Get-ChildItem` includes hidden and system items. `-Full` on `Get-Help` displays detailed help. For Command Prompt, use the switches documented by `help` or the command’s `/?` option.
+
+On Windows Pro or higher, open **Computer Management → Local Users and Groups → Users**. Open the new account’s **Properties** and select **User must change password at next logon** if a temporary password was assigned.
+
+### Official references
 
 - [Get-Help (Microsoft Learn)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help)
 - [Get-ChildItem (Microsoft Learn)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem)
 - [Set-Location (Microsoft Learn)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/set-location)
 - [Get-Location (Microsoft Learn)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-location)
-- [Net user command reference (Microsoft Learn)](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc771865(v=ws.11))
+- [Command Prompt directory listing](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dir)
+- [Command Prompt directory changes](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cd)
+- [Net user command reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/net-user)

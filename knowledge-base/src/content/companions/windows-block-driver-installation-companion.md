@@ -1,6 +1,6 @@
 ---
-title: Verified figure map, Windows edition boundaries, and rollback steps
-description: Reconciles the six extracted PDF screenshots against their actual contents and adds Group Policy verification and unblock steps.
+title: Choose the driver policy and verify what it blocks
+description: Match the policy to one device or a hardware model, plan for installed devices, and identify the original screenshots.
 guide: windows-block-driver-installation
 sources:
   - Setups/OS Environment/Windows/Troubleshooting and Tweak Guides for Windows/Stop Windows from installing drivers for specific devices.pdf
@@ -9,28 +9,47 @@ platforms: [windows]
 category: troubleshooting
 ---
 
-## Verified figure-to-screenshot map
+### Choose what Windows should match
 
-The existing figure captions above are preserved verbatim from the migration pipeline, but direct pixel inspection of the 12-page PDF confirmed caption mismatches and a duplicate image in the source capture. Use this map when matching the screenshots to each step:
+Open the target device in **Device Manager → Properties → Details**. Choose the identifier that matches your intent.
+
+<dl class="companion-choices">
+  <div>
+    <dt>One device instance</dt>
+    <dd>Copy <strong>Device instance path</strong>. Use <strong>Prevent installation of devices that match any of these device instance IDs</strong> to target that instance on this PC.</dd>
+  </div>
+  <div>
+    <dt>Devices that share a hardware ID</dt>
+    <dd>Choose <strong>Hardware Ids</strong>. Use the narrowest verified ID with <strong>Prevent installation of devices that match any of these device IDs</strong>. Broader entries can affect other devices or revisions.</dd>
+  </div>
+</dl>
+
+<div class="notice notice--warning companion-callout">
+  <p><strong>Retroactive blocking can make installed devices unusable.</strong> Leave <strong>Also apply to matching devices that are already installed</strong> cleared when you want the current device to keep working. If the change needs to apply to an installed device, test on nonessential hardware and confirm local recovery access first. A matching boot disk, keyboard, or network adapter can leave the PC inaccessible.</p>
+</div>
+
+### Apply, verify, and undo the policy
+
+1. On Windows Pro, Enterprise, or Education, go to **Local Group Policy Editor → Computer Configuration → Administrative Templates → System → Device Installation → Device Installation Restrictions**. On an organization-managed PC, ask the administrator to make the change in the controlling policy.
+2. Record the current policy entries and checkbox state. Open the policy you chose above, select **Enabled → Show**, and add the intended identifier.
+3. Refresh computer policy with `gpupdate /target:computer /force` and verify the effective policy. Test the intended block with nonessential hardware. Confirm devices outside the intended scope still work.
+4. To undo, remove the entries you added and restore the prior checkbox and policy state. Keep any pre-existing entries. Refresh policy again before retrying installation or updates.
+
+### Identify the original screenshots
+
+Use this map to match each original screenshot to the correct part of the procedure.
 
 | Extracted figure | What the screenshot actually shows | Audit finding |
 | --- | --- | --- |
-| `01-device-manager-hardware-ids.png` | Device Manager → **Intel(R) HD Graphics 530 Properties** → **Driver** tab (provider, date, version, Roll Back / Disable / Uninstall buttons). | Shows the **Driver** tab rather than the **Details → Hardware Ids** tab named in the original caption. |
-| `02-group-policy-device-installation-restrictions.png` | Device Manager → **Intel(R) HD Graphics 530 Properties** → **Details** tab with **Hardware Ids** selected (`PCI\VEN_8086&DEV_1912...`). | Shows **Hardware Ids** in Device Manager, not the Group Policy Editor. |
+| `01-device-manager-hardware-ids.png` | Device Manager → **Intel(R) HD Graphics 530 Properties** → **Driver** tab (provider, date, version, Roll Back / Disable / Uninstall buttons). | Use Figure 2 for the hardware ID picker. |
+| `02-group-policy-device-installation-restrictions.png` | Device Manager → **Intel(R) HD Graphics 530 Properties** → **Details** tab with **Hardware Ids** selected (`PCI\VEN_8086&DEV_1912...`). | Use the **Property** dropdown to select an identifier. |
 | `03-prevent-installation-policy.png` | Local Group Policy Editor (`gpedit.msc`) → **Device Installation Restrictions** highlighting **Prevent installation of devices that match any of these device IDs**. | Matches the policy list view. |
 | `04-show-hardware-ids-dialog.png` | Policy properties window for **Prevent installation of devices that match any of these device IDs** (set to **Enabled** with the **Show…** button). | Shows the policy dialog where you click **Show…** to open the ID list. |
-| `05-device-manager-blocked-status.png` | Byte-identical repeat of Figure 3 (`Device Installation Restrictions` in `gpedit.msc`, repeated on PDF pages 4 and 6). | Does **not** show a Device Manager blocked-status dialog; the repeated artwork comes from the source PDF. |
-| `06-windows-unable-to-install-notification.png` | **gHacks.net** site logo from the captured web article print-out. | Publisher logo, not a Windows taskbar driver-block notification. |
+| `05-device-manager-blocked-status.png` | Repeat of Figure 3 (PDF pages 4 and 6). | Use the policy verification steps above. |
+| `06-windows-unable-to-install-notification.png` | **gHacks.net** publisher logo. | Source attribution. |
 
-## Complete procedure, edition limits, and rollback
+### Official references
 
-1. **Collect all relevant Hardware IDs.** Open **Device Manager** (`devmgmt.msc`), open the device’s **Properties → Details → Hardware Ids**, and copy every listed ID (starting with the most specific `PCI\VEN_...` or `USB\VID_...` value).
-2. **Apply the policy (Windows Pro, Enterprise, and Education).** Open `gpedit.msc` → **Computer Configuration → Administrative Templates → System → Device Installation → Device Installation Restrictions** → **Prevent installation of devices that match any of these device IDs** → **Enabled** → **Show…** → paste each Hardware ID → **OK**.
-   - **Conflict / edition note:** Windows Home does not ship `gpedit.msc`. The source PDF links a third-party `gpedit` workaround; official Microsoft Group Policy management for device installation targets Pro, Enterprise, and Education editions (where the policy writes to `HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceInstall\Restrictions\DenyDeviceIDs`).
-3. **Refresh policy and verify.** Run `gpupdate /force` from an elevated prompt. Optional: enable **Also apply to matching devices that are already installed** only if you intentionally want Windows to block updates for the currently installed instance.
-4. **How to unblock a device later.** Return to **Prevent installation of devices that match any of these device IDs**, remove the device’s Hardware IDs from **Show…** (or set the policy back to **Not Configured**), and run `gpupdate /force` before installing the new driver.
-
-## Official references
-
-- [Manage device installation with Group Policy (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/client-management/client-tools/manage-device-installation-with-group-policy)
+- [Device installation policies and the effect of retroactive blocking](https://learn.microsoft.com/en-us/windows/client-management/client-tools/manage-device-installation-with-group-policy#understanding-implications-of-applying-prevent-policies-retroactive)
 - [Hardware IDs overview (Microsoft Learn)](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hardware-ids)
+- [Group Policy refresh options](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpupdate)

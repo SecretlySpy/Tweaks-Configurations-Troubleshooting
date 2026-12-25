@@ -1,6 +1,6 @@
 ---
-title: Restored source hyperlinks, syntax clarifications, and safer alternatives
-description: Restores all 10 source links omitted from the plain transcript, flags legacy or risky procedures, and pairs them with official Microsoft documentation.
+title: Windows servicing, recovery commands, and source references
+description: Check which Windows update path applies, use current recovery references, and locate the ten original Word and PDF links.
 guide: windows-troubleshooting-compendium
 sources:
   - Setups/OS Environment/Windows/Troubleshooting and Tweak Guides for Windows/Troubleshooting and Tweak Guides for Windows.docx
@@ -10,41 +10,60 @@ platforms: [windows]
 category: troubleshooting
 ---
 
-## Restored source hyperlinks
+### Check your Windows edition before using KB5015684
 
-The `.docx` and `.pdf` originals contain 10 inline hyperlinks, while the combined web transcript surfaced only three raw URLs. The original links are listed below alongside current status and safer official alternatives:
+Open **Settings → System → About → Windows specifications**. Read **Edition**, **Version**, and **OS build** together.
 
-| Topic in original | Source-authored reference | Clarification & official alternative |
-| --- | --- | --- |
-| ReadyBoost (Windows 7/8) | HatsOffSecurity ReadyBoost guide · YouTube ReadyBoost Methods 2 & 3 | **Legacy procedure.** Modern Windows 10/11 SSD systems do not benefit from ReadyBoost. |
-| Missing `msvcp140_codecvt_ids.dll` / `mfc140u.dll` | `dll-files.com` individual DLL pages · TechPowerUp Visual C++ All-in-One | **Safety recommendation:** avoid downloading standalone `.dll` files from third-party sites. Install the official [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) instead (x64 and x86 if 32-bit apps need it). |
-| GeForce Experience Error `14109` (NV Telemetry) | Reddit `r/GeForceExperience` fix thread · NVIDIA GeForce Forums thread | Community threads for legacy GeForce Experience; NVIDIA App replaces GeForce Experience on newer driver releases. |
-| Enable / disable Hyper-V on Windows 11 | PromptResolve Hyper-V methods | See exact DISM syntax verification below and [Microsoft’s Hyper-V installation guide](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v). |
-| Google Play Store on Windows 11 | YouTube WSA tutorial | **Legacy / discontinued.** Microsoft ended support for Windows Subsystem for Android (WSA) on March 5, 2025. |
-| Prevent Chrome extension uninstallation | TheWindowsClub Chrome extension guide | See the repository’s [Require an extension on managed Chrome](/Tweaks-Configurations-Troubleshooting/reference/chrome-extension-policy/) reference for Chrome’s documented `ExtensionInstallForcelist` policy. |
-| Windows 10 IoT LTSC 21H2 → 22H2 (`KB5015684`) | Direct `.msu` link in source | Verify package hashes against the [Microsoft Update Catalog search for KB5015684](https://www.catalog.update.microsoft.com/Search.aspx?q=KB5015684). |
+<dl class="companion-choices">
+  <div>
+    <dt>Windows 10 IoT Enterprise LTSC 2021</dt>
+    <dd>Version <strong>21H2</strong>, build <strong>19044</strong>. Use the quality and security updates for the LTSC 2021 release. Microsoft lists those updates under <a href="https://learn.microsoft.com/en-us/windows/iot/iot-enterprise/whats-new/release-history#windows-iot-enterprise-ltsc-releases">IoT Enterprise LTSC releases</a>.</dd>
+  </div>
+  <div>
+    <dt>Windows 10 IoT Enterprise · General Availability Channel</dt>
+    <dd>Microsoft lists <strong>22H2</strong>, build <strong>19045</strong>, in this channel. <a href="https://support.microsoft.com/en-us/servicing/os/windows-10/2022/06/kb5015684-featured-update-to-windows-10-version-22h2-by-using-an-enablement-package">KB5015684</a> was the enablement package for eligible releases in this channel. Microsoft distributed it through Windows Update and WSUS.</dd>
+  </div>
+</dl>
 
-## Command syntax & recovery clarifications
+<div class="notice notice--warning companion-callout">
+  <p><strong>Keep LTSC 2021 on its LTSC servicing path.</strong> Treat the original standalone package reference as historical. Microsoft lists the Update Catalog as unavailable for KB5015684. For a move to a newer LTSC release, follow the deployment guidance for that release.</p>
+</div>
 
-- **DISM Hyper-V commands:** In Command Prompt (`DISM`), switches use forward slashes (`/`). Use:
+### Command syntax and recovery
+
+- **Hyper-V.** The Command Prompt version of DISM uses `/All`. Check edition and hardware requirements in [Microsoft’s Hyper-V installation guide](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v) before changing the feature.
   ```cmd
   DISM /Online /Enable-Feature /All /FeatureName:Microsoft-Hyper-V
   DISM /Online /Disable-Feature /FeatureName:Microsoft-Hyper-V-All
   ```
-  The source table’s enable row mixes `-All` (a PowerShell `Enable-WindowsOptionalFeature` parameter) into a `DISM` command; `/All` is the valid `DISM` switch.
-- **HPET rollback conflict:** The original notes suggest `bcdedit /set useplatformclock true` to "re-enable" default timing. On modern Windows 10/11 systems, `useplatformclock` is **not set** by default—forcing it to `true` locks Windows to the slower HPET timer. To return to Windows defaults, delete both overrides and reboot:
+- **Timer rollback.** Microsoft documents `useplatformclock` and `disabledynamictick` as debugging settings. If you added an override to a boot entry that previously used Windows defaults, remove the value you added and restart. For a previously configured value, restore the recorded setting instead.
   ```cmd
   bcdedit /deletevalue useplatformclock
   bcdedit /deletevalue disabledynamictick
   ```
-- **Disabling C-States (`intelppm.sys`):** Renaming `intelppm.sys` or setting its `Start` value to `4` disables Intel processor power management completely, preventing turbo/frequency scaling and increasing heat and power draw. Keep a System Restore point or Windows Recovery Environment access ready before testing.
-- **System image repair order:** When repairing corrupted OS files, run `DISM /Online /Cleanup-Image /RestoreHealth` first so the component store is healthy, then run `sfc /scannow`.
+- **Processor power management.** Use Windows power settings and the device manufacturer’s guidance before changing a system driver or its service configuration. [Microsoft processor power management options](https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/configure-processor-power-management-options)
+- **System image repair.** Run `DISM /Online /Cleanup-Image /RestoreHealth` before `sfc /scannow` so the component store is ready for System File Checker.
 
-## Official references
+### Original hyperlink inventory
 
-- [Latest supported Visual C++ Redistributable downloads (Microsoft Learn)](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+The Word and PDF versions contain the same ten hyperlinks. Use the PDF page numbers to locate the exact originals. The current guidance column identifies usable references and replacements.
+
+| PDF page | Original reference | Current guidance |
+| --- | --- | --- |
+| 7 | [Hats Off Security · Force Enabling ReadyBoost](https://hatsoffsecurity.com/2015/05/31/force-enabling-readyboost-windows-78/comment-page-1/) | Historical Windows 7/8 procedure. |
+| 7 | ReadyBoost methods 2 and 3 · YouTube | The video could not be verified. See the first ReadyBoost entry for the source context. |
+| 9 | `msvcp140_codecvt_ids.dll` · DLL-Files.com | Use Microsoft’s [Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) for the app’s architecture. |
+| 9 | `mfc140u.dll` · DLL-Files.com | Use the Microsoft redistributable for the affected app. |
+| 9 | Visual C++ Redistributable All-in-One · TechPowerUp | Third-party bundle. Use official Microsoft installers for the runtimes the app requires. |
+| 12 | GeForce Experience Error `14109` · Reddit | The old workaround changes broad folder permissions. Check [NVIDIA’s current app guidance](https://www.nvidia.com/en-us/geforce/news/nvidia-app-download-and-features/) for supported hardware. |
+| 12 | GeForce Experience Error `14109` · NVIDIA forums | Legacy forum thread. Use [NVIDIA’s support resources](https://www.nvidia.com/en-us/support/) for a current driver or app issue. |
+| 12 | Enable or disable Hyper-V · PromptResolve | The original destination redirects to unrelated content. Use [Microsoft’s Hyper-V installation guide](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v). |
+| 13 | Google Play Store on Windows 11 · YouTube | Legacy Windows Subsystem for Android procedure. [Microsoft’s availability notice](https://support.microsoft.com/en-us/windows/apps/mobileapps/apps-from-the-amazon-appstore) records its removal in March 2025. |
+| 13 | [Chrome extension removal policy · TheWindowsClub](https://www.thewindowsclub.com/prevent-uninstallation-of-chrome-extensions) | Use [Require an extension on managed Chrome](/Tweaks-Configurations-Troubleshooting/reference/chrome-extension-policy/) for Google’s current policy references. |
+
+### Official recovery references
+
 - [Repair a Windows image with DISM (Microsoft Learn)](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image)
 - [System File Checker (`sfc`) reference (Microsoft Learn)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc)
 - [BCDEdit `/set` options (Microsoft Learn)](https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/bcdedit--set)
-- [Install Hyper-V on Windows (Microsoft Learn)](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v)
 - [PowerCfg command-line options (Microsoft Learn)](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/powercfg-command-line-options)

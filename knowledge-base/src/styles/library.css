@@ -543,6 +543,41 @@ body {
   margin: .7rem 0;
 }
 
+.companion-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .75rem;
+  margin: 1rem 0;
+}
+
+.companion-choices > div {
+  padding: .85rem 1rem;
+  border: 1px solid var(--fn-border-soft);
+  border-block-start: 3px solid var(--fn-accent);
+  border-radius: .5rem;
+  background: var(--fn-bg-secondary);
+  overflow-wrap: anywhere;
+}
+
+.companion-choices dt {
+  margin-block-end: .35rem;
+  color: var(--fn-text);
+  font-weight: 700;
+}
+
+.companion-choices dd {
+  margin: 0;
+}
+
+.companion-copy .companion-callout {
+  display: block;
+  margin: 1rem 0;
+}
+
+.companion-copy .companion-callout p {
+  margin: 0;
+}
+
 .companion-copy :is(ul, ol) {
   padding-inline-start: 1.35rem;
 }

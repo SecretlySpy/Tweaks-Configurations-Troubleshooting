@@ -16,4 +16,4 @@ Use this procedure on a Chrome installation you administer. Force-installed exte
 4. Reload the policies at `chrome://policy`. Confirm Chrome reports `ExtensionInstallForcelist` and each entry you intend to manage. Check the installed extension at `chrome://extensions`.
 5. To reverse your change, remove the affected entry through the same management channel and reload policies. Keep other administrators' entries intact.
 
-[Chrome Enterprise policy reference](https://chromeenterprise.google/policies/#ExtensionInstallForcelist) · [Manage Chrome extensions with policies](https://support.google.com/chrome/a/answer/2714278)
+[Chrome Enterprise policy reference](https://chromeenterprise.google/policies/#ExtensionInstallForcelist) · [Set Chrome app and extension policies on Windows](https://support.google.com/chrome/a/answer/7532015?hl=en)
