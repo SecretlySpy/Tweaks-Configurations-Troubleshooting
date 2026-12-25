@@ -241,7 +241,7 @@ graph TD
 | `language-translator.md` | Multi-Lingual Translation | EN $\leftrightarrow$ Filipino / Tagalog / Taglish translation without code distortion |
 | `mathematical-inquiries.md` | Mathematics & Quantitative | Symbolic math, algorithmic proofs, complexity, and statistical modeling |
 | `product-reviewer.md` | Product Quality Review | Feature audits, usability evaluations, and edge-case validation |
-| `prompt-enhancer.md` | AI Prompt Engineering | Structured system prompts, few-shot examples, and boundary conditions |
+| `ai-engineering-&-prompt-specialist.md` | AI engineering, agents and automation | Guided builds, evaluation, structured system prompts, few-shot examples, and boundary conditions |
 | `spoon-feed-reviewer.md` | Progressive Learning | Step-by-step explanatory breakdowns for complex concepts |
 | `tech-companion.md` | Technical Guidance | System administration, toolchain configuration, and operational diagnostics |
 
