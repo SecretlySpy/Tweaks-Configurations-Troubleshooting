@@ -562,3 +562,14 @@ Record PASS, FAIL, UNVERIFIED, or N/A in an allowed work record when formal veri
 ## Conditional methods
 
 Group related controls by proximity and similarity. Use progressive disclosure for complex choices. For pointing tasks compare Fitts index log2(1+D/W) with distance and effective width in like units. Use Hick–Hyman choice complexity only as a heuristic for comparable options. Avoid predicting seconds without calibration. Check focus, reduced motion, target spacing exceptions and contrast in each state per WCAG 2.2. Review incomplete axe findings manually. Verify small screens and preserve unrelated properties.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Interaction and visual audit
+Use Nielsen's ten checks on a concrete task: status visibility, real-world language, control and undo, consistency, error prevention, recognition over recall, flexibility, minimalism, error recovery and help. For each issue record task, evidence, consequence, fix and retest. Jakob's Law favors familiar conventions when they match user expectations. Use isolation (von Restorff) for one meaningful difference and test first/last placement (serial position) rather than assuming recall. Keep essential actions visible.
+For measured tasks use MT=a+b log2(1+D/W) with fitted constants. Equal-choice Hick approximation RT=a+b log2(n+1) depends on comparable search and familiarity. Do not optimize by count alone. Build a type scale base × ratio^step. 16 × 1.25² = 25 px. Align text to a grid and test zoom and long strings.
+For sRGB normalize each channel c to 0–1. Linearize by c/12.92 when c≤0.04045, otherwise ((c+0.055)/1.055)^2.4. L=0.2126R+0.7152G+0.0722B. Contrast=(lighter L+0.05)/(darker L+0.05), black/white = 21. Composite transparency first. Use hue for grouping, saturation for emphasis and luminance for legibility. Pair color with shape or text. Verify applicable WCAG scope and keyboard focus separately.
+
+Selected background source: <https://media.nngroup.com/media/articles/attachments/Heuristic_Summary1_A4_compressed.pdf#page=1>

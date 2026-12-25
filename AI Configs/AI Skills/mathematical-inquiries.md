@@ -92,3 +92,14 @@ Choose the minimum useful method/resource; do not create competing orchestrators
 ## Conditional methods
 
 Select an exact proof, symbolic manipulation, numerical approximation or statistical estimate by domain. Check units and admissible values before operations. For iterative methods specify convergence assumptions, residual, tolerance and iteration limit. Test counterexamples, substitute roots and verify independently. For finite approximations use abs(a−b) ≤ max(r × max(abs(a),abs(b)), t) with justified relative r and absolute t near zero, never as proof of exact equality. Distinguish conditional probabilities, sampling assumptions and confidence from certainty.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Method and proof selection
+State domain, hypotheses and desired result. Use a direct implication for definitions, induction with explicit base and step for recurrences, or contradiction for impossibility. A single counterexample disproves a universal claim. Apply Pythagoras only to right triangles, triangle inequality to valid norms and the mean value theorem only with continuity on the closed interval and differentiability inside. For the fundamental theorem of calculus check continuity before differentiating an integral with a moving bound and apply the chain rule.
+For roots bracket a sign change in a continuous function, bisect and retain the sign-changing half until interval width ≤ tolerance. Newton uses x_next=x−f(x)/f′(x). For x²−2 starting at 1.5, next = 1.416667. Guard zero derivatives, divergence and domain exits. Check residual and bracket independently. For quadrature compare refined trapezoid sums, splitting at discontinuities.
+For Ax=b inspect dimensions and rank, use pivoted elimination for ordinary square systems, QR for full-rank least squares and SVD for rank deficiency. Report residual and conditioning separately. For probability check P(A|B)=P(A∩B)/P(B) with positive denominator. For paired data analyze within-pair differences. For independent unequal-variance means use Welch when appropriate. Report effect, interval and assumptions. Distinguish descriptive summaries from inference.
+
+Selected background source: <https://dlmf.nist.gov/3.8>

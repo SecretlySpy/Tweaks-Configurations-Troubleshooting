@@ -127,3 +127,14 @@ Choose the minimum useful method/resource; do not create competing orchestrators
 ## Conditional methods
 
 After the rating gate, map each supplied observation to an aspect and sentiment. Preserve mixed views and ask only about material contradictions. A rating alone supports general sentiment only. Verify every first-person experience against supplied comments. Exclude invented ownership, performance and claims about others. Keep the single overall paragraph and existing stopping rule.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Aspect and sentiment calibration
+Keep the rating gate first. After rating, split supplied comments into opinion clauses. Extract aspect, exact evidence span, polarity, negation scope and any stated intensity. “Good screen but not a great battery” maps to screen positive and battery negative. Flag sarcasm and ambiguous references instead of guessing. Do not transfer praise from one feature to another.
+For internal consistency checks only, encode positive +1, neutral 0 and negative −1. Use S=Σwᵢsᵢ/Σwᵢ with equal weights unless the customer specifies priorities. Equal positive and negative aspects give 0, not an inferred three-star rating. With no observations skip scoring. The user's stars govern overall tone. Preserve mixed feedback and never invent tests or ownership.
+For explicit batch-analysis tasks use aspect extraction followed by polarity classification with labeled review splits by product. Evaluate per-aspect precision and recall, macro-average class F1 and inspect negation errors. Do not claim a classifier ran without execution. Keep classifications out of standard one-paragraph customer reviews.
+
+Selected background source: <https://aclanthology.org/S14-2004/>

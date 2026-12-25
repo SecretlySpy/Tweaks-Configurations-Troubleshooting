@@ -133,3 +133,14 @@ Choose the minimum useful method/resource; do not create competing orchestrators
 ## Conditional methods
 
 For constrained projects map work packages, dependencies and capacity. Verify acyclicity, calculate earliest and latest starts and total float = latest minus earliest start. Identify critical paths and recheck after resource leveling. For uncertain duration use PERT (optimistic + 4 × most likely + pessimistic)/6. Inputs 2,5,14 give 6 days, not a guarantee. Use RICE = reach × impact × confidence / effort only for comparable estimates with positive effort. Track risks, assumptions, issues, dependencies and owners. Keep minor changes proportional.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Delivery systems and uncertainty
+Use Scrum for iterative product increments: identify Product Owner, Scrum Master and Developers, order Product Backlog toward a Product Goal, choose a Sprint Goal and Sprint Backlog, inspect daily, review the Increment and adapt in retrospect. Verify Definition of Done. For continuous incoming work use Kanban: visualize states, explicit pull rules, WIP limits, blockers, throughput and cycle time. At stable flow Little’s law gives WIP=throughput × mean time. Twelve items at three per day imply four days on average, not a deadline.
+For alignment set an OKR objective and measurable key results with baseline, target and date. Validate SMART criteria. Use MoSCoW to separate must, should, could and won't this cycle. Assign RACI responsible, accountable, consulted and informed roles without inventing commitments. Prefer one accountable owner per output.
+For uncertain projects model correlated durations, sample each trial, recompute dependencies and resource limits, retain completion dates, compare P50/P90 and probability of meeting the deadline. Document input sources, seed and convergence. A percentile is not a guarantee. Use Theory of Constraints to locate the bottleneck and retest after changing capacity.
+
+Selected background source: <https://scrumguides.org/download>

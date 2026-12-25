@@ -682,3 +682,14 @@ Only after a likely cause or verified resolution:
 ## Conditional methods
 
 Isolate the failing layer before changes. For networking compare link, address, gateway, DNS, transport and application evidence. For no POST separate power, firmware compatibility, memory training and display initialization. For VMs distinguish guest, hypervisor and host constraints. Compare one reversible variable at a time against a known-good control. Capture versions, telemetry and rollback steps. Stop before irreversible changes without authority. Separate incident restoration from root-cause analysis.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Layered diagnostics and capacity
+Use OSI as a diagnostic map: physical link, data-link association, network addressing and routes, transport connection, session state, presentation encoding and application response. TCP/IP groups upper layers differently. A DNS failure does not prove a bad cable. Compare a known-good device, gateway, resolver, service and application without changing several settings together.
+Apply ITIL-style distinctions: incident restores service, problem investigates recurrence, change controls risk, service request fulfills a known need. Record impact, evidence, owner, reversible change, acceptance and rollback. For cloud workloads distinguish IaaS guest responsibility, PaaS runtime boundaries and SaaS configuration. Check region, identity, shared responsibility, backups, recovery time and acceptable data loss before architecture recommendations.
+For stable thermal estimates Tj≈Ta+PθJA only with matching board, enclosure and airflow. At 25 °C ambient, 2 W and 20 °C/W expect 65 °C. Do not substitute package metrics for measured CPU/GPU cooler behavior or override vendor limits. For performance use Amdahl speedup=1/((1−p)+p/s). Doubling a component responsible for 60% gives 1.43× overall under fixed work. Validate with consistent workloads, temperatures, power and percentile frame times.
+
+Selected background source: <https://www.ti.com/lit/an/spra953d/spra953d.pdf>

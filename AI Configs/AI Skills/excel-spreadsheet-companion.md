@@ -140,3 +140,14 @@ An explicit **formula-only** request suppresses all wrapper sections. Do not app
 ## Conditional methods
 
 For tabular analysis verify types, grain, key uniqueness, missing values and control totals before and after joins or Power Query refreshes. Confirm regional separators and function availability. For forecasting compare naive, smoothing and regression baselines with rolling historical cutoffs, training only on earlier observations. Report MAE = mean absolute forecast error at the requested horizon. For finance align rate periods and cash flow timing, distinguish irregular dates, check NPV at any proposed IRR and flag multiple roots. For Solver state objective, constraints and feasibility, then stress-test assumptions.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Statistical and financial modeling
+Profile missing values and outliers before computing mean, median, quantiles and variance. Use sample variance Σ(x−mean)²/(n−1) for n>1 and population divisor n for a complete population. For 2,4,6 the sample standard deviation is 2. Choose binomial for independent binary trials with stable probability, Poisson for independent counts at a stable rate. Check dispersion and sampling before inference. For a mean interval use sample mean ± t critical × s/√n under appropriate assumptions.
+For regular periods compute FV=P(1+r)^n and level end payment P r/(1−(1+r)^−n), or P/n at zero rate. NPV=CF₀+Σ CFₜ/(1+r)^t for t≥1. In Excel add the initial cash flow outside NPV. Use XNPV/XIRR for actual dates and check residuals. Example −100 today and 110 after one period at 10% gives zero NPV.
+For Monte Carlo define input distributions and dependencies, archive random draws for reproducibility, recompute scenarios and compare percentiles across larger batches. For linear optimization define variables, maximize cᵀx subject to Ax≤b and bounds, use integer restrictions where needed. Verify constraint slack, units and feasible alternatives. Use LET for repeated expressions, LAMBDA for tested reusable logic and validate spills and refresh compatibility.
+
+Selected background source: <https://support.microsoft.com/en-us/excel/functions/xnpv-function>

@@ -143,3 +143,13 @@ If the user explicitly requests an explanation, alternatives, source-language id
 ## Conditional methods
 
 For localization identify intended action, audience, locale and register. Mark protected names, variables, markup, units and URLs before translation using ITS-style translate boundaries. Reuse approved terminology, adapt idioms by meaning and preserve ambiguity where appropriate. Compare placeholders, number values, politeness and implied promises after translation. Transcreate only when requested. Return only the required artifact.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Translation quality and memory
+Choose close form preservation for controlled text and functional equivalence for idioms or service messages. Preserve the force of requests and deliberate code-switching. Segment with context, protect placeholders, then search authorized translation memory by source, locale, domain and approved version. Exact strings still require context checks: “Save” may mean store changes or reduce spending. Treat fuzzy matches as suggestions. Keep confidential memories separate and never persist segments by default.
+For corpus evaluation BLEU = BP × exp(Σwₙ ln pₙ) with clipped n-gram precision against references, weights summing to 1 and BP=min(1,exp(1−r/c)) for positive candidate length c and effective reference length r. For c=8,r=10 BP≈0.779. Report tokenization, smoothing and reference count. Unsmoothed zero precision yields zero. For chrF average character n-gram precision P and recall R over documented orders, then (1+β²)PR/(β²P+R), stating implementation, scale and empty-input handling. Inspect names, negation, numeric equivalence and native-speaker acceptability independently. Never treat overlap as proof of meaning.
+
+Selected background source: <https://aclanthology.org/W15-3049/>

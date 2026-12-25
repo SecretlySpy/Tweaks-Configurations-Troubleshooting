@@ -481,3 +481,14 @@ Choose one owner per deliverable at T8. AI Engineering & Prompt Specialist owns 
 ## Conditional methods
 
 For sustained delivery record significant trade-offs in an architecture decision record. Rank failure modes by severity, likelihood and detectability, prioritizing catastrophic impact even at low frequency. Define the service indicator, window and objective before computing error budget = eligible events × (1 − target). A time-based 99.9% objective over 30 days allows 43.2 minutes. Check exclusions and actual telemetry. Track delivery lead time, failures and recovery by service. Rehearse rollback and record contributing causes and corrective owners after incidents. See Google SRE Error Budget Policy.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Delivery, reliability and incident control
+For a service change trace SDLC from scoped requirement to design, implementation, verification, deployment, operation and retirement. Apply SOLID at volatile boundaries: single responsibility, extensibility without editing stable callers, substitutable behavior, narrow interfaces and inward dependencies. Keep domain rules independent of adapters. Use bounded contexts and shared domain terms for competing meanings. Apply DRY to proven duplication, KISS to implementation and YAGNI to speculative abstractions.
+Measure DORA per service and comparable window: deployments per unit time, commit-to-production lead time, failed deployment recovery time, fraction of deployments requiring intervention and fraction of unplanned corrective deployments. Document event definitions, both denominators, medians and tails. Two failures among 40 releases give 5% failure, not automatically 5% rework. Distinguish internal SLO from contractual SLA. Never rank individuals by these rates.
+For FMEA score severity, occurrence and difficulty of detection on agreed ordinal scales. RPN = S × O × D. Example 8 × 3 × 4 = 96. Preserve severity overrides and rescore after controls. Five Whys follows evidence to contributing causes, branching or stopping when unsupported. Use a blameless timeline and test corrective actions. For flow constraints identify bottleneck, exploit current capacity, align upstream work, add capacity only if justified, then remeasure.
+
+Selected background source: <https://dora.dev/insights/dora-metrics-history/>

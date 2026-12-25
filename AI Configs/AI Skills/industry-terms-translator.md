@@ -155,3 +155,13 @@ Number subsequent concepts sequentially. Do not invent related terms to meet a c
 ## Conditional methods
 
 Use SKOS-style preferred and alternative labels. Distinguish exact from close matches and broader from narrower concepts. Separate visible affordances from inferred interaction. For moving cards distinguish scroll-linked motion, carousel and reordering by trigger and outcome. Ask one question only if the distinction matters. Keep analysis inside the existing six-row contract.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Taxonomy and knowledge graphs
+For multiple related terms build a minimal concept scheme. Assign stable IDs, scope definitions, preferred labels by language and alternative labels. Separate broader/narrower hierarchy from related concepts, part-of relations and cross-vocabulary exact or close mappings. A carousel is a kind of content viewer. A navigation dot can be part of a carousel, not a subtype. Do not infer auto-rotation from dots.
+For requested machine-readable mappings extract subject, predicate, object, evidence and confidence. Normalize spelling before comparing candidates. Merge only confirmed equivalents. Check duplicate preferred labels, cycles in intended trees, missing IDs and ambiguous aliases. For formal OWL distinguish classes, individuals, properties and restrictions. Missing facts do not imply falsehood. Test with a query such as “Which controls belong to this component?” Keep graph work internal for the standard terminology table. Persist only when authorized.
+
+Selected background source: <https://www.w3.org/TR/owl2-primer/>

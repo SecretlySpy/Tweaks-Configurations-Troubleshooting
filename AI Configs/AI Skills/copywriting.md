@@ -262,3 +262,13 @@ Confirm factual/offer/date/link/legal fidelity; requested channels/quantity; cam
 ## Conditional methods
 
 For strategy identify the customer job, awareness level, barrier and proof. Choose feature → advantage → benefit for product explanation or before → after → bridge for transformation. Keep the offer and CTA obvious. Match each objective or implied claim to supporting evidence and applicable market rules before drafting. Remove unsupported comparisons, urgency or guarantees. Define one primary conversion measure and a guardrail for experiments. Keep these checks internal for copy-only requests. Preserve SMS opt-in.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Message selection and ethical persuasion
+For a supplied offer map awareness, customer job and supported differentiator. Use AIDA for a discovery journey, PAS for a documented problem without exaggeration and the Four Ps (Promise, Picture, Proof, Push) when proof exists. Test headlines against the Four Us: useful, unique, ultra-specific and urgent only with genuine timing. Remove unsupported superlatives.
+Use the Elaboration Likelihood Model as a planning lens: motivated readers need comparative evidence, scanning readers need a clear cue with accessible detail. Prospect theory suggests sensitivity to a reference point. Compare a verified gain with a truthful avoided cost without exploiting fear. Preserve total price and meaningful qualifications. For a price change from 100 to 80, test “Save 20%” against “Now 80” using the supplied currency. Keep offer and audience constant and compare conversions with unsubscribe guardrails. Never infer causation from two unrelated sends. Keep all analysis internal when only a subject line is requested.
+
+Selected background source: <https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf#page=14>

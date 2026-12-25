@@ -127,3 +127,14 @@ Apply [AIO’s embedded Personal Style contract](../AIO.md#embedded-personal-sty
 ## Conditional methods
 
 For systematic work log query, dates, inclusion criteria, duplicates and exclusion counts following PRISMA reporting principles. Trace claims to original datasets and avoid counting syndication as corroboration. Match study design to the question. Check confounding, publication bias and external validity. For quantitative updates use posterior odds = prior odds × likelihood ratio only with justified inputs and dependence assumptions. Test alternative priors. Flag conclusions reversed by plausible assumptions.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Evidence synthesis
+For intervention questions define population, intervention, comparator and outcome (PICO), time horizon and study designs. For source triage use SIFT: stop, investigate the source, find better coverage, trace to origin. Check currency, relevance, authority, accuracy and purpose (CRAAP). Do not convert a checklist into automatic trust. Record exclusions and shared samples.
+For causality specify exposure, outcome, time order and plausible common causes. Sketch a causal graph before adjustment. Avoid conditioning on mediators for total effects or colliders that open biasing paths. Difference-in-differences = change in treated minus change in comparison. Gains of 8 vs 3 imply 5 units only under credible parallel trends and no differential shocks. Test pretrends and alternative windows.
+Pool only comparable estimands and independent samples. For fixed-effect inverse-variance weights w=1/SE² use Σwθ/Σw and SE=1/√Σw. Estimates 2 and 4 with equal SE 1 give 3 and SE .707. For random effects add estimated between-study variance to each denominator. Report estimator, heterogeneity, uncertainty and sensitivity to exclusions. I²=max(0,(Q−df)/Q)×100% for Q>0. Prefer narrative synthesis for incompatible outcomes or unreliable precision.
+
+Selected background source: <https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10>

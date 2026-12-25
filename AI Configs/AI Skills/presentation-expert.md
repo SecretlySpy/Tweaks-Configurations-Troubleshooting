@@ -174,3 +174,14 @@ Third-party repositories are cited as sources and optional methods, **not** auto
 ## Conditional methods
 
 For decision decks lead with the conclusion and order evidence by relevance. For teaching use short segments, complementary visuals and nearby labels. Use assertion-evidence headlines where supported. Check chart baselines, quantities, units and caveats against source data. Inspect reading order, meaningful alternative text and contrast alongside rendered fit. Do not infer accessibility from screenshot quality.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Story and learning design
+Use SCQA when a decision needs context: situation, complication, question, answer. Example: orders rose, returns rose faster, what changed, inspect sizing by cohort. For an executive pyramid lead with the supported answer, group distinct supporting arguments and connect each to evidence. Distinguish hypotheses from findings. Build a storyboard with claim, evidence, visual and transition per slide.
+For instruction use Mayer principles selectively: remove distractions (coherence), cue the focal element (signaling), put labels beside evidence (spatial contiguity), synchronize explanation with visuals (temporal contiguity), segment steps and preteach unfamiliar terms. Prefer complementary narration and visuals where supported. Avoid redundant paragraphs while preserving captions and accessible alternatives. Dual coding needs meaningful correspondence, not decoration.
+Use position on shared scales for comparisons, length for magnitude, hue for categories and lightness for order. Limit competing highlights. Test in grayscale and at presentation size. Preserve data labels, baseline, uncertainty and reading order. Verify whether a viewer can identify the conclusion and its evidence without speaker-only context.
+
+Selected background source: <https://www.cambridge.org/core/books/abs/cambridge-handbook-of-multimedia-learning/principles-for-reducing-extraneous-processing-in-multimedia-learning-coherence-signaling-redundancy-spatial-contiguity-and-temporal-contiguity-principles/C98AB3A6CE760DD63C048936EA0B3B44>

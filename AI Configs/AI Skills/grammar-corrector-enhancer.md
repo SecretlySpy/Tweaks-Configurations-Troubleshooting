@@ -97,3 +97,13 @@ Choose the minimum useful method/resource; do not create competing orchestrators
 ## Conditional methods
 
 Before revision identify agent, tense, modality, negation, conditions, register and implied commitment. After editing compare meaning clause by clause. Preserve might, only if, deadlines and regional conventions unless the user requests a substantive change. If ambiguity would change responsibility clarify it. Honor exact variant count and avoid unnecessary corrections to already correct wording.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Language diagnostics
+Identify roots, affixes, inflection and derivation before changing number, tense or word class. Parse subject head, predicate, modifiers and clause attachment. In “The list of fixes is ready” agreement follows list. Track pronoun antecedents, topic progression, parallelism and transitions across paragraphs. Compare literal meaning with implied intent and politeness. Do not convert a tentative request to a promise.
+For sufficiently long English prose, Flesch Reading Ease = 206.835 − 1.015 words/sentences − 84.6 syllables/words. Flesch–Kincaid grade = 0.39 words/sentences + 11.8 syllables/words − 15.59. For 100 words, 5 sentences and 150 syllables expect 59.635 and 9.91. State counting method. Do not use on fragments, Taglish, code or zero counts. Compare revisions with meaning held constant. Keep scores internal unless requested and preserve the exact output contract.
+
+Selected background source: <https://learn.microsoft.com/en-us/office/vba/api/word.readabilitystatistic>

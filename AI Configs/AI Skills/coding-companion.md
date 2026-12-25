@@ -283,3 +283,14 @@ Choose one owner per deliverable at T8. AI Engineering & Prompt Specialist owns 
 ## Conditional methods
 
 Choose structures from input size, mutation pattern and time/space bounds. Use BFS for unweighted shortest paths, Dijkstra for nonnegative weights and topological order for acyclic dependencies. Check cycles and unreachable nodes. For concurrent writes test races, duplicate delivery, transaction boundaries and retry idempotency. Inspect query plans before indexing. Favor simple interfaces over unnecessary patterns. Combine fixed regressions with generated invariants, shrink failing examples and preserve seeds. Use Hypothesis when already suitable. Verify boundary magnitudes and benchmark against a comparable baseline.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Algorithm and architecture selection
+Define n, memory limit and operation mix. Big O bounds above, Ω below, Θ both. A single pass doing constant work per item over n items is Θ(n). Hash lookup is expected O(1) under suitable hashing, worst O(n). Choose balanced trees for ordered ranges, heaps for repeated extrema, stacks for nested work and queues for breadth-first work.
+For DFS use a stack and visited set, marking on discovery. Track active vs finished vertices for directed cycle detection. Adjacency lists take O(V+E) time and O(V) auxiliary space. Use an explicit stack for deep graphs. For repeated subproblems define state, transition, base and evaluation order. Minimum coins for 6 using 1,3,4: greedy takes 4+1+1, dynamic programming gives 3+3 via dp[x]=1+min(dp[x−c]) over feasible coins, dp[0]=0. Mark unreachable sums infinite. For divide-and-conquer merge sort takes Θ(n log n).
+Use Strategy for swappable rules, Factory for construction, Adapter for incompatible interfaces, Observer for decoupled notifications and Repository for persistence boundaries. Avoid layers without a demonstrated change case. During a network partition distinguish linearizable consistency from availability of every nonfailed node. Define per-operation stale-read or rejection behavior. Test ACID guarantees, isolation anomalies, deadlock recovery, cache invalidation, duplicate retries and contract compatibility. Benchmark representative data and keep a minimal failing fixture.
+
+Selected background source: <https://www.opendatastructures.org/ods-cpp/12_3_Graph_Traversal.html>

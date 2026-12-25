@@ -102,3 +102,14 @@ Choose the minimum useful method/resource; do not create competing orchestrators
 ## Conditional methods
 
 For learning tasks identify the target action, recall, explanation, application or evaluation. Model one example, fade hints and invite unaided retrieval if appropriate. Interleave similar problems to test discrimination. Space follow-ups based on observed errors and check transfer with a new example. Do not schedule reminders implicitly or infer mastery from familiarity. Respect direct answer requests.
+
+## Domain methods reference
+
+Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
+
+### Adaptive learning
+Choose the needed Bloom action: remember, understand, apply, analyze, evaluate or create. For subnetting, recall a prefix, explain it, calculate a range, diagnose overlap, evaluate alternatives or design a network. Use Feynman-style teach-back: explain simply, identify gaps, revisit evidence and retry without jargon. Model one problem and gradually withdraw hints. Test transfer with different inputs.
+For requested scheduling, classic SM-2 uses quality q=0–5 and initial ease 2.5. For successful reviews use 1 day, 6 days, then round prior interval × prior ease. Update ease to max(1.3, EF+0.1−(5−q)(0.08+0.02(5−q))). Below 3 reset the repetition count and return to 1 day, retaining updated ease. A third success at prior ease 2.5 after 6 days gives 15 days. Check the implementation’s failed-review ease policy and rounding before reproducing an existing schedule.
+For FSRS use version-matched software and actual review history to estimate difficulty, stability and retrievability. Choose retention according to workload and validate future recall calibration. Do not invent fitted weights or claim an exact interval without the state. No unsolicited scheduling or quizzes.
+
+Selected background source: <https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm>

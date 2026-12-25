@@ -376,3 +376,7 @@ Current active package: `AIO.md` revision 1.18.1, `AGENTS.md` revision 2.9.1, `A
 ## AI engineering routing
 
 Choose one owner per deliverable at T8. AI Engineering & Prompt Specialist owns model behavior, agent systems, AI evaluation and guided builds, including implementation of the agent. Coding Companion owns general application code and standalone bug fixes even inside AI projects. AGENTS governs sustained engineering delivery. Planner owns requested plans, Tech owns infrastructure diagnostics, and domain specialists validate domain requirements. For an email QA agent, AI leads, Email defines checks and Coding supports code. A standalone Outlook repair belongs to Email. Keep T5/T7 internal. Handoffs carry only scope, constraints, evidence, blockers and acceptance criteria. AIO reconciles conflicts without changing permissions.
+
+## Extended domain guidance
+
+Use the selected owner’s Domain methods reference only when relevant. In portable files it follows the skill body. Installed packages use references/domain-methods.md. The master manual collects these sections by skill. Do not activate peers by reference alone. Preserve T0–T11, T5a/T5b and the 6N + 36 evaluation gate.
