@@ -61,7 +61,7 @@ const activeOs = osItems.find((os) => activePath.startsWith(`/${os}/`)) ?? 'wind
             <path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         </a>
-        <div class="sidebar-subnav">
+        {isActive(`/${os}/`) && <div class="sidebar-subnav">
           {categoryItems.map((category) => {
             const categoryPath = `/${os}/${category.slug}/`;
             return (
@@ -70,7 +70,7 @@ const activeOs = osItems.find((os) => activePath.startsWith(`/${os}/`)) ?? 'wind
               </a>
             );
           })}
-        </div>
+        </div>}
       </div>
     ))}
 
@@ -87,6 +87,13 @@ const activeOs = osItems.find((os) => activePath.startsWith(`/${os}/`)) ?? 'wind
       </svg>
       <span>Saved Guides</span>
     </a>
+    <a class:list={['sidebar-link', { active: isActive('/reference/') }]} href={withBase('/reference/')} aria-current={isCurrent('/reference/')}>
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
+        <path d="M5 4.5h10.5A2.5 2.5 0 0 1 18 7v12.5H7.5A2.5 2.5 0 0 0 5 22V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+        <path d="M18 19.5H7.5A2.5 2.5 0 0 1 5 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+      </svg>
+      <span>Reference</span>
+    </a>
     <a class:list={['sidebar-link', { active: isActive('/source-fidelity/') }]} href={withBase('/source-fidelity/')} aria-current={isCurrent('/source-fidelity/')}>
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
         <path d="M12 3.5 19 6v5.1c0 4.4-2.7 7.7-7 9.4-4.3-1.7-7-5-7-9.4V6l7-2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
@@ -97,12 +104,5 @@ const activeOs = osItems.find((os) => activePath.startsWith(`/${os}/`)) ?? 'wind
   </nav>
   )}
 
-  {variant === 'default' && <div class="sidebar-status">
-    <span class="status-orb" aria-hidden="true"></span>
-    <div>
-      <strong>Local-first</strong>
-      <span>Progress stays in this browser.</span>
-    </div>
-  </div>}
 </aside>
 

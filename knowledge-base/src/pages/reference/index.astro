@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { companionHref, companions } from '../../lib/companion-guides';
+import { guides } from '../../lib/guide-data';
+import { withBase } from '../../lib/routes';
+
+const guideTitleById = new Map(guides.map((guide) => [guide.id, guide.title]));
+const fieldNotes = companions.filter(({ data }) => !data.guide);
+const sourceDetails = companions.filter(({ data }) => data.guide);
+const sections = [
+  { id: 'reference-guides', title: 'Reference guides', entries: fieldNotes },
+  { id: 'source-companions', title: 'Guide companions', entries: sourceDetails },
+];
+---
+
+<BaseLayout title="Reference" activePath="/reference/" wide>
+  <header class="page-header">
+    <h1>Reference</h1>
+    <p class="lede">Repository notes, command references, and details recovered from the original guides.</p>
+  </header>
+  {sections.map(({ id, title, entries }) => (
+    <section class="section-block reference-section" aria-labelledby={id}>
+      <div class="section-heading"><h2 id={id}>{title}</h2></div>
+      <ul class="reference-list">
+        {entries.map((entry) => (
+          <li>
+            {entry.data.guide && guideTitleById.has(entry.data.guide) && (
+              <span class="reference-parent">{guideTitleById.get(entry.data.guide)}</span>
+            )}
+            <a href={withBase(companionHref(entry))}>{entry.data.title}</a>
+            <p>{entry.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>

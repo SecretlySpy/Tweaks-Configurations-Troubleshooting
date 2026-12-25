@@ -14,12 +14,9 @@ const paths = {
   troubleshootingTweaks: 'guides/windows/troubleshooting-and-tweaks/',
 };
 
-test('homepage renders the approved information architecture without horizontal overflow', async ({ page }, testInfo) => {
+test('homepage shows the library title and platforms without horizontal overflow', async ({ page }, testInfo) => {
   await page.goto(paths.home);
-  const approvedHeading = testInfo.project.name === 'mobile-chromium'
-    ? 'A clearer way to find the fix'
-    : 'Your technical library, made easier to navigate';
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(approvedHeading);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Technical Resources');
   const osCards = page.locator('main .os-card');
   await expect(osCards).toHaveCount(3);
   await expect(osCards.filter({ hasText: 'Windows' })).toBeVisible();
@@ -281,5 +278,31 @@ test('structured tables render with headers and rows without layout overflow', a
   await expect(compTables).toHaveCount(2);
   await expect(compTables.first().getByRole('cell', { name: 'Cisco OpenDNS' })).toBeVisible();
   await expect(compTables.last().getByRole('cell', { name: 'powercfg -list' })).toBeVisible();
+});
+
+test('reference index, standalone references, and guide companion sections render cleanly', async ({ page }) => {
+  await page.goto('reference/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Reference' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Terminal shortcuts and file commands' })).toBeVisible();
+  const refResults = await new AxeBuilder({ page }).analyze();
+  expect(refResults.violations.filter((v) => ['serious', 'critical'].includes(v.impact))).toEqual([]);
+
+  await page.goto('reference/terminal-quick-reference/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Terminal shortcuts and file commands' })).toBeVisible();
+  const refOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(refOverflow).toBeLessThanOrEqual(1);
+
+  await page.goto('guides/windows/power-option-guides/');
+  const companion = page.locator('#companion-windows-power-options-companion');
+  await expect(companion).toBeVisible();
+  const companionImgs = companion.locator('img');
+  await expect(companionImgs).toHaveCount(2);
+  for (const img of await companionImgs.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toBeVisible();
+    expect(await img.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
+  }
+  const guideOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(guideOverflow).toBeLessThanOrEqual(1);
 });
 

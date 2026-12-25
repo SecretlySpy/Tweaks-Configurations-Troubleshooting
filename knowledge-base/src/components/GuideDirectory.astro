@@ -1,5 +1,6 @@
 ---
 import type { Guide } from '../lib/guide-data';
+import { companionHref, companions } from '../lib/companion-guides';
 import { withBase } from '../lib/routes';
 import GuideCard from './GuideCard.astro';
 
@@ -10,6 +11,7 @@ interface Props {
   emptyMessage?: string;
   variant?: 'cards' | 'rows';
   headingLevel?: 2 | 3;
+  includeReferences?: boolean;
 }
 
 const {
@@ -19,8 +21,10 @@ const {
   emptyMessage = 'No guides match these filters.',
   variant = 'cards',
   headingLevel = 2,
+  includeReferences = false,
 } = Astro.props;
 const EmptyHeading = headingLevel === 2 ? 'h2' : 'h3';
+const references = includeReferences ? companions.filter(({ data }) => !data.guide) : [];
 ---
 
 <section
@@ -56,9 +60,22 @@ const EmptyHeading = headingLevel === 2 ? 'h2' : 'h3';
       </label>
     </div>
   )}
-  <p class="directory-status" aria-live="polite" data-directory-status></p>
+  {showFilters && <p class="directory-status" aria-live="polite" data-directory-status></p>}
   <div class:list={['guide-grid', variant === 'rows' && 'guide-grid--rows']} data-directory-grid>
     {guides.map((guide) => <GuideCard guide={guide} variant={variant} headingLevel={headingLevel} />)}
+    {references.map((entry) => (
+      <article
+        class="guide-card guide-card--reference"
+        data-reference-card
+        data-guide-id={`reference:${entry.id}`}
+        data-placements={entry.data.platforms.map((platform) => `${platform}:${entry.data.category ?? ''}`).join(',')}
+        data-search={[entry.data.title, entry.data.description, ...entry.data.keywords, entry.body ?? ''].join(' ').toLowerCase()}
+      >
+        <EmptyHeading class="guide-card-title"><a href={withBase(companionHref(entry))}>{entry.data.title}</a></EmptyHeading>
+        <p>{entry.data.description}</p>
+        <footer class="guide-card-footer"><span>Reference</span></footer>
+      </article>
+    ))}
     <div class="empty-state" data-directory-empty hidden>
       <EmptyHeading>No matching technical resources</EmptyHeading>
       <p>{emptyMessage}</p>
@@ -78,7 +95,7 @@ const EmptyHeading = headingLevel === 2 ? 'h2' : 'h3';
   for (const directory of directories) {
     if (!(directory instanceof HTMLElement) || directory.dataset.enhanced === 'true') continue;
     directory.dataset.enhanced = 'true';
-    const cards = [...directory.querySelectorAll<HTMLElement>('[data-guide-card]')];
+    const cards = [...directory.querySelectorAll<HTMLElement>('[data-guide-card], [data-reference-card]')];
     const searchInput = directory.querySelector('[data-directory-search]');
     const osSelect = directory.querySelector('[data-directory-os]');
     const categorySelect = directory.querySelector('[data-directory-category]');
@@ -134,7 +151,7 @@ const EmptyHeading = headingLevel === 2 ? 'h2' : 'h3';
       const searching = terms.length > 0 && Boolean(indexLoading);
       if (empty instanceof HTMLElement) empty.hidden = visible !== 0 || searching;
       if (status) {
-        const resultCount = `${visible} ${visible === 1 ? 'guide' : 'guides'} shown.`;
+        const resultCount = `${visible} ${visible === 1 ? 'result' : 'results'}.`;
         status.textContent = searching ? 'Searching full guide content…' : terms.length > 0 && indexUnavailable
           ? `Full-text index is unavailable; title and summary search is still active. ${resultCount}`
           : resultCount;
