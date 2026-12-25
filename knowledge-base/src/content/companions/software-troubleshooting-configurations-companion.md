@@ -10,6 +10,9 @@ platforms: [windows, linux]
 category: troubleshooting
 ---
 
+<ol class="visual-path"><li>Identify tool</li><li>Match runtime</li><li>Test startup</li></ol>
+
+
 ## Restored cross-references from the Word table of contents
 
 The top of `Software Troubleshooting and Configurations.docx` links three Windows reference guides stored in the sibling folder:

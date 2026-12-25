@@ -10,6 +10,9 @@ platforms: [windows]
 category: troubleshooting
 ---
 
+<ol class="visual-path"><li>Identify edition</li><li>Check channel</li><li>Choose recovery</li></ol>
+
+
 ### Check your Windows edition before using KB5015684
 
 Open **Settings → System → About → Windows specifications**. Read **Edition**, **Version**, and **OS build** together.

@@ -8,6 +8,9 @@ platforms: [windows]
 category: application-setup
 ---
 
+<ol class="visual-path"><li>Check ownership</li><li>Apply policy</li><li>Verify in Chrome</li></ol>
+
+
 Use this procedure on a Chrome installation you administer. Force-installed extensions are installed by policy, and ordinary users cannot disable or remove them. Verify the publisher and extension ID before assigning the policy.
 
 1. Record any existing settings for the browser and confirm the extension is approved for the managed device.

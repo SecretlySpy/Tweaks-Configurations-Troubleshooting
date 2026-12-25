@@ -9,6 +9,9 @@ platforms: [windows, linux]
 category: application-setup
 ---
 
+<ol class="visual-path"><li>Check WSL</li><li>Inspect containers</li><li>Test health</li></ol>
+
+
 ## Verified figure-to-screenshot map
 
 The six image captions in the restored visuals section above remain preserved verbatim from the earlier extraction. Direct visual review of the extracted PNGs shows that Figures 2–6 are terminal verification captures rather than separate architecture diagrams:
@@ -26,7 +29,7 @@ The six image captions in the restored visuals section above remain preserved ve
 
 - **Pinned snapshot vs. current docs:** The source PDF documents a local stack pinned to **`n8n@2.48.5`** with PostgreSQL 18 on Ubuntu WSL 2 (recorded November 19, 2026). Check n8n’s current Compose instructions before upgrading major versions or changing environment variables.
 - **Privileged DinD runner boundary:** Keep every published port bound strictly to loopback (`127.0.0.1`) so neither n8n nor the privileged Docker-in-Docker sandbox runner is reachable from the LAN or internet.
-- **Backups before updates:** Export workflows and credentials via the n8n CLI (`n8n export:workflow` / `n8n export:credentials`) and back up the PostgreSQL volume plus `N8N_ENCRYPTION_KEY` before pulling newer container images.
+- **Backups before updates.** Back up the persistent `.n8n` directory, the encryption key, and any external file storage. Use PostgreSQL backup tools for a consistent database snapshot. Store workflow and credential exports outside the container and test recovery in isolation. [n8n backup and restore guide](https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore)
 
 ## Official references
 
