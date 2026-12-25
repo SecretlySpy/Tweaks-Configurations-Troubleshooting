@@ -1,0 +1,36 @@
+---
+import type { GuideMedia } from '../lib/guide-data';
+import { withBase } from '../lib/routes';
+
+interface Props {
+  item: GuideMedia;
+}
+
+const { item } = Astro.props;
+const dimensionsByFilename: Record<string, readonly [number, number]> = {
+  '01-chromium-blank-white-screen.png': [1360, 768],
+  '02-shortcut-disable-gpu-target.png': [450, 593],
+  '01-n8n-stack-overview.png': [1600, 790],
+  '02-architecture-and-checks.png': [679, 143],
+  '03-sandbox-runner-security.png': [748, 137],
+  '04-container-topology.png': [1534, 247],
+  '05-runner-architecture.png': [1400, 151],
+  '06-port-configuration.png': [716, 107],
+};
+const dimensions = dimensionsByFilename[item.src.split('/').at(-1) ?? ''];
+// This PDF places its raster images with an inverted vertical axis.
+const flipVertically = item.src.startsWith('/assets/guides/windows-block-driver-installation/');
+---
+
+<figure class="guide-figure">
+  <img
+    src={withBase(item.src)}
+    alt={item.alt}
+    width={item.width ?? dimensions?.[0]}
+    height={item.height ?? dimensions?.[1]}
+    class:list={['guide-image', { 'guide-image--flip-y': flipVertically }]}
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption class="guide-caption">{item.caption}</figcaption>
+</figure>

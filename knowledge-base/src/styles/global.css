@@ -1289,7 +1289,7 @@ p {
   padding-left: 1rem;
 }
 
-.article-toc strong {
+.article-toc summary {
   margin-bottom: 0.25rem;
   color: var(--fn-text-secondary);
   font-size: 0.72rem;
@@ -2492,7 +2492,7 @@ p {
   line-height: 1.55;
 }
 
-.figma-command-block span {
+.figma-command-block .command-caption {
   color: var(--fn-accent);
   font-size: 0.6875rem;
 }
@@ -2620,24 +2620,19 @@ p {
   gap: 0.85rem;
   border: 0;
   padding: 2.3rem 1.45rem;
-  background: rgb(4 8 6 / 98%);
+  background: var(--fn-bg-primary);
 }
 
-.article-shell--figma .article-toc > strong {
+.article-shell--figma .article-toc summary {
   margin-bottom: 0.8rem;
   font-size: 0.6875rem;
 }
 
-.article-shell--figma .article-toc > a {
+.article-shell--figma .article-toc-links > a {
   border-left: 2px solid var(--fn-border);
   padding-left: 1rem;
   color: var(--fn-text-secondary);
   font-size: 0.75rem;
-}
-
-.article-shell--figma .article-toc > a.active {
-  color: var(--fn-accent);
-  font-weight: 600;
 }
 
 .article-status {
@@ -3596,5 +3591,253 @@ site-search button[data-open-modal] > kbd {
 @media (max-width: 23rem) {
   .brand-copy strong {
     white-space: normal;
+  }
+}
+
+#main-content,
+.article-main [id]:not([id^='read-']) {
+  scroll-margin-top: calc(var(--fn-header-height) + 1rem);
+}
+
+.article-toc summary {
+  min-height: 2rem;
+}
+
+.article-toc-links {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.article-toc-links > a {
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+  line-height: 1.4;
+}
+
+.article-toc-links > a[aria-current='location'] {
+  color: var(--fn-accent-bright);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.article-section > p,
+.article-header .lede,
+.notice p,
+.notice ul,
+.figma-security-note p,
+.architecture-panel > small {
+  max-width: 70ch;
+}
+
+.notice--warning,
+.notice--danger,
+.figma-security-note {
+  border-inline-start: 0.25rem solid var(--fn-warning);
+}
+
+.notice--danger {
+  border-inline-start-color: var(--fn-danger);
+}
+
+.notice--danger svg {
+  color: var(--fn-danger);
+}
+
+.notice p,
+.notice li {
+  font-size: 0.93rem;
+}
+
+.source-code,
+.guided-step pre {
+  font-size: clamp(0.84rem, 0.8rem + 0.14vw, 0.95rem);
+  line-height: 1.65;
+}
+
+.guided-step-body {
+  min-width: 0;
+}
+
+.guide-image--flip-y {
+  transform: scaleY(-1);
+}
+
+.guided-step h3 label {
+  display: inline-block;
+  padding-block: 0.2rem;
+  cursor: pointer;
+}
+
+.source-code--highlighted span,
+.figma-command-block code span {
+  color: var(--shiki-dark, inherit);
+}
+
+[data-theme='light'] :is(.source-code--highlighted, .figma-command-block code) span {
+  color: var(--shiki-light, inherit);
+}
+
+.copy-button,
+.figma-command-footer .copy-button {
+  min-height: 2rem;
+}
+
+.guide-pagination {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.guide-pagination a {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--fn-border);
+  border-radius: var(--fn-radius-sm);
+  background: var(--fn-surface);
+  text-decoration: none;
+}
+
+.guide-pagination a[href]:hover strong {
+  text-decoration: underline;
+}
+
+.guide-pagination a[rel='next'] {
+  grid-column: 2;
+}
+
+.guide-pagination span {
+  color: var(--fn-text-secondary);
+  font-size: 0.8rem;
+}
+
+.guide-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 74rem) {
+  .article-shell .article-toc {
+    display: block;
+    position: static;
+    height: auto;
+    padding: 0.5rem 1rem;
+  }
+
+  .article-toc summary {
+    padding-block: 0.5rem;
+    margin: 0;
+  }
+}
+
+@media (max-width: 64rem) {
+  .article-shell--figma {
+    grid-template-areas: 'toc' 'main';
+  }
+
+  .article-shell--figma > .article-toc {
+    margin: 1rem 1rem 0;
+    border: 1px solid var(--fn-border-soft);
+    border-radius: var(--fn-radius-sm);
+    background: var(--fn-surface);
+  }
+}
+
+@media (max-width: 48rem) {
+  html {
+    scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  .article-toc-links a,
+  .copy-button,
+  .figma-command-footer .copy-button {
+    min-height: 2.75rem;
+  }
+
+  .guide-pagination {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-pagination a[rel='next'] {
+    grid-column: auto;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --fn-bg-primary: #fff;
+    --fn-bg-secondary: #fff;
+    --fn-surface: #fff;
+    --fn-surface-glass: #fff;
+    --fn-text: #111;
+    --fn-text-secondary: #222;
+    --fn-text-muted: #333;
+    --fn-code-text: #111;
+    --fn-accent: #111;
+    --fn-accent-bright: #111;
+    --fn-border: #777;
+    --fn-border-soft: #aaa;
+  }
+
+  html,
+  body {
+    min-width: 0;
+    background: #fff;
+  }
+
+  :is(.site-header, .site-sidebar, .site-footer, .skip-link, .mobile-bottom-nav, .aurora-field,
+      .article-toc, .mode-switch, .bookmark-button, .progress-track, .guide-pagination, .guide-back-top,
+      .copy-button, .toast, .directory-toolbar, .article-main .guided-panel) {
+    display: none !important;
+  }
+
+  :is(.app-shell, .article-shell, .article-main, .article-shell--figma .article-main) {
+    display: block;
+    min-height: 0;
+  }
+
+  :is(.main-content, .article-shell--figma .article-main) {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .full-panel[hidden] {
+    display: block;
+  }
+
+  :is(.source-code, .source-ledger, .guide-table-wrapper) {
+    max-height: none;
+    overflow: visible;
+  }
+
+  :is(.source-ledger, .guide-table-wrapper) table {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.source-code, .figma-command-block) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  :is(.source-code--highlighted, .figma-command-block code) span {
+    color: #111 !important;
+  }
+
+  :is(h1, h2, h3, h4) {
+    break-after: avoid;
+  }
+
+  :is(figure, tr, .notice, .figma-security-note) {
+    break-inside: avoid;
   }
 }

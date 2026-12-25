@@ -1,9 +1,13 @@
 ---
+import { Code } from 'astro:components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideCard from '../../components/GuideCard.astro';
+import GuideFigure from '../../components/GuideFigure.astro';
 import {
   categoryLabels,
+  guideHref,
   guides,
+  guidesForPlacement,
   osLabels,
   referenceAuditData,
   referenceAuditForGuide,
@@ -41,9 +45,32 @@ const isOperational = guide.publicStatus === 'published';
 const referenceAudit = referenceAuditForGuide(guide.id);
 const isN8nArticle = guide.id === 'n8n-local-docker-compose';
 const n8nHostCommands = ['wsl --status', 'wsl --list --verbose', 'docker version', 'docker compose version'].join('\n');
+const collection = guidesForPlacement(primaryPlacement.os, primaryPlacement.category);
+const collectionIndex = collection.findIndex(({ id }) => id === guide.id);
+const neighbors = [
+  { relation: 'prev', label: 'Previous guide', item: collection[collectionIndex - 1] },
+  { relation: 'next', label: 'Next guide', item: collection[collectionIndex + 1] },
+];
+const sourceLanguages: Record<string, 'bat' | 'powershell'> = {
+  bat: 'bat',
+  cmd: 'bat',
+  ps1: 'powershell',
+};
+const codeThemes = { light: 'github-light', dark: 'github-dark' } as const;
+// Shiki omits one trailing newline when building its line spans.
+const preserveTrailingNewline = (source: string) => source.endsWith('\n') ? `${source}\n` : source;
 const originalSourceUrl = (sourcePath: string) =>
   'https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/'
   + sourcePath.split('/').map(encodeURIComponent).join('/');
+const n8nComposeDocs = 'https://docs.n8n.io/hosting/installation/server-setups/docker-compose/';
+const n8nPinnedCompose = 'https://github.com/n8n-io/n8n/blob/n8n%402.48.5/docker/get-n8n-compose.yml';
+// Resolve verified moves and wrapped URLs at the link, preserving the source transcripts and labels.
+const originalReferenceDestinations = new Map([
+  ['https://docs.n8n.io/deploy/host-n8n/install-options/install-using-', n8nComposeDocs],
+  ['https://github.com/n8n-io/n8n/blob/n8n@2.48.5/docker/get-n8n-', n8nPinnedCompose],
+  ['https://www.how2shout.com/linux/solve-error-cannot-communicate-with-server-dial-unix-run-snapd-socket/', 'https://linux.how2shout.com/solve-error-cannot-communicate-with-server-dial-unix-run-snapd-socket/'],
+  ['https://catalog.s.download.windowsupdate.com/c/upgr/2022/07/windows10.0-kb5015684-', 'https://catalog.s.download.windowsupdate.com/c/upgr/2022/07/windows10.0-kb5015684-x64_523c039b86ca98f2d818c4e6706e2cc94b634c4a.msu'],
+]);
 const n8nReferenceRows = [
   {
     title: 'n8n + Docker Compose — Complete Setup Guide',
@@ -55,7 +82,7 @@ const n8nReferenceRows = [
     title: 'Install using Docker Compose',
     meta: 'docs.n8n.io · installation',
     type: 'Official n8n',
-    href: 'https://docs.n8n.io/hosting/installation/server-setups/docker-compose/',
+    href: n8nComposeDocs,
   },
   {
     title: 'Docker Desktop — WSL 2 backend',
@@ -73,13 +100,13 @@ const n8nReferenceRows = [
     title: 'Back up and restore',
     meta: 'docs.n8n.io · data preservation',
     type: 'Official n8n',
-    href: 'https://docs.n8n.io/hosting/cli-commands/#backup-and-restore',
+    href: 'https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore/',
   },
   {
     title: 'Set up n8n Assistant',
     meta: 'docs.n8n.io · Assistant configuration',
     type: 'Official n8n',
-    href: 'https://docs.n8n.io/advanced-ai/intro-tutorial/',
+    href: 'https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-n8n-assistant/',
   },
   {
     title: 'Use the command line',
@@ -91,12 +118,12 @@ const n8nReferenceRows = [
     title: 'Version-pinned Compose definition · n8n 2.48.5',
     meta: 'github.com/n8n-io/n8n · original guide reference',
     type: 'Pinned source',
-    href: 'https://github.com/n8n-io/n8n/blob/n8n%402.48.5/docker/get-n8n-compose.yml',
+    href: n8nPinnedCompose,
   },
 ];
 ---
 
-<BaseLayout title={guide.title} description={guide.summary} activePath={`/${primaryPlacement.os}/`} wide>
+<BaseLayout title={guide.title} description={guide.summary} activePath={`/${primaryPlacement.os}/${primaryPlacement.category}/`} wide>
   <article
     class:list={['article-shell', { 'article-shell--figma': isN8nArticle }]}
     data-guide-article
@@ -104,16 +131,22 @@ const n8nReferenceRows = [
     data-reading-version={guide.readingVersion}
     data-pagefind-body
   >
-    <aside class="article-toc" aria-label="On this page">
-      <strong>On this page</strong>
+    <nav class="article-toc" aria-label="On this page">
+      <details data-article-toc>
+        <summary>On this page</summary>
+        <div class="article-toc-links">
       {isN8nArticle ? (
         <>
           <a href="#overview">Overview</a>
           <a href="#security-note">Security note</a>
           <a href="#architecture">Architecture</a>
-          <a class="active" href="#prerequisites">Prerequisites</a>
+          <a href="#prerequisites">Prerequisites</a>
           <a href="#next-steps">Next steps</a>
-          <a class="active" href="#sources">References</a>
+          <a href="#sources">References</a>
+          <a href="#guided-steps" data-switch-reading-mode="guided">Source reading sections</a>
+          <a href="#source-instructions" data-switch-reading-mode="full">Source-derived instructions</a>
+          <a href="#visuals-and-tables" data-switch-reading-mode="full">Visuals &amp; Tables</a>
+          <a href="#traceability">Sources and traceability</a>
           <div class="article-status">
             <strong>Documented status</strong>
             <span class="status-success">Local stack verified</span>
@@ -130,12 +163,19 @@ const n8nReferenceRows = [
             <a href="#visuals-and-tables" data-switch-reading-mode="full">Visuals &amp; Tables</a>
           )}
           <a href={isOperational ? '#source-instructions' : '#migration-exception'} data-switch-reading-mode={isOperational ? 'full' : undefined}>{isOperational ? 'Instructions' : 'Exception'}</a>
+          {isOperational && guide.guidedSteps.length > 0 && <a href="#guided-steps" data-switch-reading-mode="guided">Source reading sections</a>}
           <a href="#sources">Sources</a>
           {relatedGuides.length > 0 && <a href="#related">Related guides</a>}
           <div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div>
         </>
       )}
-    </aside>
+        </div>
+      </details>
+    </nav>
+    <script is:inline>
+      // Set the initial disclosure before laying out the article below it.
+      document.querySelector('[data-article-toc]').open = !matchMedia('(max-width: 74rem)').matches;
+    </script>
     <div class="article-main">
       <nav class:list={['breadcrumbs', { 'article-kicker': isN8nArticle }]} aria-label="Breadcrumb">
         {!isN8nArticle && <><a href={withBase('/')}>Overview</a><span aria-hidden="true">/</span></>}
@@ -213,7 +253,7 @@ const n8nReferenceRows = [
               </div>
             </div>
             <div class="source-document figma-command-source">
-              <pre class="figma-command-block" tabindex="0" data-source-text><span>PS   •   Windows PowerShell</span>{'\n\n'}wsl --status{'\n'}wsl --list --verbose{'\n'}docker version{'\n'}docker compose version</pre>
+              <pre class="figma-command-block" tabindex="0"><span class="command-caption">PS   •   Windows PowerShell</span>{'\n\n'}<span class="command-text" data-source-text>{n8nHostCommands.split('\n').map((line, index) => <>{index > 0 && '\n'}<Code code={line} lang="powershell" themes={codeThemes} defaultColor={false} inline tabindex="-1" /></>)}</span></pre>
               <div class="figma-command-footer">
                 <strong>Verify before continuing</strong>
                 <button class="copy-button" type="button" data-copy-source data-copy-text={n8nHostCommands}>Copy commands</button>
@@ -301,18 +341,7 @@ const n8nReferenceRows = [
                 <p>These diagrams, screenshots, and structured reference tables were extracted from the original PDF/DOCX files to restore source fidelity lost in plain-text extraction.</p>
                 {guide.media && guide.media.length > 0 && (
                   <div class="fidelity-media-grid">
-                    {guide.media.map((item) => (
-                      <figure class="guide-figure">
-                        <img
-                          src={withBase(item.src)}
-                          alt={item.alt}
-                          width={item.width}
-                          height={item.height}
-                          class="guide-image"
-                        />
-                        <figcaption class="guide-caption">{item.caption}</figcaption>
-                      </figure>
-                    ))}
+                    {guide.media.map((item) => <GuideFigure item={item} />)}
                   </div>
                 )}
                 {guide.tables && guide.tables.length > 0 && (
@@ -355,7 +384,11 @@ const n8nReferenceRows = [
                     <button class="copy-button" type="button" data-copy-source>Copy extracted text</button>
                   </div>
                   {document.extractionWarnings.map((warning) => <p class="source-extraction-warning">{warning}</p>)}
-                  <pre class="source-code" tabindex="0" data-source-text>{document.sourceText}</pre>
+                  {sourceLanguages[document.format] && document.sourceText.length <= 12000 ? (
+                    <Code code={preserveTrailingNewline(document.sourceText)} lang={sourceLanguages[document.format]} themes={codeThemes} defaultColor={false} wrap class="source-code source-code--highlighted" tabindex="0" data-source-text />
+                  ) : (
+                    <pre class="source-code" tabindex="0" data-source-text>{document.sourceText}</pre>
+                  )}
                 </details>
               ))}
               {visibleDocuments.length === 0 && (
@@ -370,27 +403,16 @@ const n8nReferenceRows = [
                 <h2>Source reading sections</h2>
                 <p>Sections preserve source order and text rather than inventing tutorial steps. Check them off as you read; progress stays in this browser.</p>
                 {guide.guidedSteps.map((step, index) => (
-                  <label class="guided-step">
-                    <input type="checkbox" value={step.id} data-step-checkbox />
-                    <span>
-                      <h3>Section {index + 1}: {step.title}</h3>
+                  <div class="guided-step">
+                    <input id={`read-${step.id}`} type="checkbox" value={step.id} data-step-checkbox />
+                    <div class="guided-step-body">
+                      <h3><label for={`read-${step.id}`}>Section {index + 1}: {step.title}</label></h3>
                       <pre tabindex="0">{step.content}</pre>
                       {step.mediaIds && step.mediaIds.length > 0 && (
                         <div class="step-media-gallery">
                           {step.mediaIds.map((mediaId) => {
                             const item = (guide.media ?? []).find((m) => m.id === mediaId);
-                            return item ? (
-                              <figure class="guide-figure">
-                                <img
-                                  src={withBase(item.src)}
-                                  alt={item.alt}
-                                  width={item.width}
-                                  height={item.height}
-                                  class="guide-image"
-                                />
-                                <figcaption class="guide-caption">{item.caption}</figcaption>
-                              </figure>
-                            ) : null;
+                            return item ? <GuideFigure item={item} /> : null;
                           })}
                         </div>
                       )}
@@ -420,8 +442,8 @@ const n8nReferenceRows = [
                           })}
                         </div>
                       )}
-                    </span>
-                  </label>
+                    </div>
+                  </div>
                 ))}
               </section>
             </div>
@@ -488,7 +510,7 @@ const n8nReferenceRows = [
             <ul>
               {guide.originalReferences.map((reference) => (
                 <li>
-                  <a href={reference.url} rel="noreferrer">{reference.title}</a>
+                  <a href={originalReferenceDestinations.get(reference.url) ?? reference.url} rel="noreferrer">{reference.title}</a>
                   {' '}— source-authored; destination relevance and current compatibility remain {reference.verificationStatus}.
                 </li>
               ))}
@@ -505,6 +527,17 @@ const n8nReferenceRows = [
           </div>
         </section>
       )}
+      {neighbors.some(({ item }) => item) && (
+        <nav class="guide-pagination" aria-label="Guides in this category">
+          {neighbors.map(({ relation, label, item }) => item && (
+            <a href={withBase(guideHref(item))} rel={relation}>
+              <span>{label}</span>
+              <strong>{item.title}</strong>
+            </a>
+          ))}
+        </nav>
+      )}
+      <a class="guide-back-top" href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
     </div>
 
     <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
@@ -582,24 +615,55 @@ const n8nReferenceRows = [
         });
       });
 
-      // Contents links must reveal their target if the other reading panel is hidden.
-      article.querySelectorAll('[data-switch-reading-mode]').forEach((link) => {
+      const contents = article.querySelector<HTMLDetailsElement>('[data-article-toc]');
+      const inlineContents = window.matchMedia('(max-width: 74rem)');
+      function placeContents() {
+        if (contents) contents.open = !inlineContents.matches;
+      }
+      if (contents) {
+        inlineContents.addEventListener('change', placeContents);
+      }
+      const modes = [...article.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+      const panels = [...article.querySelectorAll<HTMLElement>('[data-reading-panel]')];
+      const contentsLinks = [...(contents?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])];
+
+      function setMode(mode: string | undefined) {
+        if (!panels.some((panel) => panel.dataset.readingPanel === mode)) return;
+        modes.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+        panels.forEach((panel) => { panel.hidden = panel.dataset.readingPanel !== mode; });
+      }
+
+      article.querySelectorAll<HTMLElement>('[data-switch-reading-mode]').forEach((link) => {
         link.addEventListener('click', () => {
-          const destinationMode = link.getAttribute('data-switch-reading-mode');
-          const modeButton = article.querySelector(`[data-mode="${destinationMode}"]`);
-          if (modeButton instanceof HTMLButtonElement) modeButton.click();
+          setMode(link.dataset.switchReadingMode);
         });
       });
 
-      article.querySelectorAll('[data-mode]').forEach((button) => {
-        button.addEventListener('click', () => {
-          if (!(button instanceof HTMLButtonElement)) return;
-          const mode = button.dataset.mode;
-          article.querySelectorAll('[data-mode]').forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
-          article.querySelectorAll('[data-reading-panel]').forEach((panel) => {
-            if (panel instanceof HTMLElement) panel.hidden = panel.dataset.readingPanel !== mode;
-          });
+      function followHash() {
+        const id = window.location.hash.slice(1);
+        const target = document.getElementById(id);
+        const panel = target?.closest<HTMLElement>('[data-reading-panel]');
+        const wasHidden = panel?.hidden;
+        if (panel) setMode(panel.dataset.readingPanel);
+        if (wasHidden) target?.scrollIntoView();
+        contentsLinks.forEach((link) => {
+          if (link.hash === window.location.hash) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
         });
+      }
+      modes.forEach((button) => button.addEventListener('click', () => setMode(button.dataset.mode)));
+      window.addEventListener('hashchange', followHash);
+      followHash();
+
+      const openedForPrint: HTMLDetailsElement[] = [];
+      window.addEventListener('beforeprint', () => {
+        article.querySelectorAll<HTMLDetailsElement>('details.source-document:not([open])').forEach((document) => {
+          openedForPrint.push(document);
+          document.open = true;
+        });
+      });
+      window.addEventListener('afterprint', () => {
+        openedForPrint.splice(0).forEach((document) => { document.open = false; });
       });
 
       article.querySelectorAll('[data-copy-source]').forEach((button) => {
