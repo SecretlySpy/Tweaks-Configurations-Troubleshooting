@@ -16,6 +16,7 @@ const categoryItems = [
   { slug: 'troubleshooting', label: 'Troubleshooting' },
 ] as const;
 const isActive = (path: string) => activePath === path || (path !== '/' && activePath.startsWith(path));
+const isCurrent = (path: string) => Astro.url.pathname === withBase(path) ? 'page' : undefined;
 const activeOs = osItems.find((os) => activePath.startsWith(`/${os}/`)) ?? 'windows';
 ---
 
@@ -25,13 +26,14 @@ const activeOs = osItems.find((os) => activePath.startsWith(`/${os}/`)) ?? 'wind
     <nav class="collection-sidebar-nav">
       <p class="sidebar-eyebrow sidebar-eyebrow--first">Operating systems</p>
       {osItems.map((os) => (
-        <a class:list={['sidebar-link', { active: isActive(`/${os}/`) }]} href={withBase(`/${os}/`)}>{osLabels[os]}</a>
+        <a class:list={['sidebar-link', { active: isActive(`/${os}/`) }]} href={withBase(`/${os}/`)} aria-current={isCurrent(`/${os}/`)}>{osLabels[os]}</a>
       ))}
+      <button type="button" class="sidebar-close copy-button" data-menu-close>Close navigation</button>
       <p class="sidebar-eyebrow">Subcategories</p>
       {categoryItems.map((category) => {
         const categoryPath = `/${activeOs}/${category.slug}/`;
         return (
-          <a class:list={['sidebar-link', 'collection-sidebar-category', { active: activePath === categoryPath }]} href={withBase(categoryPath)}>
+          <a class:list={['sidebar-link', 'collection-sidebar-category', { active: activePath === categoryPath }]} href={withBase(categoryPath)} aria-current={isCurrent(categoryPath)}>
             {category.label} Guides
           </a>
         );
@@ -40,18 +42,19 @@ const activeOs = osItems.find((os) => activePath.startsWith(`/${os}/`)) ?? 'wind
   ) : (
   <nav>
     <p class="sidebar-eyebrow sidebar-eyebrow--first">Explore</p>
-    <a class:list={['sidebar-link', { active: isActive('/') }]} href={withBase('/')}>
+    <a class:list={['sidebar-link', { active: isActive('/') }]} href={withBase('/')} aria-current={isCurrent('/')}>
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
         <path d="M4.5 10.5 12 4l7.5 6.5V20h-15v-9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
         <path d="M9.5 20v-6h5v6" stroke="currentColor" stroke-width="1.7"></path>
       </svg>
       <span>Overview</span>
     </a>
+    <button type="button" class="sidebar-close copy-button" data-menu-close>Close navigation</button>
 
     <p class="sidebar-eyebrow">Platforms</p>
     {osItems.map((os) => (
       <div class="sidebar-platform">
-        <a class:list={['sidebar-link', 'sidebar-platform-link', { active: isActive(`/${os}/`) }]} href={withBase(`/${os}/`)}>
+        <a class:list={['sidebar-link', 'sidebar-platform-link', { active: isActive(`/${os}/`) }]} href={withBase(`/${os}/`)} aria-current={isCurrent(`/${os}/`)}>
           <span class="sidebar-icon"><OsIcon os={os} size={18} /></span>
           <span>{osLabels[os]}</span>
           <svg class="sidebar-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
@@ -62,7 +65,7 @@ const activeOs = osItems.find((os) => activePath.startsWith(`/${os}/`)) ?? 'wind
           {categoryItems.map((category) => {
             const categoryPath = `/${os}/${category.slug}/`;
             return (
-              <a class:list={['sidebar-sublink', { active: activePath === categoryPath }]} href={withBase(categoryPath)}>
+              <a class:list={['sidebar-sublink', { active: activePath === categoryPath }]} href={withBase(categoryPath)} aria-current={isCurrent(categoryPath)}>
                 {category.label}
               </a>
             );
@@ -72,19 +75,19 @@ const activeOs = osItems.find((os) => activePath.startsWith(`/${os}/`)) ?? 'wind
     ))}
 
     <p class="sidebar-eyebrow">Resources</p>
-    <a class:list={['sidebar-link', { active: isActive('/all-guides/') }]} href={withBase('/all-guides/')}>
+    <a class:list={['sidebar-link', { active: isActive('/all-guides/') }]} href={withBase('/all-guides/')} aria-current={isCurrent('/all-guides/')}>
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
         <path d="M5 5h14v14H5zM8.5 9h7M8.5 12h7M8.5 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
       </svg>
       <span>All Guides</span>
     </a>
-    <a class:list={['sidebar-link', { active: isActive('/saved/') }]} href={withBase('/saved/')}>
+    <a class:list={['sidebar-link', { active: isActive('/saved/') }]} href={withBase('/saved/')} aria-current={isCurrent('/saved/')}>
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
         <path d="M6.5 4.5h11v15l-5.5-3-5.5 3v-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
       </svg>
       <span>Saved Guides</span>
     </a>
-    <a class:list={['sidebar-link', { active: isActive('/source-fidelity/') }]} href={withBase('/source-fidelity/')}>
+    <a class:list={['sidebar-link', { active: isActive('/source-fidelity/') }]} href={withBase('/source-fidelity/')} aria-current={isCurrent('/source-fidelity/')}>
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
         <path d="M12 3.5 19 6v5.1c0 4.4-2.7 7.7-7 9.4-4.3-1.7-7-5-7-9.4V6l7-2.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
         <path d="m8.8 12 2 2 4.4-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
