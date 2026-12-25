@@ -9,10 +9,37 @@ sources:
 keywords: [agent framework, Codex, Claude, Gemini, AGENTS, AIO, project templates, skills]
 ---
 
-<ol class="visual-path"><li>Find entry point</li><li>Read rules</li><li>Choose workflow</li></ol>
+<ol class="visual-path">
+  <li><strong>Start at repo root</strong><span>Read the root entry file for your agent client before modifying any folder.</span></li>
+  <li><strong>Walk down the path</strong><span>Check every parent directory down to the target file for a closer <code>AGENTS.md</code>.</span></li>
+  <li><strong>Select the specialist</strong><span>Match the deliverable to the routing table in <code>AIO.md</code> and run its required checks.</span></li>
+</ol>
 
+<p class="checkpoint"><strong>Check</strong> When two instruction files touch the same topic, the file closer to the edited directory specializes the broader repository rule unless a higher-priority safety rule applies.</p>
 
-The agent framework is a collection of repository instructions and templates. Start with the entry point your tool recognizes, then use the relevant specialist workflow for the task.
+## Worked nested-folder precedence example
+
+Suppose you are editing a stylesheet at `knowledge-base/src/styles/library.css`. Follow this resolution chain from repository root down to the target directory:
+
+<ol class="trace-chain">
+  <li>
+    <strong>1. Repository root rules</strong>
+    Global verification, safety, and no-fabrication standards apply everywhere.
+    <code>AGENTS.md</code>
+  </li>
+  <li>
+    <strong>2. Routing &amp; shared directives</strong>
+    Pick the specialist role (coding / web design) and apply privacy and handover boundaries.
+    <code>AIO.md</code> · <code>Project-Operating-Directives.md</code>
+  </li>
+  <li>
+    <strong>3. Directory-scoped override</strong>
+    Check <code>knowledge-base/</code> and <code>knowledge-base/src/</code> for closer <code>AGENTS.md</code> files; if none exists, root rules stay active while package scripts (<code>npm run check</code>, <code>npm run build</code>) govern verification.
+    <code>knowledge-base/src/styles/library.css</code>
+  </li>
+</ol>
+
+## Repository entry points and roles
 
 | File or directory | Role |
 | --- | --- |
@@ -22,6 +49,8 @@ The agent framework is a collection of repository instructions and templates. St
 | [Specialist workflows](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/AI%20Configs/AI%20Skills) | Topic-specific procedures |
 | [Project templates](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/AI%20Configs/Project%20Guidelines) | Reusable project documentation |
 
-For Codex, check the repository and any closer directory's `AGENTS.md` for rules that apply to the files you are changing. The repository also provides Claude and Gemini entry files. The availability of tools and skills depends on the client and its configuration.
+For Codex, inspect the repository root `AGENTS.md` and any closer directory’s `AGENTS.md` governing the files you touch. The repository also ships Claude and Gemini entry files; available tools and skills depend on the client runtime and local configuration.
 
-[Codex guide to AGENTS.md](https://developers.openai.com/codex/guides/agents-md)
+## Official reference
+
+- [Custom instructions with AGENTS.md (OpenAI Codex Docs)](https://developers.openai.com/codex/guides/agents-md)

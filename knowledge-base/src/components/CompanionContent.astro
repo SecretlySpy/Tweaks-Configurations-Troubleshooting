@@ -10,7 +10,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<div class="companion-copy" data-companion-copy>
+<div class="companion-copy" data-companion-copy data-companion-id={entry.id}>
   <Content />
   <h3>Repository sources</h3>
   <ul class="companion-sources">
@@ -21,10 +21,44 @@ const { Content } = await render(entry);
 </div>
 
 <script>
+  const preserveNativeTableRole = new Set([
+    'windows-powershell-cmd-companion',
+    'windows-troubleshooting-compendium-companion',
+  ]);
+
   for (const container of document.querySelectorAll<HTMLElement>('[data-companion-copy]')) {
-    for (const table of container.querySelectorAll<HTMLElement>('table')) {
-      if (!table.hasAttribute('tabindex')) table.setAttribute('tabindex', '0');
+    const companionId = container.dataset.companionId ?? '';
+    const keepNativeRole = preserveNativeTableRole.has(companionId);
+
+    for (const table of container.querySelectorAll<HTMLTableElement>('table')) {
+      if (!table.closest('.companion-table-wrap')) {
+        const headers = [...table.querySelectorAll('thead th')].map((th) => (th.textContent ?? '').trim());
+        const canStack = !keepNativeRole && headers.length >= 2;
+        if (canStack) {
+          for (const row of table.querySelectorAll('tbody tr')) {
+            const cells = [...row.children].filter((el): el is HTMLElement => el.tagName === 'TD' || el.tagName === 'TH');
+            cells.forEach((cell, index) => {
+              if (index > 0 && headers[index] && !cell.dataset.label) {
+                cell.dataset.label = headers[index];
+              }
+            });
+          }
+        }
+        const wrapper = document.createElement('div');
+        wrapper.className = canStack
+          ? 'companion-table-wrap companion-table-wrap--stack'
+          : 'companion-table-wrap companion-table-wrap--compact';
+        wrapper.setAttribute('role', 'region');
+        wrapper.setAttribute('tabindex', '0');
+        const label = table.getAttribute('aria-label')
+          || table.previousElementSibling?.textContent?.trim()
+          || 'Reference table';
+        wrapper.setAttribute('aria-label', label);
+        table.before(wrapper);
+        wrapper.append(table);
+      }
     }
+
     for (const block of container.querySelectorAll<HTMLElement>('pre')) {
       if (!block.hasAttribute('tabindex')) block.setAttribute('tabindex', '0');
     }

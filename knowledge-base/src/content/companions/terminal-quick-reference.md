@@ -8,14 +8,17 @@ platforms: [windows, linux]
 category: application-setup
 ---
 
-<ol class="visual-path"><li>Choose shell</li><li>Find command</li><li>Check arguments</li></ol>
+<ol class="visual-path">
+  <li><strong>Identify shell</strong><span>Confirm whether your prompt is PowerShell or Bash before choosing a command column.</span></li>
+  <li><strong>Preview matches</strong><span>List matching files with <code>Get-ChildItem</code> or <code>ls</code> and verify the destination directory exists.</span></li>
+  <li><strong>Verify result</strong><span>Compare destination filenames and counts before moving or deleting source files.</span></li>
+</ol>
 
+<p class="checkpoint"><strong>Check</strong> If copying a folder creates <code>backup/docs/docs/</code>, check whether the destination directory already existed before running <code>-Recurse</code>.</p>
 
 ## History and paging
 
-In Bash with Readline, or PowerShell with the default Windows-mode PSReadLine bindings, press **Ctrl+R** to search command history and **Tab** to complete a command or path. Key bindings can differ when you change the shell or editing mode. In an interactive pager such as `more`, **Enter** advances one line, **Space** advances a page, and **Q** exits.
-
-[GNU Bash Readline interaction](https://www.gnu.org/software/bash/manual/html_node/Readline-Interaction.html) · [Microsoft PSReadLine functions](https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline_functions)
+In Bash (Readline) or PowerShell (default Windows-mode PSReadLine), press **Ctrl+R** to search command history interactively and **Tab** to complete commands or file paths. Key bindings vary if you switch editing modes (such as Vi mode). Inside a pager such as `more`, **Enter** advances one line, **Space** advances one page, and **Q** exits.
 
 ## File commands by shell
 
@@ -29,17 +32,52 @@ In Bash with Readline, or PowerShell with the default Windows-mode PSReadLine bi
 | Read the first five lines | `Get-Content -LiteralPath 'notes.txt' -TotalCount 5` | `head -n 5 notes.txt` |
 | Read the last five lines | `Get-Content -LiteralPath 'notes.txt' -Tail 5` | `tail -n 5 notes.txt` |
 
-The original mixes Unix commands with PowerShell options. In PowerShell, `cp`, `mv`, `rm`, and `cat` may resolve to cmdlets with different options. `Get-Command cp` shows what your current shell will run. The original also lists `mkdr` once. Use `mkdir` or the explicit PowerShell command in the table.
+The original `CLI` cheat sheet mixes Unix aliases with PowerShell flags. On Windows PowerShell, `cp`, `mv`, `rm`, and `cat` resolve to PowerShell cmdlets that reject GNU flags—run `Get-Command cp` to see what your current shell executes. The original also typos `mkdr` once; use `mkdir` or `New-Item -ItemType Directory`.
+
+## Before and after copying files
+
+<div class="compare-grid">
+  <div class="compare-card">
+    <span class="status-tag">Before copying</span>
+    <h4>Source folder + empty destination</h4>
+    <pre>project/
+├── chart.png
+├── banner.png
+└── images/        (empty)</pre>
+  </div>
+  <div class="compare-card">
+    <span class="status-tag">After Copy-Item</span>
+    <h4>Originals preserved, PNGs copied</h4>
+    <pre>project/
+├── chart.png
+├── banner.png
+└── images/
+    ├── chart.png
+    └── banner.png</pre>
+  </div>
+</div>
 
 ## Copy selected files in PowerShell
 
-Run these examples from the directory that contains your files. Create or double-check the destination first.
+Run these commands from the folder containing your source files, after confirming the destination exists:
 
 ```powershell
+Get-ChildItem -Path '.\*.png'
 Copy-Item -Path '.\*.png' -Destination '.\images'
+```
+
+For recursive directory copies:
+
+```powershell
 Copy-Item -LiteralPath '.\docs' -Destination '.\backup' -Recurse
 ```
 
-Use `Get-ChildItem -Path '.\*.png'` before changing the copy command to a move or delete. The source's deletion example uses `-Force`, which can handle attributes such as hidden or read-only. It does not override filesystem permissions.
+Preview with `Get-ChildItem` before changing a copy command into a move or delete. The source file’s delete example includes `-Force`, which overrides hidden or read-only attributes but does not bypass filesystem permissions.
 
-[Microsoft file and folder examples](https://learn.microsoft.com/en-us/powershell/scripting/samples/working-with-files-and-folders) · [Get-Content](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-content) · [Remove-Item](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/remove-item)
+## Official references
+
+- [Debian `bash(1)` manual — Readline command-line editing](https://manpages.debian.org/bookworm/bash/bash.1.en.html)
+- [Microsoft PSReadLine functions](https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline_functions)
+- [Working with files and folders in PowerShell (Microsoft Learn)](https://learn.microsoft.com/en-us/powershell/scripting/samples/working-with-files-and-folders)
+- [`Get-Content` reference (Microsoft Learn)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-content)
+- [`Remove-Item` reference (Microsoft Learn)](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/remove-item)
