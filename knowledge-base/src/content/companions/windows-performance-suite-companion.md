@@ -1,6 +1,6 @@
 ---
 title: Current power plan comparison, binary .pow handling, and PDF references
-description: Reconciles the updated Highest and Ultra Performance PDF exports against the earlier comparison table, documents binary .pow import/rollback commands, and restores all seven PDF references.
+description: Reconciles the updated Highest and Ultra Performance PDF exports with consistent AC/DC labeling, provides independently copyable powercfg blocks, and restores all seven PDF references.
 guide: windows-performance-suite
 sources:
   - Setups/OS Environment/Windows/Tweaks for Windows/Highest Performance.pdf
@@ -13,51 +13,70 @@ platforms: [windows]
 category: tweaks
 ---
 
-<ol class="visual-path"><li>Compare plans</li><li>Record plan</li><li>Verify import</li></ol>
+<ol class="visual-path">
+  <li><strong>Compare AC &amp; DC</strong><span>Review both plugged-in (AC) and battery (DC) values below against your laptop’s cooling and battery budget.</span></li>
+  <li><strong>Save current GUID</strong><span>Run <code>powercfg /list</code> first and record the active plan’s GUID (marked with <code>*</code>) before importing anything.</span></li>
+  <li><strong>Inspect before activating</strong><span>Import one scheme, inspect its settings with <code>powercfg /query</code>, and keep your rollback GUID ready.</span></li>
+</ol>
 
+<p class="checkpoint"><strong>Check</strong> Unexpected temperatures, noise, or sleep behavior → reactivate your recorded <code>PREVIOUS_GUID</code> immediately and verify the asterisk (<code>*</code>) moved back before deleting any test plan.</p>
 
-## Source-verified power plan comparison (reconciling table conflicts)
+## Source-verified power plan comparison (AC = Plugged in, DC = On battery)
 
-The earlier summary table in *Restored document visuals and tables* reflects older pre-update values and conflicts with the current 24-page `Highest Performance.pdf` and 23-page `Ultra Performance.pdf` exports (committed in `24a5733`, where all **149 AC and DC settings match** inside both `HPC.pow` and `UPC.pow`). The verified values directly from the three current PDFs are:
+The earlier summary table in *Restored document visuals and tables* reflects older pre-update values and conflicts with the current 24-page `Highest Performance.pdf` and 23-page `Ultra Performance.pdf` exports (committed in `24a5733`, where all **149 AC and DC settings match** inside both `HPC.pow` and `UPC.pow`). On mobile screens, each setting stacks into its own card row:
 
-| Power setting (`powercfg` alias / GUID) | `Ultimate Performance (Customized).pdf` (AC / DC) | `Highest Performance.pdf` (`HPC.pow`, AC & DC) | `Ultra Performance.pdf` (`UPC.pow`, AC & DC) | Stock Windows Ultimate (per PDF comparison) |
+| Power setting (`powercfg` alias / GUID) | `Ultimate Performance (Customized).pdf` | `Highest Performance.pdf` (`HPC.pow`) | `Ultra Performance.pdf` (`UPC.pow`) | Stock Windows Ultimate (per PDF) |
 | --- | --- | --- | --- | --- |
-| Processor performance boost mode (`PERFBOOSTMODE`, `be337238-…`) | Efficient Aggressive (3) / Efficient Aggressive (3) | **Aggressive (2)** | **Aggressive (2)** *(earlier table listed Disabled)* | Aggressive (2) |
-| Minimum processor state (`PROCTHROTTLEMIN`, `893dee8e-…`) | 100% / 100% | **75%** *(AC & DC)* | **100%** *(AC & DC)* | AC 100% / DC 5% |
-| Maximum processor state (`PROCTHROTTLEMAX`, `bc5038f7-…`) | 100% / 100% | 100% | 100% | 100% |
-| Core parking min cores (`CPMINCORES` / `CPMINCORES1`) | 100% / 100% | **85% / 80%** | **100% / 100%** | 100% / 0% |
-| Energy performance preference (`PERFEPP`, `36687f9e-…`) | 0% / 0% | **5%** | **0%** | AC 0% / DC 50% |
-| PCIe Link State Power Management (`ASPM`, `ee12f906-…`) | Off (0) / Off (0) | **Off (0)** *(AC & DC)* | **Off (0)** *(AC & DC)* | AC Off (0) / DC Maximum power savings (2) |
-| Turn off hard disk after (`DISKIDLE`, `6738e2c4-…`) | 0 s / 0 s | 0 s | 0 s | 0 s |
-| AHCI Link Power Management (`0b2d69d7-…`) | Active (0) / Active (0) | Active (0) | Active (0) | AC Active (0) / DC HIPM (1) |
-| Wireless Adapter Power Saving Mode (`12bbebe6-…`) | Maximum Performance (0) | Maximum Performance (0) | Maximum Performance (0) | AC Max Perf (0) / DC Medium Power Saving (2) |
-| USB selective suspend (`48e6b7a6-…`) | Disabled (0) / Disabled (0) | **Enabled (1)** | **Disabled (0)** | Enabled (1) |
+| Processor performance boost mode (`PERFBOOSTMODE`, `be337238-…`) | AC: Efficient Aggressive (3) · DC: Efficient Aggressive (3) | AC: **Aggressive (2)** · DC: **Aggressive (2)** | AC: **Aggressive (2)** · DC: **Aggressive (2)** *(older table listed Disabled)* | AC: Aggressive (2) · DC: Aggressive (2) |
+| Minimum processor state (`PROCTHROTTLEMIN`, `893dee8e-…`) | AC: 100% · DC: 100% | AC: **75%** · DC: **75%** | AC: **100%** · DC: **100%** | AC: 100% · DC: 5% |
+| Maximum processor state (`PROCTHROTTLEMAX`, `bc5038f7-…`) | AC: 100% · DC: 100% | AC: 100% · DC: 100% | AC: 100% · DC: 100% | AC: 100% · DC: 100% |
+| Core parking min cores (`CPMINCORES` / `CPMINCORES1`) | AC: 100% · DC: 100% | AC: **85% / 80%** · DC: **85% / 80%** | AC: **100% / 100%** · DC: **100% / 100%** | AC: 100% / 0% · DC: 100% / 0% |
+| Energy performance preference (`PERFEPP`, `36687f9e-…`) | AC: 0% · DC: 0% | AC: **5%** · DC: **5%** | AC: **0%** · DC: **0%** | AC: 0% · DC: 50% |
+| PCIe Link State Power Management (`ASPM`, `ee12f906-…`) | AC: Off (0) · DC: Off (0) | AC: **Off (0)** · DC: **Off (0)** | AC: **Off (0)** · DC: **Off (0)** | AC: Off (0) · DC: Max power savings (2) |
+| Turn off hard disk after (`DISKIDLE`, `6738e2c4-…`) | AC: 0 s · DC: 0 s | AC: 0 s · DC: 0 s | AC: 0 s · DC: 0 s | AC: 0 s · DC: 0 s |
+| AHCI Link Power Management (`0b2d69d7-…`) | AC: Active (0) · DC: Active (0) | AC: Active (0) · DC: Active (0) | AC: Active (0) · DC: Active (0) | AC: Active (0) · DC: HIPM (1) |
+| Wireless Adapter Power Saving Mode (`12bbebe6-…`) | AC: Max Perf (0) · DC: Max Perf (0) | AC: Max Perf (0) · DC: Max Perf (0) | AC: Max Perf (0) · DC: Max Perf (0) | AC: Max Perf (0) · DC: Medium Power Saving (2) |
+| USB selective suspend (`48e6b7a6-…`) | AC: Disabled (0) · DC: Disabled (0) | AC: **Enabled (1)** · DC: **Enabled (1)** | AC: **Disabled (0)** · DC: **Disabled (0)** | AC: Enabled (1) · DC: Enabled (1) |
 
-## Working with the binary `.pow` schemes (`HPC.pow` & `UPC.pow`)
+## Working with binary `.pow` schemes (`HPC.pow` & `UPC.pow`)
 
-`HPC.pow` and `UPC.pow` are binary Windows power-scheme exports, so the website displays their SHA-256 provenance rather than a plain-text transcript. Use an elevated Command Prompt in the `Setups\OS Environment\Windows\Tweaks for Windows\` directory:
+`HPC.pow` and `UPC.pow` are binary Windows power-scheme exports, so the site shows their SHA-256 provenance instead of plain text. Run each step below from an elevated Command Prompt inside `Setups\OS Environment\Windows\Tweaks for Windows\`, replacing `PREVIOUS_GUID` and `NEW_GUID` with the actual GUIDs printed by `powercfg /list`:
+
+**1. Record your currently active scheme (marked with `*`)**
 
 ```cmd
-:: List existing power schemes before importing
 powercfg /list
+```
 
-:: Import Highest Performance alone
+**2. Import one trusted scheme (example: Highest Performance)**
+
+```cmd
 powercfg /import HPC.pow
+```
 
-:: Import Ultra Performance with its two custom 0% threshold presets (without running the rest of Performance.bat)
-Performance.bat -ImportOnly
+*(Note: The original Ultra workflow also modifies custom registry presets separately—deleting a `.pow` scheme does not undo separate registry tweaks.)*
 
-:: Inspect every active setting of an imported scheme by GUID
-powercfg /query <SCHEME_GUID>
+**3. Inspect the newly imported scheme before activating it**
 
-:: Switch away first, then remove an imported scheme to roll back
-powercfg /setactive <OTHER_SCHEME_GUID>
-powercfg /delete <IMPORTED_SCHEME_GUID>
+```cmd
+powercfg /query NEW_GUID
+```
+
+**4. Roll back to your recorded active plan**
+
+```cmd
+powercfg /setactive PREVIOUS_GUID
+```
+
+**5. Delete the inactive test plan only after verifying `PREVIOUS_GUID` is active**
+
+```cmd
+powercfg /delete NEW_GUID
 ```
 
 ## Subgroups in `Ultimate Performance (Customized).pdf`
 
-The 6-page QuickCPU export (`Ultimate Performance (Customized).pdf`) is organized into 18 power-setting subgroups flattened in the plain transcript:
+The 6-page QuickCPU export is organized into 18 power-setting subgroups flattened in the plain transcript:
 
 1. **Page 1:** Battery · Desktop background settings · Display · Energy Saver settings · Graphics settings · Hard disk (part 1)
 2. **Page 2:** Hard disk (part 2, NVMe APST/NOPPME) · Idle Resiliency · Intel(R) Graphics Settings · Internet Explorer · Interrupt Steering Settings

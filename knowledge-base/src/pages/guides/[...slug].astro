@@ -69,10 +69,12 @@ const n8nComposeDocs = 'https://docs.n8n.io/hosting/installation/server-setups/d
 const n8nPinnedCompose = 'https://github.com/n8n-io/n8n/blob/n8n%402.48.5/docker/get-n8n-compose.yml';
 // Resolve verified moves and wrapped URLs at the link, preserving the source transcripts and labels.
 const originalReferenceDestinations = new Map([
+  ['https://likegeeks.com/kivy-tutorial/', 'https://kivy.org/doc/stable/gettingstarted/installation.html'],
+  ['https://docs.microsoft.com/windows-', 'https://learn.microsoft.com/en-us/windows-hardware/customize/power-settings/configure-processor-power-management-options'],
   ['https://docs.n8n.io/deploy/host-n8n/install-options/install-using-', n8nComposeDocs],
   ['https://github.com/n8n-io/n8n/blob/n8n@2.48.5/docker/get-n8n-', n8nPinnedCompose],
   ['https://www.how2shout.com/linux/solve-error-cannot-communicate-with-server-dial-unix-run-snapd-socket/', 'https://linux.how2shout.com/solve-error-cannot-communicate-with-server-dial-unix-run-snapd-socket/'],
-  ['https://catalog.s.download.windowsupdate.com/c/upgr/2022/07/windows10.0-kb5015684-', 'https://catalog.s.download.windowsupdate.com/c/upgr/2022/07/windows10.0-kb5015684-x64_523c039b86ca98f2d818c4e6706e2cc94b634c4a.msu'],
+  ['https://catalog.s.download.windowsupdate.com/c/upgr/2022/07/windows10.0-kb5015684-', 'https://support.microsoft.com/en-us/servicing/os/windows-10/2022/06/kb5015684-featured-update-to-windows-10-version-22h2-by-using-an-enablement-package'],
 ]);
 const n8nReferenceRows = [
   {
@@ -138,6 +140,7 @@ const n8nReferenceRows = [
       <details data-article-toc>
         <summary>On this page</summary>
         <div class="article-toc-links">
+        {guideCompanions.map((entry) => <a href={`#companion-${entry.id}`}>Updated guide &amp; notes</a>)}
       {isN8nArticle ? (
         <>
           <a href="#overview">Overview</a>
@@ -172,7 +175,6 @@ const n8nReferenceRows = [
           <div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div>
         </>
       )}
-        {guideCompanions.map((entry) => <a href={`#companion-${entry.id}`}>Companion notes</a>)}
         </div>
       </details>
     </nav>
@@ -225,10 +227,19 @@ const n8nReferenceRows = [
           <span class="sr-only" data-progress-label>Reading progress: 0%</span>
           <div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div>
         </div>
-        {guideCompanions.map((entry) => (
-          <a class="guide-companion-jump" href={`#companion-${entry.id}`}>Companion notes <span aria-hidden="true">↓</span></a>
-        ))}
+        {isOperational && guideCompanions.length > 0 && (
+          <a class="guide-companion-jump" href="#source-instructions" data-switch-reading-mode="full">Original source transcript <span aria-hidden="true">↓</span></a>
+        )}
       </header>
+
+      {guideCompanions.map((entry) => (
+        <section id={`companion-${entry.id}`} class="article-section guide-companion">
+          <span class="companion-label">Source-backed companion</span>
+          <h2>{entry.data.title}</h2>
+          <p class="companion-lede">{entry.data.description}</p>
+          <CompanionContent entry={entry} />
+        </section>
+      ))}
 
       {isN8nArticle && (
         <div class="figma-article-overview" id="overview">
@@ -471,15 +482,6 @@ const n8nReferenceRows = [
           </div>
         </section>
       )}
-
-      {guideCompanions.map((entry) => (
-        <section id={`companion-${entry.id}`} class="article-section guide-companion">
-          <span class="companion-label">Source-backed companion</span>
-          <h2>{entry.data.title}</h2>
-          <p class="companion-lede">{entry.data.description}</p>
-          <CompanionContent entry={entry} />
-        </section>
-      ))}
 
       <section id={isN8nArticle ? 'traceability' : 'sources'} class:list={['article-section', { 'article-traceability--deep': isN8nArticle }]}>
         <h2>Sources and traceability</h2>

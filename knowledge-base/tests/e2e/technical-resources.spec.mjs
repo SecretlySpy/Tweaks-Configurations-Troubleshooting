@@ -234,8 +234,7 @@ test('restored images load with positive dimensions across remediated guides', a
   for (const img of await fullDriverImages.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect(img).toBeVisible();
-    const naturalWidth = await img.evaluate((el) => el.naturalWidth);
-    expect(naturalWidth).toBeGreaterThan(0);
+    await expect.poll(() => img.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
   }
 
   // Check troubleshooting compendium screenshots
@@ -245,8 +244,7 @@ test('restored images load with positive dimensions across remediated guides', a
   for (const img of await fullCompImages.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect(img).toBeVisible();
-    const naturalWidth = await img.evaluate((el) => el.naturalWidth);
-    expect(naturalWidth).toBeGreaterThan(0);
+    await expect.poll(() => img.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
   }
 
   // Check n8n diagrams
@@ -256,8 +254,7 @@ test('restored images load with positive dimensions across remediated guides', a
   for (const img of await n8nImages.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect(img).toBeVisible();
-    const naturalWidth = await img.evaluate((el) => el.naturalWidth);
-    expect(naturalWidth).toBeGreaterThan(0);
+    await expect.poll(() => img.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
   }
 });
 
@@ -300,7 +297,7 @@ test('reference index, standalone references, and guide companion sections rende
   for (const img of await companionImgs.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect(img).toBeVisible();
-    expect(await img.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
+    await expect.poll(() => img.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
   }
   const guideOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(guideOverflow).toBeLessThanOrEqual(1);
