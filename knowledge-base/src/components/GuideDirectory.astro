@@ -24,7 +24,14 @@ const {
   includeReferences = false,
 } = Astro.props;
 const EmptyHeading = headingLevel === 2 ? 'h2' : 'h3';
-const references = includeReferences ? companions.filter(({ data }) => !data.guide) : [];
+const references = includeReferences
+  ? companions.filter(({ data }) => !data.guide).map((entry) => {
+      const { platforms, category } = entry.data;
+      const operatingSystems = platforms.length > 0 ? platforms : [''];
+      const placements = operatingSystems.map((os) => `${os}:${category ?? ''}`).join(',');
+      return { entry, placements };
+    })
+  : [];
 ---
 
 <section
@@ -62,13 +69,15 @@ const references = includeReferences ? companions.filter(({ data }) => !data.gui
   )}
   {showFilters && <p class="directory-status" aria-live="polite" data-directory-status></p>}
   <div class:list={['guide-grid', variant === 'rows' && 'guide-grid--rows']} data-directory-grid>
-    {guides.map((guide) => <GuideCard guide={guide} variant={variant} headingLevel={headingLevel} />)}
-    {references.map((entry) => (
+    {guides.map((guide) => (
+      <GuideCard guide={guide} variant={variant} headingLevel={headingLevel} includeCompanionText={showFilters} />
+    ))}
+    {references.map(({ entry, placements }) => (
       <article
         class="guide-card guide-card--reference"
         data-reference-card
         data-guide-id={`reference:${entry.id}`}
-        data-placements={entry.data.platforms.map((platform) => `${platform}:${entry.data.category ?? ''}`).join(',')}
+        data-placements={placements}
         data-search={[entry.data.title, entry.data.description, ...entry.data.keywords, entry.body ?? ''].join(' ').toLowerCase()}
       >
         <EmptyHeading class="guide-card-title"><a href={withBase(companionHref(entry))}>{entry.data.title}</a></EmptyHeading>
@@ -153,7 +162,7 @@ const references = includeReferences ? companions.filter(({ data }) => !data.gui
       if (status) {
         const resultCount = `${visible} ${visible === 1 ? 'result' : 'results'}.`;
         status.textContent = searching ? 'Searching full guide content…' : terms.length > 0 && indexUnavailable
-          ? `Full-text index is unavailable; title and summary search is still active. ${resultCount}`
+          ? `Full-text index is unavailable. Titles, summaries, and companion notes are still searchable. ${resultCount}`
           : resultCount;
       }
     }
