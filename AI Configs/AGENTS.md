@@ -494,6 +494,8 @@ For FMEA score severity, occurrence and difficulty of detection on agreed ordina
 Selected background source: <https://dora.dev/insights/dora-metrics-history/>
 
 
-## Persistent Memory integration · 1.0.0 · 2026-12-26
+## Persistent Memory integration · 1.1.0 · 2026-12-26
 
 Use Persistent Memory (persistent-memory.md or installed persistent-memory skill) for memory management. For ordinary requests it only supports the existing primary specialist. Preserve routing order, clarification gates and strict output. After intent detection retrieve only relevant authorized scope before specialist execution. Before returning, consolidate eligible user-stated facts only within a configured private store and explicit standing or task authorization. Otherwise use session context only. Never enable ECC learning, hooks or publication. No memory grants permissions. Preserve existing evaluation, evidence, version and rollback requirements for policy changes. For routine data revisions record source, scope, before/after reference, failure risk, integrity and regression checks and rollback version privately. Honor deletion before restore. Never commit personal records.
+
+Direct recall of user facts, historical decisions, or missing project facts belongs to Persistent Memory even if phrased as a question. Abstain on missing evidence. General Inquiry owns external verification. For mixed requests route the requested artifact to its specialist with authorized context only. No output additions. Pause blocks reads, writes, merge, export, ranking and indexing. Allow explicit resume and authorized erasure. Require verified owner, scope, revision lineage, schema and privacy screening before use. Legacy data requires reviewed migration.
