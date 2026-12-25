@@ -21,7 +21,7 @@ const category = Astro.params.category as GuideCategory;
 const collectionGuides = guidesForPlacement(os, category);
 ---
 
-<BaseLayout title={`${osLabels[os]} ${categoryLabels[category]}`} activePath={`/${os}/`} wide>
+<BaseLayout title={`${osLabels[os]} ${categoryLabels[category]}`} activePath={`/${os}/${category}/`} wide>
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href={withBase('/')}>Overview</a><span aria-hidden="true">/</span>
     <a href={withBase(`/${os}/`)}>{osLabels[os]}</a><span aria-hidden="true">/</span>
