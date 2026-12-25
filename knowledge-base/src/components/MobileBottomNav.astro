@@ -29,6 +29,17 @@ const exploreActive = activePath === '/' || /^\/(windows|linux|android)(\/|$)/u.
     <span>Search</span>
   </a>
   <a
+    class:list={['mobile-nav-link', { active: activePath.startsWith('/reference/') }]}
+    href={withBase('/reference/')}
+    aria-current={activePath.startsWith('/reference/') ? 'page' : undefined}
+  >
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true">
+      <path d="M5 4.5h10.5A2.5 2.5 0 0 1 18 7v12.5H7.5A2.5 2.5 0 0 0 5 22V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+      <path d="M18 19.5H7.5A2.5 2.5 0 0 1 5 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+    </svg>
+    <span>Reference</span>
+  </a>
+  <a
     class:list={['mobile-nav-link', { active: activePath.startsWith('/saved/') }]}
     href={withBase('/saved/')}
     aria-current={activePath.startsWith('/saved/') ? 'page' : undefined}

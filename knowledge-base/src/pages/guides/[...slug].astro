@@ -3,6 +3,8 @@ import { Code } from 'astro:components';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import GuideFigure from '../../components/GuideFigure.astro';
+import CompanionContent from '../../components/CompanionContent.astro';
+import { companions } from '../../lib/companion-guides';
 import {
   categoryLabels,
   guideHref,
@@ -27,6 +29,7 @@ interface Props {
 }
 
 const { guide } = Astro.props;
+const guideCompanions = companions.filter(({ data }) => data.guide === guide.id);
 const primaryPlacement = guide.placements[0];
 const relatedGuides = guides
   .filter((candidate) => candidate.id !== guide.id)
@@ -169,6 +172,7 @@ const n8nReferenceRows = [
           <div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div>
         </>
       )}
+        {guideCompanions.map((entry) => <a href={`#companion-${entry.id}`}>Companion notes</a>)}
         </div>
       </details>
     </nav>
@@ -221,6 +225,9 @@ const n8nReferenceRows = [
           <span class="sr-only" data-progress-label>Reading progress: 0%</span>
           <div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div>
         </div>
+        {guideCompanions.map((entry) => (
+          <a class="guide-companion-jump" href={`#companion-${entry.id}`}>Companion notes <span aria-hidden="true">↓</span></a>
+        ))}
       </header>
 
       {isN8nArticle && (
@@ -464,6 +471,15 @@ const n8nReferenceRows = [
           </div>
         </section>
       )}
+
+      {guideCompanions.map((entry) => (
+        <section id={`companion-${entry.id}`} class="article-section guide-companion">
+          <span class="companion-label">Source-backed companion</span>
+          <h2>{entry.data.title}</h2>
+          <p class="companion-lede">{entry.data.description}</p>
+          <CompanionContent entry={entry} />
+        </section>
+      ))}
 
       <section id={isN8nArticle ? 'traceability' : 'sources'} class:list={['article-section', { 'article-traceability--deep': isN8nArticle }]}>
         <h2>Sources and traceability</h2>

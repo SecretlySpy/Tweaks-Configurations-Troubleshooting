@@ -50,17 +50,16 @@ const platformVersion = {
       <h2 id="categories-title"><span class="collection-heading-wide">Guide categories</span><span class="collection-heading-mobile">Categories</span></h2>
     </div>
     <div class="category-grid category-grid--numbered">
-      {guideCategories.map((category, index) => {
+      {guideCategories.map((category) => {
         const count = guidesForPlacement(os, category).length;
         return (
           <a class="category-card category-card--numbered" href={withBase(`/${os}/${category}/`)}>
-            <span class="category-card-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
             <span class="category-card-copy">
               <span class="category-card-heading"><h3>{categoryLabels[category]}</h3></span>
               <span class="category-card-description">
                 {count > 0 ? categoryDescriptions[category] : 'No source-backed guide is available yet.'}
               </span>
-              <span class="category-card-action"><span class="category-card-action-wide">Read web guides</span><span class="category-card-action-mobile">Explore</span>&nbsp;›</span>
+              <span class="category-card-action">{count} {count === 1 ? 'guide' : 'guides'} <span aria-hidden="true">›</span></span>
             </span>
           </a>
         );

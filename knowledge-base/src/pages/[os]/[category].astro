@@ -28,9 +28,8 @@ const collectionGuides = guidesForPlacement(os, category);
     <span aria-current="page">{categoryLabels[category]}</span>
   </nav>
   <header class="page-header">
-    <span class="eyebrow">{osLabels[os]} collection</span>
-    <h1>{categoryLabels[category]}</h1>
-    <p class="lede">Source-backed {categoryLabels[category].toLocaleLowerCase()} for {osLabels[os]}, including review and compatibility status.</p>
+    <h1>{osLabels[os]} {categoryLabels[category]}</h1>
+    <p class="lede">Source-backed {categoryLabels[category].toLocaleLowerCase()} for {osLabels[os]}.</p>
   </header>
   {collectionGuides.length > 0 ? (
     <GuideDirectory guides={collectionGuides} />

@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import { sourceFileHref, type CompanionEntry } from '../lib/companion-guides';
+
+interface Props {
+  entry: CompanionEntry;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<div class="companion-copy" data-companion-copy>
+  <Content />
+  <h3>Repository sources</h3>
+  <ul class="companion-sources">
+    {entry.data.sources.map((path) => (
+      <li><a href={sourceFileHref(path)}>{path.split('/').at(-1)}</a></li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  for (const container of document.querySelectorAll<HTMLElement>('[data-companion-copy]')) {
+    for (const table of container.querySelectorAll<HTMLElement>('table')) {
+      if (!table.hasAttribute('tabindex')) table.setAttribute('tabindex', '0');
+    }
+    for (const block of container.querySelectorAll<HTMLElement>('pre')) {
+      if (!block.hasAttribute('tabindex')) block.setAttribute('tabindex', '0');
+    }
+  }
+</script>

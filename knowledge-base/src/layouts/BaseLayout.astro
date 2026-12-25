@@ -7,6 +7,7 @@ import '@fontsource/manrope/latin-700.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
+import '../styles/library.css';
 
 import MobileBottomNav from '../components/MobileBottomNav.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -21,6 +22,7 @@ interface Props {
   showFooter?: boolean;
   showMobileNav?: boolean;
   sidebarVariant?: 'default' | 'collection';
+  homeSearch?: boolean;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   showFooter = true,
   showMobileNav = true,
   sidebarVariant = 'default',
+  homeSearch = false,
 } = Astro.props;
 const pageTitle = title === 'Technical Resources' ? title : `${title} · Technical Resources`;
 ---
@@ -57,8 +60,7 @@ const pageTitle = title === 'Technical Resources' ? title : `${title} · Technic
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="aurora-field" aria-hidden="true"></div>
-    <SiteHeader />
+    <SiteHeader hideSearch={homeSearch} />
     <div class="app-shell">
       <SiteSidebar activePath={activePath} variant={sidebarVariant} />
       <main id="main-content" tabindex="-1" class:list={['main-content', { 'main-content--wide': wide }]}>
@@ -68,7 +70,6 @@ const pageTitle = title === 'Technical Resources' ? title : `${title} · Technic
     {showMobileNav && <MobileBottomNav activePath={activePath} />}
     {showFooter && (
       <footer class="site-footer">
-        <p>Technical Resources turns source-controlled technical notes into traceable web guides.</p>
         <a href={withBase('/source-fidelity/')}>Source fidelity &amp; safety</a>
       </footer>
     )}
@@ -80,6 +81,7 @@ const pageTitle = title === 'Technical Resources' ? title : `${title} · Technic
       const searchButton = document.querySelector('[data-search-toggle]');
       const searchForm = document.querySelector('[data-header-search]');
       const searchInput = document.querySelector('#global-search');
+      const homeSearchInput = document.querySelector('#home-search');
       const themeSelect = document.querySelector('[data-site-theme]');
       const themePreference = window.matchMedia('(prefers-color-scheme: light)');
       const drawerViewport = window.matchMedia('(max-width: 64rem)');
@@ -175,7 +177,10 @@ const pageTitle = title === 'Technical Resources' ? title : `${title} · Technic
         }
         if (event.code === 'Slash' && event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.isComposing) {
           event.preventDefault();
-          if (collapsedSearch.matches) setSearch(true);
+          if (homeSearchInput instanceof HTMLInputElement) {
+            setMenu(false);
+            homeSearchInput.focus();
+          } else if (collapsedSearch.matches) setSearch(true);
           else {
             setMenu(false);
             if (searchInput instanceof HTMLInputElement) searchInput.focus();

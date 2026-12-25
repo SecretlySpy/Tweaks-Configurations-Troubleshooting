@@ -1,17 +1,19 @@
 ---
 import { withBase } from '../lib/routes';
+
+interface Props { hideSearch?: boolean }
+const { hideSearch = false } = Astro.props;
 ---
 
-<header class="site-header" data-site-header>
+<header class:list={['site-header', { 'site-header--without-search': hideSearch }]} data-site-header>
   <a class="brand-lockup" href={withBase('/')}>
     <span class="brand-mark" aria-hidden="true">KB</span>
     <span class="brand-copy">
       <strong>Technical Resources</strong>
-      <small>Your technical knowledge base</small>
     </span>
   </a>
 
-  <form id="header-search" class="header-search" action={withBase('/all-guides/')} role="search" aria-label="Site" data-header-search>
+  {!hideSearch && <form id="header-search" class="header-search" action={withBase('/all-guides/')} role="search" aria-label="Site" data-header-search>
     <label class="sr-only" for="global-search">Search all guides</label>
     <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none">
       <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"></circle>
@@ -19,7 +21,7 @@ import { withBase } from '../lib/routes';
     </svg>
     <input id="global-search" name="q" type="search" placeholder="Search guides and commands…" autocomplete="off" aria-keyshortcuts="Alt+/" />
     <kbd aria-hidden="true">Alt /</kbd>
-  </form>
+  </form>}
 
   <nav class="header-actions" aria-label="Utility navigation">
     <label class="theme-control">
@@ -44,7 +46,7 @@ import { withBase } from '../lib/routes';
       </svg>
       <span>GitHub</span>
     </a>
-    <button
+    {!hideSearch && <button
       class="icon-link search-toggle"
       type="button"
       aria-expanded="false"
@@ -56,7 +58,7 @@ import { withBase } from '../lib/routes';
         <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"></circle>
         <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
       </svg>
-    </button>
+    </button>}
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-sidebar" data-menu-toggle>
       <span class="sr-only">Open navigation</span>
       <span class="menu-toggle-label" aria-hidden="true">Menu</span>

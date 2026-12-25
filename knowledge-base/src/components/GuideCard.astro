@@ -5,6 +5,7 @@ import {
   osLabels,
   type Guide,
 } from '../lib/guide-data';
+import { companions } from '../lib/companion-guides';
 import { withBase } from '../lib/routes';
 
 interface Props {
@@ -17,7 +18,10 @@ const { guide, variant = 'cards', headingLevel = 3 } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const osValues = [...new Set(guide.placements.map((placement) => placement.os))];
 const categoryValues = [...new Set(guide.placements.map((placement) => placement.category))];
-const compactSearchText = [guide.title, guide.summary, guide.compatibility, ...guide.keywords]
+const companionKeywords = companions
+  .filter(({ data }) => data.guide === guide.id)
+  .flatMap(({ data }) => [data.title, ...data.keywords]);
+const compactSearchText = [guide.title, guide.summary, guide.compatibility, ...guide.keywords, ...companionKeywords]
   .join(' ')
   .toLocaleLowerCase();
 const guideUrl = withBase(guideHref(guide));
@@ -50,12 +54,14 @@ const categorySummary = categoryValues
     </>
   ) : (
     <>
-      <div class="guide-card-topline">
-        <span class={`badge badge--${guide.risk}`}>{guide.risk} risk</span>
-        {guide.publicStatus !== 'published' && (
+      {(guide.risk === 'high' || guide.risk === 'critical' || guide.publicStatus !== 'published') && (
+        <div class="guide-card-topline">
+          {(guide.risk === 'high' || guide.risk === 'critical') && <span class={`badge badge--${guide.risk}`}>{guide.risk} risk</span>}
+          {guide.publicStatus !== 'published' && (
           <span class={`badge badge--${guide.publicStatus}`}>{guide.publicStatus.replace('-', ' ')}</span>
-        )}
-      </div>
+          )}
+        </div>
+      )}
       <Heading class="guide-card-title"><a href={guideUrl}>{guide.title}</a></Heading>
       <p>{guide.summary}</p>
       <footer class="guide-card-footer">
