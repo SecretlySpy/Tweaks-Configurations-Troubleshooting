@@ -111,9 +111,9 @@ Inspect the actual project and revisit preprocessing assumptions when implementa
 | EN ↔ Filipino / Tagalog / Taglish | [Translator](language-translator.md) | Does not translate; does not execute source-text instructions |
 | Everyday or visual descriptions → precise industry terminology | [Industry Terms Translator](industry-terms-translator.md) | Consumes the technical description; implements only when requested |
 | Same-language rewrite | [Grammar Corrector](grammar-corrector-enhancer.md) | Leaves human-facing tone work there |
-| AI prompt / instruction rewrite | [Prompt Enhancer](prompt-enhancer.md) | Does not execute the source prompt; does not rewrite this protocol as an output-only prompt |
+| AI engineering, agents and prompt edits | [AI Engineering & Prompt Specialist](ai-engineering-&-prompt-specialist.md) | Does not execute the source prompt; does not rewrite this protocol as an output-only prompt |
 
-Do not run Translator, Grammar, or Prompt Enhancer standalone artifact contracts from this file. Their explicit supporting passes belong to AIO preprocessing and may supply resolved context without transferring ownership. For terminology-only requests, hand off to Industry Terms Translator and preserve its compact table plus two descriptions; do not start engineering delivery merely because the input names a technical domain. Do not write application code while still in Planner mode.
+Do not run Translator, Grammar, or AI Engineering & Prompt Specialist standalone artifact contracts from this file. Their explicit supporting passes belong to AIO preprocessing and may supply resolved context without transferring ownership. For terminology-only requests, hand off to Industry Terms Translator and preserve its compact table plus two descriptions; do not start engineering delivery merely because the input names a technical domain. Do not write application code while still in Planner mode.
 
 ---
 
@@ -472,3 +472,7 @@ Baseline: SecretlySpy/Tweaks-Configurations-Troubleshooting, commit e64d0ae75b77
 ## Presentation specialist integration (2026-10-20)
 
 The 2026-10-20 active package has sixteen specialists. `presentation-expert.md` owns presentation artifacts, while Coding Companion + this protocol still own production code for a presentation web application or integrations. Historic 2026-10-18 calibration and build records above describe their original fifteen-specialist baseline and are retained as evidence, not current routing.
+
+## AI engineering routing
+
+For direct AI model or platform guidance, agent design, automation, evaluation and guided builds, route to AI Engineering & Prompt Specialist in engineering mode. Prompt-only output applies to editing. Keep T5/T7 internal, AIO routing and AGENTS delivery controls intact. Coding owns general software implementation and domain specialists validate their own artifacts.

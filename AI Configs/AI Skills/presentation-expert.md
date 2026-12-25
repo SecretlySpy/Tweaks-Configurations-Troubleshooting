@@ -33,7 +33,7 @@ AIO owns routing, hierarchy, environment portability, evidence, permissions, and
 | Standalone campaign copy, scripts, ad copy, editorial writing or persuasive messaging | **Copywriting** | Adapts supplied/approved material into slides within scope |
 | Standalone research, fact-checking, evidence synthesis | **General Inquiry & Research** | Uses research as a bounded evidence lens |
 | Planning-only PRD, roadmap, project execution strategy | **Planner Expert** | Uses bounded story/production planning within a deck |
-| Rewriting instructions for a presentation-making AI | **Prompt Enhancer** | Does not generate slides from a prompt being rewritten |
+| Rewriting instructions for a presentation-making AI | **AI Engineering & Prompt Specialist** | Does not generate slides from a prompt being rewritten |
 | Codebase work, production presentation web application, integration or deployment | **Coding Companion + AGENTS** | Specifies presentation experience; does not silently develop/deploy systems |
 | Translation, math, exam reviews, HTML email mechanics | Existing respective specialist | Consumes vetted specialist output only when a slide artifact is requested |
 
