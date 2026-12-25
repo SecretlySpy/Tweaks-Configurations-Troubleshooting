@@ -1,8 +1,8 @@
 # Technical Resources decisions and handover
 
-Status date: 2026-11-20
-Working branch: `main`
-External side effects: no commit, push, Pages deployment, or legacy relocation performed.
+Status date: 2026-12-25
+Working branch: `docs-site-ux-audit`
+External side effects: no push to `main`, remote Pages deployment, or legacy relocation performed.
 
 ## Decision log
 
@@ -19,6 +19,8 @@ External side effects: no commit, push, Pages deployment, or legacy relocation p
 | ADR-009 | Preserve the n8n PDF in place and record its actual tracked provenance. | It is canonical source input and the generator now records its Git-backed revision instead of labeling it untracked. | Relocation or raw public-asset publication still requires separate review and approval. |
 | ADR-010 | Implement from live Figma frame evidence without claiming pixel perfection. | The authenticated connector exposed the named desktop/tablet/mobile home, collection, and n8n article frames, enabling measured implementation and local comparison. | Record the inspected node IDs and captures; keep human/device/deployed approval explicitly unverified. |
 | ADR-011 | Use one Astro-native Pages workflow and opt out of Jekyll. | The legacy Jekyll job parsed `.astro` frontmatter as YAML, while the old static job uploaded the repository rather than verified output. | Run `npm test`, require `.nojekyll`, upload only `dist`, and keep the remote Pages source/deployment gate separate. |
+| ADR-012 | Add source-backed companion sections (`src/content/companions/`) and `/reference/` routes without rewriting existing guide wording. | Recovers missing tables, numbered steps, figures, omitted links, and conflict notes while preserving original guide transcripts verbatim. | Companion Markdown compiles natively via Astro content collections; existing generated transcripts remain intact. |
+| ADR-013 | Keep GitHub Pages deployment configuration in `astro.config.mjs` while omitting the hosted URL from repository documentation. | Matches owner preference to avoid advertising the hosted link in docs while keeping the existing static Pages workflow functional. | The public site remains reachable by its address; docs and audit reports reference internal route paths rather than the hosted origin. |
 
 ## Current implementation map
 
@@ -30,7 +32,8 @@ External side effects: no commit, push, Pages deployment, or legacy relocation p
 | Extraction and generation | `scripts/generate-content.mjs` |
 | Build verification | `scripts/verify-content.mjs` |
 | Generated migration evidence | `src/data/*.generated.json`, `public/data/search-index.json` |
-| Navigation and UI | `src/components/`, `src/layouts/`, `src/pages/`, `src/styles/global.css` |
+| Verified companions & references | `src/content/companions/`, `src/lib/companion-guides.ts`, `src/pages/reference/` |
+| Navigation and UI | `src/components/`, `src/layouts/`, `src/pages/`, `src/styles/global.css`, `src/styles/library.css` |
 | Local state | `src/lib/local-state.mjs` |
 | Unit/browser evaluation | `tests/unit/`, `tests/e2e/`, `playwright.config.mjs` |
 | Deployment preparation | `../../.github/workflows/technical-resources-pages.yml` |

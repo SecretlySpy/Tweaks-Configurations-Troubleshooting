@@ -1,7 +1,7 @@
 # Source Fidelity Audit and Remediation Report
 
 **Repository:** [Tweaks-Configurations-Troubleshooting](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting)  
-**Website:** [Technical Resources](https://secretlyspy.github.io/Tweaks-Configurations-Troubleshooting/)  
+**Website:** Technical Resources (static Astro/Starlight build; hosted URL intentionally omitted from repository documentation)  
 **Audit Date:** November 20, 2026  
 **Auditor:** Senior Full-Stack Engineer, Technical Documentation Specialist & QA Automation Engineer  
 **Pipeline Version:** `generatorVersion: 4` (`generate-content.mjs`, `extract-guide-assets.mjs`, `guide-fidelity-data.mjs`)  
@@ -256,4 +256,12 @@ Automated Playwright tests and real-browser evaluations were conducted across th
 
 ## 8. Conclusion
 
-The visual and content-fidelity audit and remediation for the **Technical Resources** documentation portal is **COMPLETE**. All identified discrepancies across published guides have been resolved with zero regressions, strict adherence to security boundaries, and full automated test coverage.
+The initial visual and content-fidelity audit and remediation for the **Technical Resources** documentation portal completed on November 20, 2026.
+
+## 9. Refresh Addendum (2026-12-25)
+
+A follow-up refresh on branch `docs-site-ux-audit` addressed the remaining fidelity gaps documented in [`docs-audit/MISSING_CONTENT_REPORT.md`](../../docs-audit/MISSING_CONTENT_REPORT.md) while keeping existing extracted guide wording and generated transcripts intact:
+
+- **Six standalone Reference pages (`/reference/`):** Added curated web references for `CLI`, `README.md`, `Tech Stack Setup Guide.md`, `AI Documentation Notes.md` (with `AGENTS.md`/`AIO.md`), `How to add Brave Search on other Browsers.txt`, and `Enforce Extension on Google Chrome.txt`.
+- **Seven guide-attached companion sections (`src/content/companions/`):** Restored missing native tables, numbered procedures, 10+ omitted hyperlinks, binary `.pow` handling, updated 3-plan comparison values (reconciling conflicts with commit `24a5733`), a 1,195-page chapter/page index and 2 extracted Power Slider figures for `Power Option Guides.pdf`, and pixel-verified screenshot maps reconciling caption mismatches in the driver-blocking and n8n guides.
+- **Privacy & documentation hygiene:** Kept private router assets (`Xiaomi AX6000`) and withheld operational files behind existing review boundaries, preserved GitHub Pages build configuration in `astro.config.mjs`, and removed hosted Pages URL mentions from repository documentation.

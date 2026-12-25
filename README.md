@@ -20,10 +20,11 @@ Tweaks-Configurations-Troubleshooting/
 │   │   └── Windows/                               # Windows batch scripts, registry tweaks, and guides
 │   ├── Programming Related/                       # Developer tool troubleshooting & setups
 │   └── Softwares_Apps_Extensions Configurations/  # App profiles, adblock rules, browser flags, router setup
+├── docs-audit/                                    # Content completeness audit & verification reports
 ├── knowledge-base/                                # Technical Resources Astro/Starlight static website
 │   ├── Project Guidelines/                        # Technical Resources architecture, QA & handover records
 │   ├── scripts/                                   # Read-only content ingestion & verification
-│   ├── src/                                       # Pages, components, styles & generated content data
+│   ├── src/                                       # Pages, components, styles, companions & generated data
 │   └── tests/                                     # Content, state, browser & accessibility checks
 ├── AGENTS.md                                      # Autonomous engineering & delivery protocol (v3.3)
 ├── AI Documentation Notes.md                      # Machine-readable static analysis & module index
@@ -49,7 +50,8 @@ Tweaks-Configurations-Troubleshooting/
 | [`Setups/OS Environment/Android/`](Setups/OS%20Environment/Android/) | Xiaomi/MIUI package debloat list via ADB, and Termux framework installation procedures | `.txt` | ADB User 0 / Termux CLI |
 | [`Setups/Softwares_Apps_Extensions Configurations/`](Setups/Softwares_Apps_Extensions%20Configurations/) | Browser extensions, system tools (Process Lasso, Revo, W10Privacy, UniGetUI), adblock filters, browser flags, and Xiaomi AX6000 Wi-Fi 6 router setup | `.json`, `.ini`, `.cfg`, `.adg`, `.rupset`, `.csv`, `.png`, `.docx`, `.pdf` | User / App Import |
 | [`Setups/Programming Related/`](Setups/Programming%20Related/) | Developer environment, toolchain troubleshooting, and runtime setup reference guide | `.docx`, `.pdf` | Reference only |
-| [`knowledge-base/`](knowledge-base/) | Technical Resources static website, source manifest, migration pipeline, UI, automated checks, and project-specific handover records | Astro, TypeScript, CSS, JSON, Playwright | Build-time read only; no source commands are executed |
+| [`knowledge-base/`](knowledge-base/) | Technical Resources static website, source manifest, migration pipeline, verified companion references, UI, automated checks, and handover records | Astro, TypeScript, CSS, Markdown, JSON, Playwright | Build-time read only; no source commands are executed |
+| [`docs-audit/`](docs-audit/) | Content completeness and fidelity audit ledger comparing original files against built site routes | `.md` | Audit record |
 | [`AI Configs/`](AI%20Configs/) | Upstream package repository containing 15 specialized agent personas ([`AI Skills/`](AI%20Configs/AI%20Skills/)) and canonical guidelines ([`Project Guidelines/`](AI%20Configs/Project%20Guidelines/)) | `.md`, `.html` | AI Agent Framework |
 | Root Agent Protocol | Core multi-model orchestration contracts ([`AGENTS.md`](AGENTS.md), [`AIO.md`](AIO.md), [`Project-Operating-Directives.md`](Project-Operating-Directives.md), [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md)) | `.md` | AI Agent Framework |
 
@@ -57,7 +59,9 @@ Tweaks-Configurations-Troubleshooting/
 
 ## Technical Resources Knowledge Base
 
-Technical Resources converts reviewed repository sources into searchable, web-native articles while retaining source paths, SHA-256 hashes, Git revisions, compatibility notes, and migration status. Potentially harmful or licensing-circumvention material is not published as operational copy; it remains represented in the audit manifest so coverage is explicit.
+Technical Resources converts reviewed repository sources into searchable, web-native articles while retaining source paths, SHA-256 hashes, Git revisions, compatibility notes, and migration status. Existing extracted guide transcripts stay verbatim, while source-backed **companion sections** and standalone **Reference** pages (`knowledge-base/src/content/companions/`) restore omitted tables, numbered procedures, figures, links, and official documentation without rewriting original commands. Potentially harmful, licensing-circumvention, or private router-configuration material remains behind explicit review boundaries.
+
+The GitHub Pages workflow builds and publishes the static site from `knowledge-base/dist/`, while repository documentation intentionally omits the hosted URL.
 
 ```powershell
 # Enter the isolated website workspace.
@@ -68,9 +72,12 @@ npm ci
 
 # Run content, type, production-build, browser, and accessibility checks.
 npm test
+
+# Preview the production static build locally under the configured base path.
+npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-See the [Technical Resources README](knowledge-base/README.md) and [project records](knowledge-base/Project%20Guidelines/) for architecture, source migration, local development, verification evidence, deployment preparation, known limitations, and rollback guidance. GitHub Pages publication and original-source relocation are separately gated operations; the website build never executes the documented operating-system commands.
+See the [Technical Resources README](knowledge-base/README.md), [project records](knowledge-base/Project%20Guidelines/), and [content audit report](docs-audit/MISSING_CONTENT_REPORT.md) for architecture, source migration, local development, verification evidence, known limitations, and rollback guidance. The website build never executes the documented operating-system commands.
 
 ---
 

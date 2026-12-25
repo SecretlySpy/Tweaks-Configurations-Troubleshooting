@@ -4,13 +4,12 @@ Technical Resources is the static, searchable web edition of this repository's o
 
 ## Current baseline
 
-- Astro 7 and Starlight generate a static site under the GitHub Pages base path `/Tweaks-Configurations-Troubleshooting/`.
+- Astro 7 and Starlight generate a static site under the GitHub Pages base path `/Tweaks-Configurations-Troubleshooting/`. Repository documentation intentionally omits the hosted URL while keeping deployment configuration in `astro.config.mjs`.
 - The migration inventory covers 79 discovered files: 44 primary sources are mapped to 25 canonical guides, and 35 secondary configuration sources remain in review.
-- Public output contains extracted text and traceability metadata, not raw `.bat`, `.cmd`, `.ps1`, `.reg`, or `.pow` files.
-- Bookmarks and guided-reading progress stay in browser-local storage; there is no account, database, analytics service, or server API.
-- The Figma-aligned shell, homepage, OS collections, compact guide rows, and n8n article were implemented from authenticated desktop/tablet/mobile frame evidence.
-- The pull-request gate checks 14 unit cases, 45 browser cases across desktop/tablet/mobile, Astro diagnostics, 42 static pages, 25 guide-level reference audits, and a generated-artifact boundary scan. Review the GitHub Actions results before merging.
-- The single Pages workflow runs the project test gate, requires `.nojekyll`, and uploads only `dist`; Pages source configuration, remote deployment, final human Figma/device approval, and legacy-file relocation remain separately gated.
+- Thirteen verified companion entries (`src/content/companions/`) add six standalone `/reference/` pages and seven guide-attached companion sections restoring missing tables, numbered steps, figures, links, and conflict notes without modifying existing guide transcripts.
+- Public output contains extracted text, verified companion visuals, and traceability metadata—not raw `.bat`, `.cmd`, `.ps1`, `.reg`, or `.pow` files.
+- Bookmarks, theme preference (System/Light/Dark), and guided-reading progress stay in browser-local storage; there is no account, database, analytics service, or server API.
+- The single Pages workflow runs `npm test`, requires `.nojekyll`, and uploads only `dist`; pushing/deploying to `main` and legacy-file relocation remain separately gated.
 
 ## Technical Resources reading experience
 
@@ -52,8 +51,10 @@ Do not execute migrated operating-system commands as part of website QA.
 | `reference-audit.json` | Per-guide supplementary-reference status, scope, authority, and relationship |
 | `scripts/generate-content.mjs` | TXT/script/registry/DOCX/PDF extraction and generated search data |
 | `scripts/verify-*.mjs` | Coverage, references, source hashes, publication boundaries, local links/assets, and artifact-sensitive-data checks |
+| `src/content/companions/` | Source-backed standalone Reference guides and guide-attached companion sections |
 | `src/data/` | Generated guide, source-inventory, and coverage records |
-| `src/pages/` | Static routes for collections, categories, guides, saved items, and 404 |
+| `src/pages/` | Static routes for overview, collections, categories, guides, reference, saved items, and 404 |
+| `src/styles/` | Base layout styles (`global.css`) and refreshed cobalt-slate theme overrides (`library.css`) |
 | `tests/` | Unit, security-boundary, local-state, accessibility, and browser-flow checks |
 | `Project Guidelines/` | Scope, architecture, verification, decisions, setup, and handover records |
 

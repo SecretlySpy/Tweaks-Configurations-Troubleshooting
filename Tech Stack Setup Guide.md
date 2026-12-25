@@ -59,7 +59,7 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
-Detailed content-ingestion, deployment, rollback, and evidence instructions live in [`knowledge-base/README.md`](knowledge-base/README.md) and [`knowledge-base/Project Guidelines/`](knowledge-base/Project%20Guidelines/). Do not publish the Pages workflow or relocate original sources until their explicit release gates are satisfied.
+Detailed content-ingestion, companion references (`knowledge-base/src/content/companions/`), deployment, rollback, and evidence instructions live in [`knowledge-base/README.md`](knowledge-base/README.md), [`knowledge-base/Project Guidelines/`](knowledge-base/Project%20Guidelines/), and [`docs-audit/MISSING_CONTENT_REPORT.md`](docs-audit/MISSING_CONTENT_REPORT.md). Repository documentation intentionally omits the hosted Pages URL while keeping `astro.config.mjs` configured for deployment. Do not publish changes to `main` or relocate original sources until their explicit release gates are satisfied.
 
 ---
 
