@@ -10,9 +10,11 @@ import { withBase } from '../lib/routes';
 interface Props {
   guide: Guide;
   variant?: 'cards' | 'rows';
+  headingLevel?: 2 | 3;
 }
 
-const { guide, variant = 'cards' } = Astro.props;
+const { guide, variant = 'cards', headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const osValues = [...new Set(guide.placements.map((placement) => placement.os))];
 const categoryValues = [...new Set(guide.placements.map((placement) => placement.category))];
 const compactSearchText = [guide.title, guide.summary, guide.compatibility, ...guide.keywords]
@@ -30,6 +32,7 @@ const categorySummary = categoryValues
   data-guide-id={guide.id}
   data-os={osValues.join(',')}
   data-category={categoryValues.join(',')}
+  data-placements={guide.placements.map(({ os, category }) => `${os}:${category}`).join(',')}
   data-risk={guide.risk}
   data-status={guide.publicStatus}
   data-search={compactSearchText}
@@ -38,10 +41,10 @@ const categorySummary = categoryValues
     <>
       <span class="guide-row-icon" aria-hidden="true">↗</span>
       <div class="guide-row-copy">
-        <h3><a href={guideUrl}>{guide.title}</a></h3>
+        <Heading class="guide-card-title"><a href={guideUrl}>{guide.title}</a></Heading>
         <div class="guide-row-meta"><span>{categorySummary}</span></div>
       </div>
-      <a class="guide-row-action" href={guideUrl} aria-label={`Read ${guide.title}`}>
+      <a class="guide-row-action" href={guideUrl} aria-label={`Read guide: ${guide.title}`}>
         <span>Read guide</span><span aria-hidden="true">›</span>
       </a>
     </>
@@ -53,7 +56,7 @@ const categorySummary = categoryValues
           <span class={`badge badge--${guide.publicStatus}`}>{guide.publicStatus.replace('-', ' ')}</span>
         )}
       </div>
-      <h3><a href={guideUrl}>{guide.title}</a></h3>
+      <Heading class="guide-card-title"><a href={guideUrl}>{guide.title}</a></Heading>
       <p>{guide.summary}</p>
       <footer class="guide-card-footer">
         <span>{osValues.map((os) => osLabels[os]).join(' + ')}</span>

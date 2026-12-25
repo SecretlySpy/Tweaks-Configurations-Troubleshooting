@@ -750,17 +750,17 @@ p {
   gap: 0.45rem;
 }
 
-.guide-card h3 {
+.guide-card-title {
   margin-top: 1rem;
   font-size: 1.08rem;
 }
 
-.guide-card h3 a {
+.guide-card-title a {
   color: var(--fn-text);
   text-decoration: none;
 }
 
-.guide-card h3 a::after {
+.guide-card-title a::after {
   position: absolute;
   inset: 0;
   content: '';
@@ -2147,12 +2147,12 @@ p {
   flex: 1;
 }
 
-.guide-card--row h3 {
+.guide-card--row .guide-card-title {
   margin-top: 0;
   font-size: 0.9rem;
 }
 
-.guide-card--row h3 a::after {
+.guide-card--row .guide-card-title a::after {
   display: none;
 }
 
@@ -3282,7 +3282,7 @@ p {
     display: none;
   }
 
-  .guide-card--row h3 {
+  .guide-card--row .guide-card-title {
     font-size: 0.78rem;
   }
 
