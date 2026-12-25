@@ -9,6 +9,7 @@ interface Props {
   savedOnly?: boolean;
   emptyMessage?: string;
   variant?: 'cards' | 'rows';
+  headingLevel?: 2 | 3;
 }
 
 const {
@@ -17,7 +18,9 @@ const {
   savedOnly = false,
   emptyMessage = 'No guides match these filters.',
   variant = 'cards',
+  headingLevel = 2,
 } = Astro.props;
+const EmptyHeading = headingLevel === 2 ? 'h2' : 'h3';
 ---
 
 <section
@@ -55,9 +58,9 @@ const {
   )}
   <p class="directory-status" aria-live="polite" data-directory-status></p>
   <div class:list={['guide-grid', variant === 'rows' && 'guide-grid--rows']} data-directory-grid>
-    {guides.map((guide) => <GuideCard guide={guide} variant={variant} />)}
+    {guides.map((guide) => <GuideCard guide={guide} variant={variant} headingLevel={headingLevel} />)}
     <div class="empty-state" data-directory-empty hidden>
-      <h3>No matching technical resources</h3>
+      <EmptyHeading>No matching technical resources</EmptyHeading>
       <p>{emptyMessage}</p>
     </div>
   </div>
@@ -82,13 +85,14 @@ const {
     const status = directory.querySelector('[data-directory-status]');
     const empty = directory.querySelector('[data-directory-empty]');
     const savedOnly = directory.dataset.savedOnly === 'true';
-    let fullTextById = new Map<string, string>();
+    let fullTextById: Map<string, string> | null = null;
     let indexLoading: Promise<void> | null = null;
     let indexUnavailable = false;
 
     async function loadIndex() {
-      if (fullTextById.size > 0) return;
+      if (fullTextById) return;
       if (!indexLoading) {
+        indexUnavailable = false;
         indexLoading = fetch(directory.dataset.indexUrl ?? '')
           .then((response) => {
             if (!response.ok) throw new Error(`Search index returned ${response.status}.`);
@@ -99,48 +103,79 @@ const {
           })
           .catch(() => {
             indexUnavailable = true;
+          })
+          .finally(() => {
+            indexLoading = null;
           });
       }
+      applyFilters();
       await indexLoading;
+      applyFilters();
     }
 
     function applyFilters() {
       const query = searchInput instanceof HTMLInputElement ? searchInput.value.trim().toLocaleLowerCase() : '';
+      const terms = query.split(/\s+/u).filter(Boolean);
       const os = osSelect instanceof HTMLSelectElement ? osSelect.value : '';
       const category = categorySelect instanceof HTMLSelectElement ? categorySelect.value : '';
-      const state = readState();
+      const state = savedOnly ? readState() : null;
       let visible = 0;
       for (const card of cards) {
-        const text = `${card.dataset.search ?? ''} ${fullTextById.get(card.dataset.guideId ?? '') ?? ''}`;
-        const matchesQuery = query.length === 0 || text.includes(query);
-        const matchesOs = os.length === 0 || (card.dataset.os ?? '').split(',').includes(os);
-        const matchesCategory = category.length === 0 || (card.dataset.category ?? '').split(',').includes(category);
-        const matchesSaved = !savedOnly || guideState(state, card.dataset.guideId).bookmarked;
-        card.hidden = !(matchesQuery && matchesOs && matchesCategory && matchesSaved);
+        const text = `${card.dataset.search ?? ''} ${fullTextById?.get(card.dataset.guideId ?? '') ?? ''}`;
+        const matchesQuery = terms.every((term) => text.includes(term));
+        const matchesPlacement = (card.dataset.placements ?? '').split(',').some((placement) => {
+          const [cardOs, cardCategory] = placement.split(':');
+          return (!os || os === cardOs) && (!category || category === cardCategory);
+        });
+        const matchesSaved = !state || guideState(state, card.dataset.guideId).bookmarked;
+        card.hidden = !(matchesQuery && matchesPlacement && matchesSaved);
         if (!card.hidden) visible += 1;
       }
-      if (empty instanceof HTMLElement) empty.hidden = visible !== 0;
+      const searching = terms.length > 0 && Boolean(indexLoading);
+      if (empty instanceof HTMLElement) empty.hidden = visible !== 0 || searching;
       if (status) {
         const resultCount = `${visible} ${visible === 1 ? 'guide' : 'guides'} shown.`;
-        status.textContent = indexUnavailable
+        status.textContent = searching ? 'Searching full guide content…' : terms.length > 0 && indexUnavailable
           ? `Full-text index is unavailable; title and summary search is still active. ${resultCount}`
           : resultCount;
       }
     }
 
-    const initialQuery = new URLSearchParams(window.location.search).get('q') ?? '';
-    if (searchInput instanceof HTMLInputElement) {
-      searchInput.value = initialQuery;
-      searchInput.addEventListener('focus', loadIndex, { once: true });
-      searchInput.addEventListener('input', async () => {
-        if (searchInput.value.trim().length >= 2) await loadIndex();
+    function updateUrl() {
+      const url = new URL(window.location.href);
+      for (const [key, field] of [['q', searchInput], ['os', osSelect], ['category', categorySelect]] as const) {
+        if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement)) continue;
+        const value = field.value.trim();
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      window.history.replaceState(window.history.state, '', url);
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    for (const [key, field] of [['os', osSelect], ['category', categorySelect]] as const) {
+      if (!(field instanceof HTMLSelectElement)) continue;
+      const value = params.get(key);
+      if ([...field.options].some((option) => option.value === value)) field.value = value ?? '';
+      field.addEventListener('change', () => {
+        updateUrl();
         applyFilters();
       });
     }
-    osSelect?.addEventListener('change', applyFilters);
-    categorySelect?.addEventListener('change', applyFilters);
-    window.addEventListener('storage', applyFilters);
-    if (initialQuery) await loadIndex();
+
+    if (searchInput instanceof HTMLInputElement) {
+      searchInput.value = params.get('q') ?? '';
+      searchInput.addEventListener('input', () => {
+        updateUrl();
+        if (searchInput.value.trim() && !fullTextById && !indexUnavailable) void loadIndex();
+        else applyFilters();
+      });
+      searchInput.addEventListener('focus', () => {
+        if (indexUnavailable && searchInput.value.trim()) void loadIndex();
+      });
+      if (searchInput.value.trim()) void loadIndex();
+    }
+    if (savedOnly) window.addEventListener('storage', applyFilters);
     applyFilters();
   }
 </script>
