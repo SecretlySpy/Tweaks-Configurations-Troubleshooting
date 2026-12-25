@@ -12,17 +12,23 @@ interface Props {
   guide: Guide;
   variant?: 'cards' | 'rows';
   headingLevel?: 2 | 3;
+  includeCompanionText?: boolean;
 }
 
-const { guide, variant = 'cards', headingLevel = 3 } = Astro.props;
+const { guide, variant = 'cards', headingLevel = 3, includeCompanionText = false } = Astro.props;
 const Heading = headingLevel === 2 ? 'h2' : 'h3';
 const osValues = [...new Set(guide.placements.map((placement) => placement.os))];
 const categoryValues = [...new Set(guide.placements.map((placement) => placement.category))];
-const companionKeywords = companions
+const companionSearchText = companions
   .filter(({ data }) => data.guide === guide.id)
-  .flatMap(({ data }) => [data.title, ...data.keywords]);
-const compactSearchText = [guide.title, guide.summary, guide.compatibility, ...guide.keywords, ...companionKeywords]
+  .flatMap(({ data, body }) => [
+    data.title,
+    ...data.keywords,
+    ...(includeCompanionText ? [data.description, body ?? ''] : []),
+  ]);
+const searchText = [guide.title, guide.summary, guide.compatibility, ...guide.keywords, ...companionSearchText]
   .join(' ')
+  .replace(/\s+/gu, ' ')
   .toLocaleLowerCase();
 const guideUrl = withBase(guideHref(guide));
 const categorySummary = categoryValues
@@ -39,7 +45,7 @@ const categorySummary = categoryValues
   data-placements={guide.placements.map(({ os, category }) => `${os}:${category}`).join(',')}
   data-risk={guide.risk}
   data-status={guide.publicStatus}
-  data-search={compactSearchText}
+  data-search={searchText}
 >
   {variant === 'rows' ? (
     <>
