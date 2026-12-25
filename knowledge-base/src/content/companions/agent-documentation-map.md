@@ -9,6 +9,9 @@ sources:
 keywords: [agent framework, Codex, Claude, Gemini, AGENTS, AIO, project templates, skills]
 ---
 
+<ol class="visual-path"><li>Find entry point</li><li>Read rules</li><li>Choose workflow</li></ol>
+
+
 The agent framework is a collection of repository instructions and templates. Start with the entry point your tool recognizes, then use the relevant specialist workflow for the task.
 
 | File or directory | Role |

@@ -1,6 +1,6 @@
 # Tweaks-Configurations-Troubleshooting
 
-A curated operational repository containing customized operating system optimizations (Windows, Linux, Android/Termux), application and extension configuration exports, hardware and router tuning walkthroughs, troubleshooting manuals, the Technical Resources static knowledge-base application, and an autonomous multi-model AI agent engineering framework.
+A curated operational repository containing customized operating system optimizations (Windows, Linux, Android/Termux), application and extension configuration exports, hardware and router tuning walkthroughs, troubleshooting manuals, and an autonomous multi-model AI agent engineering framework.
 
 > **Use at your own risk.** Many scripts and registry modifications directly alter operating system kernels, services, security boundaries, and filesystem states. Always back up system registries, export configurations, and create restore points prior to applying modifications.
 
@@ -21,11 +21,6 @@ Tweaks-Configurations-Troubleshooting/
 │   ├── Programming Related/                       # Developer tool troubleshooting & setups
 │   └── Softwares_Apps_Extensions Configurations/  # App profiles, adblock rules, browser flags, router setup
 ├── docs-audit/                                    # Content completeness audit & verification reports
-├── knowledge-base/                                # Technical Resources Astro/Starlight static website
-│   ├── Project Guidelines/                        # Technical Resources architecture, QA & handover records
-│   ├── scripts/                                   # Read-only content ingestion & verification
-│   ├── src/                                       # Pages, components, styles, companions & generated data
-│   └── tests/                                     # Content, state, browser & accessibility checks
 ├── AGENTS.md                                      # Autonomous engineering & delivery protocol (v3.3)
 ├── AI Documentation Notes.md                      # Machine-readable static analysis & module index
 ├── AIO.md                                         # All-In-One router, skills index & operating kernel
@@ -50,34 +45,9 @@ Tweaks-Configurations-Troubleshooting/
 | [`Setups/OS Environment/Android/`](Setups/OS%20Environment/Android/) | Xiaomi/MIUI package debloat list via ADB, and Termux framework installation procedures | `.txt` | ADB User 0 / Termux CLI |
 | [`Setups/Softwares_Apps_Extensions Configurations/`](Setups/Softwares_Apps_Extensions%20Configurations/) | Browser extensions, system tools (Process Lasso, Revo, W10Privacy, UniGetUI), adblock filters, browser flags, and Xiaomi AX6000 Wi-Fi 6 router setup | `.json`, `.ini`, `.cfg`, `.adg`, `.rupset`, `.csv`, `.png`, `.docx`, `.pdf` | User / App Import |
 | [`Setups/Programming Related/`](Setups/Programming%20Related/) | Developer environment, toolchain troubleshooting, and runtime setup reference guide | `.docx`, `.pdf` | Reference only |
-| [`knowledge-base/`](knowledge-base/) | Technical Resources static website, source manifest, migration pipeline, verified companion references, UI, automated checks, and handover records | Astro, TypeScript, CSS, Markdown, JSON, Playwright | Build-time read only; no source commands are executed |
 | [`docs-audit/`](docs-audit/) | Content completeness and fidelity audit ledger comparing original files against built site routes | `.md` | Audit record |
 | [`AI Configs/`](AI%20Configs/) | Upstream package repository containing 15 specialized agent personas ([`AI Skills/`](AI%20Configs/AI%20Skills/)) and canonical guidelines ([`Project Guidelines/`](AI%20Configs/Project%20Guidelines/)) | `.md`, `.html` | AI Agent Framework |
 | Root Agent Protocol | Core multi-model orchestration contracts ([`AGENTS.md`](AGENTS.md), [`AIO.md`](AIO.md), [`Project-Operating-Directives.md`](Project-Operating-Directives.md), [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md)) | `.md` | AI Agent Framework |
-
----
-
-## Technical Resources Knowledge Base
-
-Technical Resources converts reviewed repository sources into searchable, web-native articles while retaining source paths, SHA-256 hashes, Git revisions, compatibility notes, and migration status. Existing extracted guide transcripts stay verbatim, while source-backed **companion sections** and standalone **Reference** pages (`knowledge-base/src/content/companions/`) restore omitted tables, numbered procedures, figures, links, and official documentation without rewriting original commands. Potentially harmful, licensing-circumvention, or private router-configuration material remains behind explicit review boundaries.
-
-The GitHub Pages workflow builds and publishes the static site from `knowledge-base/dist/`, while repository documentation intentionally omits the hosted URL.
-
-```powershell
-# Enter the isolated website workspace.
-Set-Location knowledge-base
-
-# Install exactly the dependency graph recorded in package-lock.json.
-npm ci
-
-# Run content, type, production-build, browser, and accessibility checks.
-npm test
-
-# Preview the production static build locally under the configured base path.
-npm run preview -- --host 127.0.0.1 --port 4321
-```
-
-See the [Technical Resources README](knowledge-base/README.md), [project records](knowledge-base/Project%20Guidelines/), and [content audit report](docs-audit/MISSING_CONTENT_REPORT.md) for architecture, source migration, local development, verification evidence, known limitations, and rollback guidance. The website build never executes the documented operating-system commands.
 
 ---
 

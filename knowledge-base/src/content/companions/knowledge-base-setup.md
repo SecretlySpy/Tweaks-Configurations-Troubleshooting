@@ -7,6 +7,9 @@ keywords: [setup, Astro, GitHub Pages, local preview, Node, npm, build, Playwrig
 category: application-setup
 ---
 
+<ol class="visual-path"><li>Install</li><li>Build</li><li>Preview</li></ol>
+
+
 ## Website workflow
 
 Use a local clone with Node.js that satisfies the `engines` field in `knowledge-base/package.json`. The Pages workflow uses Node 24.
@@ -19,6 +22,13 @@ Use a local clone with Node.js that satisfies the `engines` field in `knowledge-
 If you are changing styles or articles interactively, run `npm run dev` instead. If links work at the homepage but fail on a deeper page, check that you opened the base path printed by Astro. If the build fails on dependencies, verify the Node version before reinstalling the lockfile.
 
 [Astro CLI reference (dev, build, and preview)](https://docs.astro.build/en/reference/cli-reference/)
+
+## Check the local preview
+
+<figure>
+  <img src="/Tweaks-Configurations-Troubleshooting/assets/companions/directory-preview.png" width="1120" height="740" loading="lazy" alt="All Guides showing Add Brave Search to Chrome with the Application setup filter selected" />
+  <figcaption>Open All Guides, search for Brave Search, and choose Application setup. Keep All operating systems selected. The Chrome shortcut guide should appear.</figcaption>
+</figure>
 
 ## Find the matching operating-system walkthrough
 

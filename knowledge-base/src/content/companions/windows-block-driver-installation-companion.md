@@ -9,6 +9,9 @@ platforms: [windows]
 category: troubleshooting
 ---
 
+<ol class="visual-path"><li>Select ID</li><li>Set policy</li><li>Verify scope</li></ol>
+
+
 ### Choose what Windows should match
 
 Open the target device in **Device Manager → Properties → Details**. Choose the identifier that matches your intent.
@@ -27,6 +30,11 @@ Open the target device in **Device Manager → Properties → Details**. Choose 
 <div class="notice notice--warning companion-callout">
   <p><strong>Retroactive blocking can make installed devices unusable.</strong> Leave <strong>Also apply to matching devices that are already installed</strong> cleared when you want the current device to keep working. If the change needs to apply to an installed device, test on nonessential hardware and confirm local recovery access first. A matching boot disk, keyboard, or network adapter can leave the PC inaccessible.</p>
 </div>
+
+<figure>
+  <img class="guide-image--flip-y" src="/Tweaks-Configurations-Troubleshooting/assets/guides/windows-block-driver-installation/02-group-policy-device-installation-restrictions.png" width="400" height="455" loading="lazy" alt="Device Manager Details tab with Hardware Ids selected and multiple identifiers in the Value list" />
+  <figcaption>In the original screenshot, the Property menu selects the ID type. Read the Value list from the top for the most specific hardware ID.</figcaption>
+</figure>
 
 ### Apply, verify, and undo the policy
 

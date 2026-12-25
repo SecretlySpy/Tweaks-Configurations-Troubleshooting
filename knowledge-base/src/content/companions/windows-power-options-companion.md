@@ -9,6 +9,9 @@ platforms: [windows]
 category: tweaks
 ---
 
+<ol class="visual-path"><li>Find chapter</li><li>Compare modes</li><li>Check support</li></ol>
+
+
 ## Where the power settings actually live in the 1,195-page PDF
 
 `Power Option Guides.pdf` is a compiled Microsoft Windows 10 OEM customization manual covering Desktop, Mobile, and Power settings. Because the web transcript flattens the PDF’s internal bookmarks (1,488 internal link annotations), use this verified page index to jump directly to the relevant sections in the transcript or original PDF:

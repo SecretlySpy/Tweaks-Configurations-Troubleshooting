@@ -6,6 +6,9 @@ sources:
 keywords: [repository, directory, original sources, knowledge base, evidence]
 ---
 
+<ol class="visual-path"><li>Pick platform</li><li>Locate files</li><li>Check sources</li></ol>
+
+
 | What you need | Where it lives |
 | --- | --- |
 | Windows tweaks, registry files, power schemes, and troubleshooting originals | [Windows sources](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/Setups/OS%20Environment/Windows) |

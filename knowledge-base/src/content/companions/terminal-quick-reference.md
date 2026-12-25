@@ -8,6 +8,9 @@ platforms: [windows, linux]
 category: application-setup
 ---
 
+<ol class="visual-path"><li>Choose shell</li><li>Find command</li><li>Check arguments</li></ol>
+
+
 ## History and paging
 
 In Bash with Readline, or PowerShell with the default Windows-mode PSReadLine bindings, press **Ctrl+R** to search command history and **Tab** to complete a command or path. Key bindings can differ when you change the shell or editing mode. In an interactive pager such as `more`, **Enter** advances one line, **Space** advances a page, and **Q** exits.

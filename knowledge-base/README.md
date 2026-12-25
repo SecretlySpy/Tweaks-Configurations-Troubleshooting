@@ -6,7 +6,7 @@ Technical Resources is the static, searchable web edition of this repository's o
 
 - Astro 7 and Starlight generate a static site under the GitHub Pages base path `/Tweaks-Configurations-Troubleshooting/`. Repository documentation intentionally omits the hosted URL while keeping deployment configuration in `astro.config.mjs`.
 - The migration inventory covers 79 discovered files: 44 primary sources are mapped to 25 canonical guides, and 35 secondary configuration sources remain in review.
-- Thirteen verified companion entries (`src/content/companions/`) add six standalone `/reference/` pages and seven guide-attached companion sections restoring missing tables, numbered steps, figures, links, and conflict notes without modifying existing guide transcripts.
+- The 26 entries in `src/content/companions/` provide six standalone references and visual reading paths for all 20 published guides. Five restricted records retain their review status.
 - Public output contains extracted text, verified companion visuals, and traceability metadata—not raw `.bat`, `.cmd`, `.ps1`, `.reg`, or `.pow` files.
 - Bookmarks, theme preference (System/Light/Dark), and guided-reading progress stay in browser-local storage; there is no account, database, analytics service, or server API.
 - The single Pages workflow runs `npm test`, requires `.nojekyll`, and uploads only `dist`; pushing/deploying to `main` and legacy-file relocation remain separately gated.

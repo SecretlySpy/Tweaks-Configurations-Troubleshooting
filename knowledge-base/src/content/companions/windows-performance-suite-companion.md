@@ -13,6 +13,9 @@ platforms: [windows]
 category: tweaks
 ---
 
+<ol class="visual-path"><li>Compare plans</li><li>Record plan</li><li>Verify import</li></ol>
+
+
 ## Source-verified power plan comparison (reconciling table conflicts)
 
 The earlier summary table in *Restored document visuals and tables* reflects older pre-update values and conflicts with the current 24-page `Highest Performance.pdf` and 23-page `Ultra Performance.pdf` exports (committed in `24a5733`, where all **149 AC and DC settings match** inside both `HPC.pow` and `UPC.pow`). The verified values directly from the three current PDFs are:

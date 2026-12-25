@@ -7,6 +7,9 @@ keywords: [Chrome, Brave Search, address bar, site search, browser]
 category: application-setup
 ---
 
+<ol class="visual-path"><li>Choose shortcut</li><li>Save URL</li><li>Test search</li></ol>
+
+
 1. In Chrome, open **Settings → Search engine → Manage search engines and site search**.
 2. Under **Site search**, choose **Add**. Enter `Brave Search` as the name and `search.brave.com` as the shortcut.
 3. Enter `https://search.brave.com/search?q=%s` in the URL field and save. Chrome substitutes your search terms for `%s`.

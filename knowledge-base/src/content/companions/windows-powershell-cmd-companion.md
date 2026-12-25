@@ -9,6 +9,9 @@ platforms: [windows]
 category: application-setup
 ---
 
+<ol class="visual-path"><li>Choose shell</li><li>Read syntax</li><li>Check parameters</li></ol>
+
+
 ### Table 1 · Commands
 
 The first table follows the Word document’s command order. Use the example for your shell.
