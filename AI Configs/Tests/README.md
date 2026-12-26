@@ -1,0 +1,20 @@
+# Acceptance revision 1.1
+
+Run from AI Configs with Python 3.10+ in UTF-8 mode and PyYAML installed. Choose a fresh export directory outside the package.
+
+```sh
+python -B Tests/export.py ../export
+python -B Tests/registry.py ../export
+python -B "Persistent Memory/scripts/isolation.py" ../export
+python -B Tests/acceptance.py -v
+```
+
+The source check reads specialist frontmatter and includes the two Markdown controls. Export supplies their YAML headers, AIO invocation mapping, directives and bundled memory runtime. Use the source tree alongside the export for linked manuals. The export is a portable test fixture, not evidence of installation. For an independent installed inventory pass its parent directory to registry.py. The route probes always use trusted package code. Validate an external engine separately.
+
+The approved inventory in AIO must be reviewed independently of discovered files. Update mirrored inventories together only after approval. The engine suite chains regression, expanded and isolation. Preserve its historical inputs separately when the active inventory changes. Never add intermediate totals to the cumulative 717. Memory 1.2.0 retains its serialized version and integration contract 1.2. The Windows cleanup patch closes the exclusive lock before removal.
+
+The additional tests cover registry mutations, protected punctuation and SMS boundaries, fixture branching, a fixed-work Amdahl reference calculation, exclusive locking and a synthetic worker handoff. These probes do not evaluate a language model. The SMS pictograph sample is not a full Unicode emoji classifier.
+
+## Independent trials
+
+Freeze prompts, material decision facts, answer keys, units, tolerances, permissions and evidence separately before running. Withhold keys from respondents. Reject repeated facts, contradictory keys and ambiguity pairs with unchanged outcomes. Require review of semantic uniqueness beyond exact matches. Grade actual outputs against results and methods. For each identity run six core cases, ten distinct method applications and one preference case. Add 36 ownership cases and 36 handoffs using real upstream outputs. Record failures, exclusions, unavailable targets and reproducible evidence separately. Never count the target as completed coverage.

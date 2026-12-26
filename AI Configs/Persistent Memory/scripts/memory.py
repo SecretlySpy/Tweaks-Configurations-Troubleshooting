@@ -155,7 +155,7 @@ def transaction(path):
     p=Path(path)
     lock=p.with_suffix(".lock")
     journal=p.with_suffix(".pending")
-    with lock.open("x"):
+    with lock.open("x") as handle:
         tmp=None
         try:
             if journal.exists(): raise RuntimeError("review unresolved checkpoint")
@@ -179,6 +179,8 @@ def transaction(path):
             journal.unlink()
         finally:
             if tmp and not journal.exists(): tmp.unlink(missing_ok=True)
+            # Windows requires a closed handle before removing the lock.
+            handle.close()
             lock.unlink()
 
 def migrate_legacy(text,owner,*,reviewed=False):

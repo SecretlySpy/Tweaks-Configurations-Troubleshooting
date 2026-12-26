@@ -1,5 +1,7 @@
 # AGENTS.md — Autonomous Engineering and Delivery Protocol
 
+> For AI configuration maintenance, use the [current package contract](AI%20Configs/AGENTS.md) and [skill index](AI%20Configs/AI%20Skills/_INDEX.md). These take precedence over older package inventories and routing names below. Keep repository-specific delivery rules. Direct memory requests belong to Persistent Memory. AI engineering, agent workflows and prompt editing belong to AI Engineering & Prompt Specialist.
+
 Revision: 2.9.0 · Updated: 2026-10-18 (Asia/Manila)
 Protocol version: 3.3 · compact-revision: 1.6.0
 Account adaptation: 2026-10-07. Revision 2.5.0 binds the additional visual-aid catalog, including UML, without replacing the existing visual rules. Prior 2026-10-04 upstream revision plus supplied Graphify/Ponytail, Anti-Slop, compact index, verified setup-companion overlays, and portable RAG-engineering bindings retained.

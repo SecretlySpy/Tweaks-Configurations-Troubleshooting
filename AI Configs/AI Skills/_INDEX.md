@@ -146,7 +146,9 @@ Direct recall of user facts, historical decisions, or missing project facts belo
 
 Shared capability 19: [Persistent Memory](persistent-memory.md) · [Portable bundle](../Persistent%20Memory/SKILL.md). Keep the original 18 baseline tests separate.
 
-## Framework acceptance · 19-skill baseline
+## Framework acceptance
+
+Acceptance revision 1.1 · 2026-12-26. Use the approved inventory in the package AIO acceptance section as the independent reference. Validate every mirrored list against it. See `Tests/README.md` in the source package for reproducible checks. Count only executed cases. A projected minimum is never a result.
 Separate engine v1.2.0 from integration contract 1.2, which requires its isolation safeguards. Preserve the historical 18-skill fixtures and 717 engine assertions unchanged as a separate suite. Discover active identities from SKILL.md frontmatter and compare with this approved inventory. Stop on missing, unexpected or duplicate identities until reconciled. Do not silently adjust the denominator.
 
 agents, ai-engineering-prompt-specialist, aio, coding-companion, copywriting, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, mathematical-inquiries, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator.

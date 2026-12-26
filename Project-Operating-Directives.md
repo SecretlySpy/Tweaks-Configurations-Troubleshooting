@@ -1,5 +1,7 @@
 # Project-Operating-Directives.md
 
+> For AI configuration maintenance, use the [current package contract](AI%20Configs/Project-Operating-Directives.md) and [skill index](AI%20Configs/AI%20Skills/_INDEX.md). These take precedence over older package inventories and routing names below. Keep repository-specific delivery rules. Direct memory requests belong to Persistent Memory. AI engineering, agent workflows and prompt editing belong to AI Engineering & Prompt Specialist.
+
 Revision: 1.16.0 · Updated: 2026-10-18 (Asia/Manila)
 Applies to: portable exports and AI agent workspaces (AIO / AGENTS / AI Skills)
 Account adaptation: 2026-10-07. Revision 1.12.0 records the additional visual-aid catalog as an extension of the personal-style anchor. Prior 2026-10-02 upstream revision plus supplied Graphify/Ponytail, Anti-Slop, compact index, and verified setup-companion overlays retained.

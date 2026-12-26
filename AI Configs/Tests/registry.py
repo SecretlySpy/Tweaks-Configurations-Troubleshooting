@@ -1,14 +1,74 @@
-"""Read-only registry acceptance. Run with python -B registry.py /path/to/remote-skills. Requires PyYAML."""
-import pathlib,sys,importlib.util,yaml
-root=pathlib.Path(sys.argv[1])
-expected=["agents","ai-engineering-prompt-specialist","aio","coding-companion","copywriting","design-creator","email-marketing-development","excel-spreadsheet-companion","general-inquiry-research","grammar-corrector-enhancer","industry-terms-translator","mathematical-inquiries","persistent-memory","planner-expert","presentation-expert","product-reviewer","spoon-feed-reviewer","tech-companion","translator"]
-files=list(root.glob('skill-*/SKILL.md'))
-names=[yaml.safe_load(p.read_text().split('---',2)[1])['name'] for p in files]
-if sorted(names)!=expected:raise ValueError(('registry mismatch',names,expected))
-pm=files[names.index('persistent-memory')].parent
-spec=importlib.util.spec_from_file_location('memory',pm/'scripts/memory.py')
-m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-for name in names:
- for intent,answer in [('artifact',name),('external','general-inquiry-research'),('recall','persistent-memory')]:
-  if m.route(intent,name)!=answer:raise ValueError((name,intent))
-print('57 deterministic route checks across',len(names),'identities. Behavioral minimum',17*len(names)+72)
+"""Validate a portable source tree or an exported skill directory."""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+BASE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE / "Persistent Memory/scripts"))
+from memory import route
+
+
+def inventory(path):
+    section = path.read_text(encoding="utf-8").split("## Framework acceptance\n")
+    if len(section) != 2:
+        raise ValueError(f"Missing or repeated inventory in {path}")
+    lines = re.findall(r"^([a-z0-9-]+(?:, [a-z0-9-]+)+)\.$", section[1], re.M)
+    if len(lines) != 1:
+        raise ValueError(f"Ambiguous inventory in {path}")
+    names = lines[0].split(", ")
+    if len(names) != len(set(names)):
+        raise ValueError("Duplicate approval")
+    return set(names)
+
+
+def identity(path):
+    text = path.read_text(encoding="utf-8-sig")
+    if not text.startswith("---\n"):
+        raise ValueError(f"Missing frontmatter in {path}")
+    header, end, body = text[4:].partition("\n---\n")
+    data = yaml.safe_load(header)
+    if not end or not body.strip() or not isinstance(data, dict) or not data.get("description"):
+        raise ValueError(f"Incomplete contract in {path}")
+    if len(re.findall("^name:", header, re.M)) != 1:
+        raise ValueError(f"Ambiguous name in {path}")
+    return data["name"]
+
+
+def validate(names, expected):
+    found = set(names)
+    duplicates = {n for n in found if names.count(n) > 1}
+    if duplicates or found != expected:
+        raise ValueError(f"missing={expected-found}, unexpected={found-expected}, duplicates={duplicates}")
+
+
+def check(root):
+    expected = inventory(BASE / "AIO.md")
+    for doc in ("AGENTS.md", "Project-Operating-Directives.md", "master_command.md", "AI Skills/_INDEX.md"):
+        if inventory(BASE / doc) != expected:
+            raise ValueError(f"Inventory drift in {doc}")
+    if (root / "AI Skills").is_dir():
+        paths = [p for p in (root / "AI Skills").glob("*.md") if p.name != "_INDEX.md"]
+        names = [identity(p) for p in paths]
+        names.extend(p.stem.lower() for p in (root / "AIO.md", root / "AGENTS.md") if p.is_file())
+    else:
+        names = [identity(p) for p in root.glob("*/SKILL.md")]
+    validate(names, expected)
+    count = 0
+    for name in names:
+        for intent, answer in (("artifact", name), ("external", "general-inquiry-research"),
+                               ("recall", "persistent-memory")):
+            if route(intent, name) != answer:
+                raise ValueError((name, intent))
+            count += 1
+    print(f"{count} deterministic routes across {len(names)} identities using bundled engine. "
+          f"Behavioral target only: {17*len(names)+72}")
+    return set(names)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", nargs="?", type=Path, default=BASE)
+    check(parser.parse_args().root)
