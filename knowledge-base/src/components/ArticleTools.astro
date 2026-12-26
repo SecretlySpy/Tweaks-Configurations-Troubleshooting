@@ -1,0 +1,52 @@
+---
+const providers = {
+  ChatGPT: 'https://chatgpt.com/', Claude: 'https://claude.ai/',
+  Gemini: 'https://gemini.google.com/', Grok: 'https://grok.com/',
+  Qwen: 'https://chat.qwen.ai/', Kimi: 'https://www.kimi.com/',
+  DeepSeek: 'https://chat.deepseek.com/', 'Microsoft Copilot': 'https://copilot.microsoft.com/',
+  Perplexity: 'https://www.perplexity.ai/', 'Mistral Le Chat': 'https://chat.mistral.ai/'
+};
+---
+<div class="reader" data-pagefind-ignore hidden>
+  <button id="copy-page">Copy page</button>
+  <button id="view-md">View Markdown</button>
+  <details>
+    <summary>Open in AI</summary>
+    <section>
+      <p>Use Copy page, then paste the reviewed article into a new chat. Nothing is sent automatically.</p>
+      {Object.entries(providers).map(([name,href]) =>
+        <a href={href} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}
+    </section>
+  </details>
+  <small role="status"></small>
+  <dialog id="markdown" aria-label="Reviewed article Markdown">
+    <form method="dialog"><button>Close</button></form>
+    <textarea readonly aria-label="Markdown"></textarea>
+  </dialog>
+  <dialog id="viewer" aria-label="Expanded figure">
+    <form method="dialog"><button type="button" id="zoom">Actual size</button>
+      <a target="_blank" rel="noopener">Open original ↗</a><button>Close</button></form>
+    <div tabindex="0" role="region" aria-label="Image detail"></div>
+    <p></p>
+  </dialog>
+</div>
+<script>
+  import '../lib/reader.js';
+</script>
+<style>
+  .reader:not([hidden]),form {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0}
+  button,summary {cursor:pointer;border:1px solid var(--fn-border);border-radius:.45rem;background:var(--fn-surface);padding:.5rem .8rem;font:500 .9rem/1.6 var(--sl-font)}
+  button:hover,summary:hover {border-color:var(--fn-accent);color:var(--fn-accent-bright)}
+  details[open] {width:100%}
+  section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));padding:.8rem;background:var(--fn-bg-secondary)}
+  section p {grid-column:1/-1;margin:0 0 .5rem}
+  a {padding:.5rem;font-size:.9rem}
+  dialog {width:94vw;max-width:94vw;background:var(--fn-surface);color:var(--fn-text);border:1px solid var(--fn-border);border-radius:.7rem}
+  dialog::backdrop {background:#020617dc}
+  form {justify-content:end;margin:0 0 .7rem}
+  textarea {width:100%;height:65vh;font:1rem/1.6 var(--sl-font-mono)}
+  #viewer div {overflow:auto;max-height:65dvh}
+  #viewer :global(img) {display:block;margin:auto;width:auto;height:auto;max-height:65dvh;max-width:100%}
+  #viewer div.full :global(img) {max-height:none;max-width:none}
+  @media print {.reader:not([hidden]) {display:none}}
+</style>

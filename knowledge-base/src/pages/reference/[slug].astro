@@ -1,5 +1,6 @@
 ---
 import CompanionContent from '../../components/CompanionContent.astro';
+import ArticleTools from '../../components/ArticleTools.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { companions, type CompanionEntry } from '../../lib/companion-guides';
 import { withBase } from '../../lib/routes';
@@ -29,6 +30,7 @@ const { entry } = Astro.props;
       <h1>{entry.data.title}</h1>
       <p class="lede">{entry.data.description}</p>
     </header>
+    <ArticleTools />
     <CompanionContent entry={entry} />
   </article>
 </BaseLayout>
