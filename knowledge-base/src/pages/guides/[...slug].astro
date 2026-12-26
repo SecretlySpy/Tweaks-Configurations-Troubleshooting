@@ -1,5 +1,6 @@
 ---
 import { Code } from 'astro:components';
+import ArticleTools from '../../components/ArticleTools.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import GuideFigure from '../../components/GuideFigure.astro';
@@ -231,6 +232,7 @@ const n8nReferenceRows = [
           <a class="guide-companion-jump" href="#source-instructions" data-switch-reading-mode="full">Original source transcript <span aria-hidden="true">↓</span></a>
         )}
       </header>
+      {guideCompanions.length > 0 && <ArticleTools />}
 
       {guideCompanions.map((entry) => (
         <section id={`companion-${entry.id}`} class="article-section guide-companion">
