@@ -209,6 +209,31 @@ if errorlevel 1 echo [WARNING] Windows reported an error importing the performan
 echo [*] Importing "TakeControl.reg"...
 reg import "%~dp0TakeControl.reg"
 if errorlevel 1 echo [WARNING] Windows reported an error importing TakeControl.reg.
+echo [*] Applying registry-backed policies...
+reg add "HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling" /v "PowerThrottlingOff" /t REG_DWORD /d 1 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply PowerThrottlingOff - system path.
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Power\PowerThrottling" /v "PowerThrottlingOff" /t REG_DWORD /d 1 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply PowerThrottlingOff - Policies path.
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DeliveryOptimization" /v "DODownloadMode" /t REG_DWORD /d 0 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply DODownloadMode.
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "DisableWebSearch" /t REG_DWORD /d 1 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply DisableWebSearch.
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\Windows Search" /v "ConnectedSearchUseWeb" /t REG_DWORD /d 0 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply ConnectedSearchUseWeb.
+reg add "HKCU\SOFTWARE\Policies\Microsoft\Windows\Explorer" /v "DisableSearchBoxSuggestions" /t REG_DWORD /d 1 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply DisableSearchBoxSuggestions.
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent" /v "DisableSoftLanding" /t REG_DWORD /d 1 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply DisableSoftLanding.
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\ScheduledDiagnostics" /v "Enabled" /t REG_DWORD /d 0 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply Scheduled Diagnostics Enabled.
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\ScheduledDiagnostics" /v "EnabledExecution" /t REG_DWORD /d 0 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply EnabledExecution.
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "SyncForegroundPolicy" /t REG_DWORD /d 0 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply SyncForegroundPolicy.
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "DisableLogonBackgroundImage" /t REG_DWORD /d 1 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply DisableLogonBackgroundImage.
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" /v "DisableAcrylicBackgroundOnLogon" /t REG_DWORD /d 1 /f >nul
+if errorlevel 1 echo [WARNING] Could not apply DisableAcrylicBackgroundOnLogon.
 exit /b
 
 :legacyRegistry
@@ -668,7 +693,13 @@ if ($ImportOnly) {
 try {
     $ultra = @(Install-PerformancePlan -Name 'Ultra Performance' -File $ultraFile)
     $highest = @(Install-PerformancePlan -Name 'Highest Performance' -File (Join-Path $folder 'HPC.pow'))
-    $ultimate = @(Install-PerformancePlan -Name 'Ultimate Performance' -SourceGuid $ultimateGuid)
+    $ultimate = @()
+    $installUltimate = Read-Host 'Install the Windows built-in Ultimate Performance plan? (Y/N, default N)'
+    if ($installUltimate -match '^\s*(y|yes)\s*$') {
+        $ultimate = @(Install-PerformancePlan -Name 'Ultimate Performance' -SourceGuid $ultimateGuid)
+    } else {
+        Write-Host '[SKIP] Windows Ultimate Performance was not requested.'
+    }
 
     # Try Ultra Performance first when switching away from a Windows default.
     # Only clean up canonical built-in GUIDs, not unrelated custom plans
