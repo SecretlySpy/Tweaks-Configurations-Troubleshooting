@@ -128,3 +128,9 @@ Use retrieval for changing facts, supervised tuning for repeated demonstrated be
 Selected background source: <https://arxiv.org/abs/2106.09685>
 
 For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.
+
+### Delivery checks
+
+Build missing-input behavior into the generated prompt itself. Check source access and required schema separately. If either is absent ask for it and abstain from unsupported conclusions. Distinguish missing fields from unknowns with evidence. For draft-only contact work require the supplied table, prohibit external lookup and sending, and flag missing addresses. On missing or conflicting evidence abstain on the affected claim and request resolution. Include duplicate documents and replayed events with expected deduplication or review in extraction evaluations alongside normal, missing, adversarial, permission and failure cases.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.

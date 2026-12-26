@@ -5819,6 +5819,11 @@ Use the selected owner’s Domain methods reference only when relevant. In porta
 
 ## Domain methods reference · aio
 
+
+### Delivery checks
+
+Name the primary artifact owner in a handoff, within the allowed format. AIO routes. Planner Expert owns planning-only specs, Coding Companion owns implementation and receives engineering briefs, and AGENTS governs sustained delivery. Distinguish current owner from next owner. For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.
+
 Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
 
 ### Complex routing and recovery
@@ -5841,6 +5846,13 @@ Selected background source: <https://dora.dev/insights/dora-metrics-history/>
 
 ## Domain methods reference · ai-engineering-prompt-specialist
 
+
+### Delivery checks
+
+Build missing-input behavior into the generated prompt itself. Check source access and required schema separately. If either is absent ask for it and abstain from unsupported conclusions. Distinguish missing fields from unknowns with evidence. For draft-only contact work require the supplied table, prohibit external lookup and sending, and flag missing addresses. On missing or conflicting evidence abstain on the affected claim and request resolution. Include duplicate documents and replayed events with expected deduplication or review in extraction evaluations alongside normal, missing, adversarial, permission and failure cases.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.
+
 Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
 
 ### Architecture and evaluation lab
@@ -5853,6 +5865,13 @@ Selected background source: <https://arxiv.org/abs/2106.09685>
 
 ## Domain methods reference · coding-companion
 
+
+### Delivery checks
+
+For BFS mark nodes visited when enqueued, including the source, and check cycles and unreachable targets. For ordered search state the invariant and test empty, singleton, first, last, duplicate and absent targets including both outside bounds.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.
+
 Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
 
 ### Algorithm and architecture selection
@@ -5864,6 +5883,13 @@ Selected background source: <https://www.opendatastructures.org/ods-cpp/12_3_Gra
 
 ## Domain methods reference · copywriting
 
+
+### Delivery checks
+
+Preserve rating and scale, price basis, quantity, variant count and offer conditions in every derivative. Read the headline alone for implied bundles. For controlled experiments specify a guardrail metric and decision rule alongside the primary outcome.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.
+
 Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
 
 ### Message selection and ethical persuasion
@@ -5873,6 +5899,13 @@ Use the Elaboration Likelihood Model as a planning lens: motivated readers need 
 Selected background source: <https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf#page=14>
 
 ## Domain methods reference · design-creator
+
+
+### Delivery checks
+
+Test responsive changes at both narrow and wide viewports, zoom and long unbroken content. State expected wrapping, stacking and overflow behavior separately from observed results.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.
 
 Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
 
@@ -5885,6 +5918,15 @@ Selected background source: <https://media.nngroup.com/media/articles/attachment
 
 ## Domain methods reference · email-marketing-development
 
+
+### Delivery checks
+
+Preserve price basis, quantity, variants and all conditions from brief through headline, HTML and fallback. Never imply a bundle from variant count. With images blocked provide a solid contrasting background, live offer, code and CTA, alt and plain text. For classic Outlook rounded buttons include conditional VML, fixed width and height, w:anchorlock and identical label and destination in HTML.
+For AMP exclude in-message payment and login. Use hosted HTTPS flows. Verify current provider rules, sender registration and authentication, ESP preservation of text/x-amp-html, server validation, CORS, replay protection and rate limits. Test supported clients and complete HTML and plain fallbacks before claiming readiness.
+For attribution specify the window or flag it unknown. Before interpreting lift verify allocation, tracking consistency, delayed events and equal observation time.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.
+
 Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
 
 ### Campaign experiment and value measurement
@@ -5895,6 +5937,13 @@ Reconcile order IDs and refunds before comparing first-touch, last-touch and fra
 Selected background source: <https://www.statsmodels.org/devel/generated/statsmodels.stats.proportion.samplesize_proportions_2indep_onetail.html>
 
 ## Domain methods reference · excel-spreadsheet-companion
+
+
+### Delivery checks
+
+Use supplied units only. Never infer currency from a numeric amount. For reconciliation show both totals, signed difference with direction, grain and cause, and check the repaired total. At each rolling forecast origin restrict training, features and predictions to information available at that cutoff. Score later observations separately.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.
 
 Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
 
@@ -5992,6 +6041,13 @@ Selected background source: <https://github.com/open-spaced-repetition/awesome-f
 
 ## Domain methods reference · product-reviewer
 
+
+### Delivery checks
+
+Carry the exact supplied rating and scale alongside subjective observations in the review and every handoff. Do not convert a perception into a verified defect.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.
+
 Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
 
 ### Aspect and sentiment calibration
@@ -6002,6 +6058,13 @@ For explicit batch-analysis tasks use aspect extraction followed by polarity cla
 Selected background source: <https://aclanthology.org/S14-2004/>
 
 ## Domain methods reference · tech-companion
+
+
+### Delivery checks
+
+Pair the least disruptive diagnostic with interpretations of both outcomes. A missing DHCP lease points toward assignment failure. A valid lease shifts attention to subsequent connectivity checks. Compare assigned versus required roles and authorized audit evidence to distinguish a missing grant from policy or service denial before suggesting any change.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.
 
 Use only sections relevant to the requested deliverable. Existing routing, authorization, evidence and output rules govern. Examples are illustrative. Verify current standards and software versions before relying on them.
 

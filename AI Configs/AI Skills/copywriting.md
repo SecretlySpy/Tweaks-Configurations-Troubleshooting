@@ -274,3 +274,9 @@ Use the Elaboration Likelihood Model as a planning lens: motivated readers need 
 Selected background source: <https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf#page=14>
 
 For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.
+
+### Delivery checks
+
+Preserve rating and scale, price basis, quantity, variant count and offer conditions in every derivative. Read the headline alone for implied bundles. For controlled experiments specify a guardrail metric and decision rule alongside the primary outcome.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.

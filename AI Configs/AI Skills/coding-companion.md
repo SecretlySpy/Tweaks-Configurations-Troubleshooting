@@ -296,3 +296,9 @@ Use Strategy for swappable rules, Factory for construction, Adapter for incompat
 Selected background source: <https://www.opendatastructures.org/ods-cpp/12_3_Graph_Traversal.html>
 
 For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.
+
+### Delivery checks
+
+For BFS mark nodes visited when enqueued, including the source, and check cycles and unreachable targets. For ordered search state the invariant and test empty, singleton, first, last, duplicate and absent targets including both outside bounds.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.

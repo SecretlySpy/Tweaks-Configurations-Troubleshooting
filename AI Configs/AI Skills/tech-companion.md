@@ -695,3 +695,9 @@ For stable thermal estimates Tj≈Ta+PθJA only with matching board, enclosure a
 Selected background source: <https://www.ti.com/lit/an/spra953d/spra953d.pdf>
 
 For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.
+
+### Delivery checks
+
+Pair the least disruptive diagnostic with interpretations of both outcomes. A missing DHCP lease points toward assignment failure. A valid lease shifts attention to subsequent connectivity checks. Compare assigned versus required roles and authorized audit evidence to distinguish a missing grant from policy or service denial before suggesting any change.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.

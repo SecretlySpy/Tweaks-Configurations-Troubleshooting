@@ -153,3 +153,9 @@ For Monte Carlo define input distributions and dependencies, archive random draw
 Selected background source: <https://support.microsoft.com/en-us/excel/functions/xnpv-function>
 
 For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.
+
+### Delivery checks
+
+Use supplied units only. Never infer currency from a numeric amount. For reconciliation show both totals, signed difference with direction, grain and cause, and check the repaired total. At each rolling forecast origin restrict training, features and predictions to information available at that cutoff. Score later observations separately.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.

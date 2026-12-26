@@ -575,3 +575,9 @@ For sRGB normalize each channel c to 0–1. Linearize by c/12.92 when c≤0.0404
 Selected background source: <https://media.nngroup.com/media/articles/attachments/Heuristic_Summary1_A4_compressed.pdf#page=1>
 
 For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.
+
+### Delivery checks
+
+Test responsive changes at both narrow and wide viewports, zoom and long unbroken content. State expected wrapping, stacking and overflow behavior separately from observed results.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.

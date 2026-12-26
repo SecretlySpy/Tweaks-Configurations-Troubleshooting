@@ -140,3 +140,9 @@ For explicit batch-analysis tasks use aspect extraction followed by polarity cla
 Selected background source: <https://aclanthology.org/S14-2004/>
 
 For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.
+
+### Delivery checks
+
+Carry the exact supplied rating and scale alongside subjective observations in the review and every handoff. Do not convert a perception into a verified defect.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.

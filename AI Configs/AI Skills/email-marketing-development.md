@@ -368,3 +368,11 @@ Reconcile order IDs and refunds before comparing first-touch, last-touch and fra
 Selected background source: <https://www.statsmodels.org/devel/generated/statsmodels.stats.proportion.samplesize_proportions_2indep_onetail.html>
 
 For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.
+
+### Delivery checks
+
+Preserve price basis, quantity, variants and all conditions from brief through headline, HTML and fallback. Never imply a bundle from variant count. With images blocked provide a solid contrasting background, live offer, code and CTA, alt and plain text. For classic Outlook rounded buttons include conditional VML, fixed width and height, w:anchorlock and identical label and destination in HTML.
+For AMP exclude in-message payment and login. Use hosted HTTPS flows. Verify current provider rules, sender registration and authentication, ESP preservation of text/x-amp-html, server validation, CORS, replay protection and rate limits. Test supported clients and complete HTML and plain fallbacks before claiming readiness.
+For attribution specify the window or flag it unknown. Before interpreting lift verify allocation, tracking consistency, delayed events and equal observation time.
+
+For direct recall, Persistent Memory owns retrieval. If authorized history is unavailable or inconclusive, abstain and ask for the specific prior record, excerpt or authorized source needed. Keep any fresh proposal separate and only offer it when permitted.
