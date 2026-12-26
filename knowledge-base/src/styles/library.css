@@ -3,15 +3,15 @@
   --fn-panel-rgb: 18 25 37;
   --fn-surface-rgb: 23 32 47;
   --fn-sidebar-rgb: 15 21 31;
-  --fn-accent-rgb: 143 189 255;
+  --fn-accent-rgb: 52 211 153;
   --fn-bg-primary: #0e131c;
   --fn-bg-secondary: #121925;
   --fn-surface: #17202f;
   --fn-surface-elevated: #202d41;
-  --fn-accent: #8fbdff;
-  --fn-accent-bright: #a8cbff;
-  --fn-accent-dark: #345985;
-  --fn-mint: #cee2ff;
+  --fn-accent: #34d399;
+  --fn-accent-bright: #6ee7b7;
+  --fn-accent-dark: #065f46;
+  --fn-mint: #a7f3d0;
   --fn-text: #edf3fc;
   --fn-text-secondary: #c0cede;
   --fn-text-muted: #a3b2c8;
@@ -26,22 +26,22 @@
 }
 
 :root[data-theme='light'] {
-  --fn-base-rgb: 249 250 253;
+  --fn-base-rgb: 248 250 252;
   --fn-panel-rgb: 241 245 251;
   --fn-surface-rgb: 255 255 255;
   --fn-sidebar-rgb: 246 248 252;
-  --fn-accent-rgb: 19 76 170;
-  --fn-bg-primary: #f9fafd;
+  --fn-accent-rgb: 4 120 87;
+  --fn-bg-primary: #f8fafc;
   --fn-bg-secondary: #f1f5fb;
   --fn-surface: #fff;
   --fn-surface-elevated: #edf3fc;
-  --fn-accent: #134caa;
-  --fn-accent-bright: #2356a9;
-  --fn-accent-dark: #24436f;
-  --fn-mint: #1d427d;
-  --fn-text: #172437;
+  --fn-accent: #047857;
+  --fn-accent-bright: #046c4e;
+  --fn-accent-dark: #065f46;
+  --fn-mint: #064e3b;
+  --fn-text: #0f172a;
   --fn-text-secondary: #344760;
-  --fn-text-muted: #475c76;
+  --fn-text-muted: #475569;
   --fn-border: #9cacc3;
   --fn-border-soft: #cad5e5;
   --fn-code-text: #233855;
@@ -392,7 +392,7 @@ body {
 }
 
 .article-main .article-title-row h1 {
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(2rem, 4vw, 2.5rem);
   letter-spacing: -.05em;
 }
 
@@ -489,7 +489,7 @@ body {
 }
 
 .reference-article h1 {
-  font-size: clamp(2rem, 4vw, 3.35rem);
+  font-size: clamp(2rem, 4vw, 2.5rem);
 }
 
 .reference-section {
@@ -1200,3 +1200,9 @@ body {
     padding: 0;
   }
 }
+
+.reader details > a {display:block}
+.expand-image {margin:.4rem 0;padding:.4rem .7rem;background:var(--fn-surface);color:var(--fn-accent-bright);border:1px solid var(--fn-border);border-radius:.4rem;cursor:zoom-in;font-size:.875rem}
+article figure img {max-width:100%;width:auto;height:auto}
+.companion-copy blockquote {border-inline-start:3px solid var(--fn-info);padding-inline-start:1rem;margin-inline:0}
+@media print {.expand-image {display:none}}
