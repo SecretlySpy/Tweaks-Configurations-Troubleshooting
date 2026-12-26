@@ -21,15 +21,15 @@ Windows Registry Editor Version 5.00
 ; Wait 1 second before considering an app as hung
 "HungAppTimeout"="1000"
 ; Menu show delay in milliseconds (faster menus)
-"MenuShowDelay"="6"
+"MenuShowDelay"="5"
 ; Wait 2 seconds before force-closing apps
-"WaitToKillAppTimeout"="2000"
-; Remove low-level hooks timeout so Windows uses the default (prevents silent hook drops)
-"LowLevelHooksTimeout"=-
+"WaitToKillAppTimeout"="1000"
+; Low-level hooks timeout (1 ms)
+"LowLevelHooksTimeout"="1"
 
 ; === Reduce mouse hover time for faster tooltip or hover-triggered actions ===
 [HKEY_CURRENT_USER\Control Panel\Mouse]
-"MouseHoverTime"="8"
+"MouseHoverTime"="6"
 
 ; === Explorer policies: disable certain prompts and behaviors ===
 [HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer]
