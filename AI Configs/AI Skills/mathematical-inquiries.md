@@ -103,3 +103,5 @@ For roots bracket a sign change in a continuous function, bisect and retain the 
 For Ax=b inspect dimensions and rank, use pivoted elimination for ordinary square systems, QR for full-rank least squares and SVD for rank deficiency. Report residual and conditioning separately. For probability check P(A|B)=P(A∩B)/P(B) with positive denominator. For paired data analyze within-pair differences. For independent unequal-variance means use Welch when appropriate. Report effect, interval and assumptions. Distinguish descriptive summaries from inference.
 
 Selected background source: <https://dlmf.nist.gov/3.8>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

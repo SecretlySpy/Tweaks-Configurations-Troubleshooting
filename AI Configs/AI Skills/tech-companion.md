@@ -693,3 +693,5 @@ Apply ITIL-style distinctions: incident restores service, problem investigates r
 For stable thermal estimates Tj≈Ta+PθJA only with matching board, enclosure and airflow. At 25 °C ambient, 2 W and 20 °C/W expect 65 °C. Do not substitute package metrics for measured CPU/GPU cooler behavior or override vendor limits. For performance use Amdahl speedup=1/((1−p)+p/s). Doubling a component responsible for 60% gives 1.43× overall under fixed work. Validate with consistent workloads, temperatures, power and percentile frame times.
 
 Selected background source: <https://www.ti.com/lit/an/spra953d/spra953d.pdf>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

@@ -185,3 +185,5 @@ For instruction use Mayer principles selectively: remove distractions (coherence
 Use position on shared scales for comparisons, length for magnitude, hue for categories and lightness for order. Limit competing highlights. Test in grayscale and at presentation size. Preserve data labels, baseline, uncertainty and reading order. Verify whether a viewer can identify the conclusion and its evidence without speaker-only context.
 
 Selected background source: <https://www.cambridge.org/core/books/abs/cambridge-handbook-of-multimedia-learning/principles-for-reducing-extraneous-processing-in-multimedia-learning-coherence-signaling-redundancy-spatial-contiguity-and-temporal-contiguity-principles/C98AB3A6CE760DD63C048936EA0B3B44>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

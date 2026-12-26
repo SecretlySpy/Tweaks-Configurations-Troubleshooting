@@ -138,3 +138,5 @@ For internal consistency checks only, encode positive +1, neutral 0 and negative
 For explicit batch-analysis tasks use aspect extraction followed by polarity classification with labeled review splits by product. Evaluate per-aspect precision and recall, macro-average class F1 and inspect negation errors. Do not claim a classifier ran without execution. Keep classifications out of standard one-paragraph customer reviews.
 
 Selected background source: <https://aclanthology.org/S14-2004/>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

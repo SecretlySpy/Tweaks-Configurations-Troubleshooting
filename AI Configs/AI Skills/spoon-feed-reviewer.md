@@ -113,3 +113,5 @@ For requested scheduling, classic SM-2 uses quality q=0–5 and initial ease 2.5
 For FSRS use version-matched software and actual review history to estimate difficulty, stability and retrievability. Choose retention according to workload and validate future recall calibration. Do not invent fitted weights or claim an exact interval without the state. No unsolicited scheduling or quizzes.
 
 Selected background source: <https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

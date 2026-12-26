@@ -153,3 +153,5 @@ Choose close form preservation for controlled text and functional equivalence fo
 For corpus evaluation BLEU = BP × exp(Σwₙ ln pₙ) with clipped n-gram precision against references, weights summing to 1 and BP=min(1,exp(1−r/c)) for positive candidate length c and effective reference length r. For c=8,r=10 BP≈0.779. Report tokenization, smoothing and reference count. Unsmoothed zero precision yields zero. For chrF average character n-gram precision P and recall R over documented orders, then (1+β²)PR/(β²P+R), stating implementation, scale and empty-input handling. Inspect names, negation, numeric equivalence and native-speaker acceptability independently. Never treat overlap as proof of meaning.
 
 Selected background source: <https://aclanthology.org/W15-3049/>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

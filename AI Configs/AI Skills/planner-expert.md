@@ -144,3 +144,5 @@ For alignment set an OKR objective and measurable key results with baseline, tar
 For uncertain projects model correlated durations, sample each trial, recompute dependencies and resource limits, retain completion dates, compare P50/P90 and probability of meeting the deadline. Document input sources, seed and convergence. A percentile is not a guarantee. Use Theory of Constraints to locate the bottleneck and retest after changing capacity.
 
 Selected background source: <https://scrumguides.org/download>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

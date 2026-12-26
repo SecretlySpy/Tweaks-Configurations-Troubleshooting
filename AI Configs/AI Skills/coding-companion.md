@@ -294,3 +294,5 @@ For DFS use a stack and visited set, marking on discovery. Track active vs finis
 Use Strategy for swappable rules, Factory for construction, Adapter for incompatible interfaces, Observer for decoupled notifications and Repository for persistence boundaries. Avoid layers without a demonstrated change case. During a network partition distinguish linearizable consistency from availability of every nonfailed node. Define per-operation stale-read or rejection behavior. Test ACID guarantees, isolation anomalies, deadlock recovery, cache invalidation, duplicate retries and contract compatibility. Benchmark representative data and keep a minimal failing fixture.
 
 Selected background source: <https://www.opendatastructures.org/ods-cpp/12_3_Graph_Traversal.html>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

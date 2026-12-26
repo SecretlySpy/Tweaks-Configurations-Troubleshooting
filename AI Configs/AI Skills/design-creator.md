@@ -573,3 +573,5 @@ For measured tasks use MT=a+b log2(1+D/W) with fitted constants. Equal-choice Hi
 For sRGB normalize each channel c to 0–1. Linearize by c/12.92 when c≤0.04045, otherwise ((c+0.055)/1.055)^2.4. L=0.2126R+0.7152G+0.0722B. Contrast=(lighter L+0.05)/(darker L+0.05), black/white = 21. Composite transparency first. Use hue for grouping, saturation for emphasis and luminance for legibility. Pair color with shape or text. Verify applicable WCAG scope and keyboard focus separately.
 
 Selected background source: <https://media.nngroup.com/media/articles/attachments/Heuristic_Summary1_A4_compressed.pdf#page=1>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

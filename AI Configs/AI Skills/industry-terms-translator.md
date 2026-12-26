@@ -165,3 +165,5 @@ For multiple related terms build a minimal concept scheme. Assign stable IDs, sc
 For requested machine-readable mappings extract subject, predicate, object, evidence and confidence. Normalize spelling before comparing candidates. Merge only confirmed equivalents. Check duplicate preferred labels, cycles in intended trees, missing IDs and ambiguous aliases. For formal OWL distinguish classes, individuals, properties and restrictions. Missing facts do not imply falsehood. Test with a query such as “Which controls belong to this component?” Keep graph work internal for the standard terminology table. Persist only when authorized.
 
 Selected background source: <https://www.w3.org/TR/owl2-primer/>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

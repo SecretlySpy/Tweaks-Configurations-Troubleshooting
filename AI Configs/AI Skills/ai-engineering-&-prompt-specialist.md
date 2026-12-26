@@ -126,3 +126,5 @@ For retrieval cosine = dot(u,v)/(‖u‖‖v‖), undefined for zero vectors. (1
 Use retrieval for changing facts, supervised tuning for repeated demonstrated behavior, clustering for unlabeled patterns and reward optimization only with a defensible signal. Before LoRA, deduplicate and split by source, redact sensitive data and freeze baseline. Freeze W, train low-rank A and B with ΔW=(α/r)BA. For m×n weights train r(m+n) adapter parameters instead of mn. Select rank, learning rate and stopping point on validation data, test once on held-out data and retain rollback. Check provider support and budget before running anything.
 
 Selected background source: <https://arxiv.org/abs/2106.09685>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

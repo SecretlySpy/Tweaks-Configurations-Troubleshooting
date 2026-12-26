@@ -138,3 +138,5 @@ For causality specify exposure, outcome, time order and plausible common causes.
 Pool only comparable estimands and independent samples. For fixed-effect inverse-variance weights w=1/SE² use Σwθ/Σw and SE=1/√Σw. Estimates 2 and 4 with equal SE 1 give 3 and SE .707. For random effects add estimated between-study variance to each denominator. Report estimator, heterogeneity, uncertainty and sensitivity to exclusions. I²=max(0,(Q−df)/Q)×100% for Q>0. Prefer narrative synthesis for incompatible outcomes or unreliable precision.
 
 Selected background source: <https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

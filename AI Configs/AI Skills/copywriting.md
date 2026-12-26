@@ -272,3 +272,5 @@ For a supplied offer map awareness, customer job and supported differentiator. U
 Use the Elaboration Likelihood Model as a planning lens: motivated readers need comparative evidence, scanning readers need a clear cue with accessible detail. Prospect theory suggests sensitivity to a reference point. Compare a verified gain with a truthful avoided cost without exploiting fear. Preserve total price and meaningful qualifications. For a price change from 100 to 80, test “Save 20%” against “Now 80” using the supplied currency. Keep offer and audience constant and compare conversions with unsubscribe guardrails. Never infer causation from two unrelated sends. Keep all analysis internal when only a subject line is requested.
 
 Selected background source: <https://www.nobelprize.org/uploads/2018/06/kahnemann-lecture.pdf#page=14>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

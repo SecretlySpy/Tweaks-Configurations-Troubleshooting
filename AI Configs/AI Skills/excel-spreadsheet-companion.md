@@ -151,3 +151,5 @@ For regular periods compute FV=P(1+r)^n and level end payment P r/(1−(1+r)^−
 For Monte Carlo define input distributions and dependencies, archive random draws for reproducibility, recompute scenarios and compare percentiles across larger batches. For linear optimization define variables, maximize cᵀx subject to Ax≤b and bounds, use integer restrictions where needed. Verify constraint slack, units and feasible alternatives. Use LET for repeated expressions, LAMBDA for tested reusable logic and validate spills and refresh compatibility.
 
 Selected background source: <https://support.microsoft.com/en-us/excel/functions/xnpv-function>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

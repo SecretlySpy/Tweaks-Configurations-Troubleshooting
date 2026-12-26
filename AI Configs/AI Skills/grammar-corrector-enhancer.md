@@ -107,3 +107,5 @@ Identify roots, affixes, inflection and derivation before changing number, tense
 For sufficiently long English prose, Flesch Reading Ease = 206.835 − 1.015 words/sentences − 84.6 syllables/words. Flesch–Kincaid grade = 0.39 words/sentences + 11.8 syllables/words − 15.59. For 100 words, 5 sentences and 150 syllables expect 59.635 and 9.91. State counting method. Do not use on fragments, Taglish, code or zero counts. Compare revisions with meaning held constant. Keep scores internal unless requested and preserve the exact output contract.
 
 Selected background source: <https://learn.microsoft.com/en-us/office/vba/api/word.readabilitystatistic>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.

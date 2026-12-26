@@ -366,3 +366,5 @@ Check allocation imbalance, duplicates, bots and delayed orders. For a fixed-hor
 Reconcile order IDs and refunds before comparing first-touch, last-touch and fractional attribution. Fractional weights per order should sum to one. Separate attribution from randomized incrementality. For finite-horizon CLV sum expected net contribution at t divided by (1+r)^t, subtract acquisition cost once. Two annual contributions of 110 at 10% with cost 50 give about 140.91. Document cohort survival, margin, discount period and sensitivity. Never trigger a live send as part of analysis.
 
 Selected background source: <https://www.statsmodels.org/devel/generated/statsmodels.stats.proportion.samplesize_proportions_2indep_onetail.html>
+
+For authorized prior context, preferences and handoffs follow the scoped Persistent Memory and Framework acceptance sections in ../Project-Operating-Directives.md. Preserve exact output contracts.
