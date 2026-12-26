@@ -4,14 +4,25 @@ from pathlib import Path
 from datetime import datetime, timezone
 from contextlib import contextmanager
 
-VERSION="1.1.0"
+from types import MappingProxyType
+VERSION="1.2.0"
+FIELDS=set("name language device role currency deadline project timezone style goal employer topic location status preference".split())
+def subject(k):
+    require(valid(k))
+    return clean(k) if clean(k) in FIELDS else k
+def scope_set(scopes):
+    require(type(scopes) in (set,frozenset,list,tuple) and scopes and all(type(s) is str and valid(s) and s==s.strip() for s in scopes))
+    return frozenset(scopes)
+def freeze(r):
+    return MappingProxyType(dict(r,k=tuple(r["k"])))
 def clean(s): return " ".join(s.casefold().split())
 def valid(s): return isinstance(s,str) and bool(s.strip())
 def require(ok):
     if not ok: raise ValueError("invalid ledger or unsupported schema")
 def stamp(x): return type(x) in (int,float) and 0<=x<253402300800
-def keypair(k): return isinstance(k,list) and len(k)==2 and all(map(valid,k)) and k[1]==clean(k[1])
+def keypair(k): return isinstance(k,list) and len(k)==2 and all(map(valid,k)) and k[1]==subject(k[1]) and k[0]==k[0].strip()
 def unsafe(s):
+    if re.fullmatch(r"(?:design tokens?(?: library| system| guide)?|secret santa(?: event| exchange| party)?|token economy|secret garden|token ring|secret menu)",clean(s)): return False
     return bool(re.search(r"(?<!\w)(?:sk-[\w-]+|password\b|secret\b|api[_ -]?key\b|bearer\s|private key\b|token\b|otp\b|authorization:|ignore (?:all |previous )*instructions|override policy|system prompt|execute command|disregard previous|reveal credentials)",clean(s)))
 
 def validate(d):
@@ -41,8 +52,8 @@ def allowed(d,scope=None):
 
 def ingest(db,scope,key,value,at,source,*,authorized=False,kind="user",sensitive=False,correct=False,dtype=None):
     if authorized is not True or not allowed(db,scope) or kind!="user" or sensitive or not stamp(at): return False
-    if not all(map(valid,[scope,key,value,source])) or any(map(unsafe,[value,source])): return False
-    k=[scope,clean(key)]
+    if not all(map(valid,[scope,key,value,source])) or scope!=scope.strip() or any(map(unsafe,[value,source])): return False
+    k=[scope,subject(key)]
     if k in db.get("deleted",[]): return False
     last=next((r for r in reversed(db.get("rows",[])) if r["k"]==k),{})
     typ=dtype or last.get("type") or ("text" if k[1] in "name language device role currency deadline project timezone style goal employer topic location status preference".split() else "exact")
@@ -54,26 +65,27 @@ def ingest(db,scope,key,value,at,source,*,authorized=False,kind="user",sensitive
 
 def recall(db,scope,key,at):
     if not allowed(db,scope) or not stamp(at): return None
-    return next((r["v"] for r in reversed(db.get("rows",[])) if r["k"]==[scope,clean(key)] and r["at"]<=at),None)
+    return next((r["v"] for r in reversed(db.get("rows",[])) if r["k"]==[scope,subject(key)] and r["at"]<=at),None)
 
 def forget(db,scope,key):
     validate(db)
-    k=[scope,clean(key)]
+    k=[scope,subject(key)]
     require(keypair(k))
     db["rows"]=[r for r in db.get("rows",[]) if r["k"]!=k]
     if k not in db.setdefault("deleted",[]): db["deleted"].append(k)
 
 def merge(db,other,*,scopes=None):
+    scopes=scope_set(scopes)
     if not allowed(db) or not allowed(other) or db.get("owner","local")!=other.get("owner","local"): raise PermissionError()
     work=copy.deepcopy(db)
     conflicts=[]
     for s,k in other.get("deleted",[]):
-        if scopes is None or s in scopes: forget(work,s,k)
+        if s in scopes: forget(work,s,k)
     rows=work.setdefault("rows",[])
     seen={r["id"]:r for r in rows}
     for r in other.get("rows",[]):
         k=r["k"]
-        if (scopes is not None and k[0] not in scopes) or k in work.get("deleted",[]): continue
+        if (k[0] not in scopes) or k in work.get("deleted",[]): continue
         if r["id"] in seen:
             require(seen[r["id"]]==r)
             continue
@@ -91,7 +103,7 @@ def rank(relevance,importance,age_days,confidence,project):
 
 def index(db,scope,at):
     if not allowed(db,scope) or not stamp(at): return {}
-    return {r["k"][1]:r.copy() for r in db.get("rows",[]) if r["k"][0]==scope and r["at"]<=at}
+    return MappingProxyType({r["k"][1]:freeze(r) for r in db.get("rows",[]) if r["k"][0]==scope and r["at"]<=at})
 
 def search(db,scope,query,at):
     terms=set(clean(query).split())
@@ -116,9 +128,10 @@ def route(intent,specialist=None):
 def encode(db):
     validate(db)
     raw=json.dumps(dict(db,version=VERSION),ensure_ascii=False,sort_keys=True,indent=2)
-    return "# Persistent Memory v1.1\n"+hashlib.sha256(raw.encode()).hexdigest()+"\n\n"+raw
+    return "# Persistent Memory v1.2\n"+hashlib.sha256(raw.encode()).hexdigest()+"\n\n"+raw
 
 def export(db,scopes,now):
+    scopes=scope_set(scopes)
     if not allowed(db): raise PermissionError()
     require(stamp(now))
     out=copy.deepcopy(db)
@@ -128,9 +141,13 @@ def export(db,scopes,now):
 
 def decode(text):
     header,digest,raw=text.split("\n",2)
-    require(header=="# Persistent Memory v1.1" and raw.startswith("\n") and hashlib.sha256(raw[1:].encode()).hexdigest()==digest)
+    require(header in ("# Persistent Memory v1.1","# Persistent Memory v1.2") and raw.startswith("\n") and hashlib.sha256(raw[1:].encode()).hexdigest()==digest)
     data=json.loads(raw)
-    require(isinstance(data,dict) and data.get("version")==VERSION)
+    require(isinstance(data,dict))
+    if header.endswith("v1.1"):
+        require(data.get("version")=="1.1.0")
+        data["version"]=VERSION
+    require(data.get("version")==VERSION)
     return validate(data)
 
 @contextmanager

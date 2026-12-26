@@ -26,8 +26,8 @@ for i in range(10):
     put(a,"a","first")
     put(b,"b","second",i)
     check(decode(encode(b))["rows"]==b["rows"])
-    merge(a,b)
-    merge(a,b)
+    merge(a,b,scopes={"P"})
+    merge(a,b,scopes={"P"})
     check(len(a["rows"])==2 and recall(a,"P","b",i)=="second")
     with tempfile.TemporaryDirectory() as folder:
         p=Path(folder)/"ledger"
@@ -42,7 +42,7 @@ for i in range(10):
         except ValueError: check(original==p.read_bytes())
         else: check(False)
     forget(a,"P","b")
-    merge(a,b)
+    merge(a,b,scopes={"P"})
     check(recall(a,"P","b",20)==None and "second" not in encode(a))
 skills=list(root.glob("skill-*/SKILL.md"))
 skills=[p for p in skills if "name: persistent-memory" not in p.read_text()]

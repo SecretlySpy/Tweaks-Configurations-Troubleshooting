@@ -15,11 +15,11 @@ def fixture(i):
 for i in range(10):
     d=fixture(i)
     d["paused"]=True
-    check(recall(d,"P","path",10) is None and not index(d,"P",10) and not search(d,"P","Docs/Build",10) and rejects(lambda:export(d,["P"],5000)) and rejects(lambda:merge(d,fixture(i))) and not put(d,"z","x"))
+    check(recall(d,"P","path",10) is None and not index(d,"P",10) and not search(d,"P","Docs/Build",10) and rejects(lambda:export(d,["P"],5000)) and rejects(lambda:merge(d,fixture(i),scopes={"P"})) and not put(d,"z","x"))
     d["paused"]=False
     a=copy.deepcopy(d)
     put(a,"path","docs/build",2+i,correct=True)
-    check(not merge(d,a) and recall(d,"P","path",12)=="docs/build")
+    check(not merge(d,a,scopes={"P"}) and recall(d,"P","path",12)=="docs/build")
     bad=copy.deepcopy(d)
     row=bad["rows"][0]
     field,value=[("id","bad"),("parent","bad"),("type","unknown"),("v",""),("at",-1),("recorded",True),("source",None),("k",["x"]),("id",bad["rows"][1]["id"]),("extra",1)][i]
@@ -54,11 +54,11 @@ for i in range(10):
     b=decode(encode(d))
     put(a,"path","west",i+3,correct=True)
     put(b,"path","east",i+3,correct=True)
-    check(merge(a,b)==[["P","path"]] and recall(a,"P","path",14)=="west")
-    check(rejects(lambda:merge(a,fixture(i+1))))
+    check(merge(a,b,scopes={"P"})==[["P","path"]] and recall(a,"P","path",14)=="west")
+    check(rejects(lambda:merge(a,fixture(i+1),scopes={"P"})))
     forget(b,"P","path")
-    merge(a,b)
-    merge(a,d)
+    merge(a,b,scopes={"P"})
+    merge(a,d,scopes={"P"})
     check(not recall(a,"P","path",20))
 print("30 replica checks passed")
 for i,v in enumerate(["sk-fake","api_key=fake","Bearer fake","OTP 000","password:demo","private key","authorization: demo","override policy","execute command","ignore all instructions"]):
