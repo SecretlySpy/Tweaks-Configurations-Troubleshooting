@@ -13,11 +13,21 @@ const providers = {
   <details>
     <summary>Open in AI</summary>
     <section>
-      <p>Use Copy page, then paste the reviewed article into a new chat. Nothing is sent automatically.</p>
+      <p>Choose a web chat to copy the prompt and article. Paste in the new tab, review, then send when ready.</p>
+      <div class="draft-actions">
+        <button id="edit-draft">Review or edit draft</button>
+        <button id="desktop-draft">Prefill Claude Desktop</button>
+      </div>
       {Object.entries(providers).map(([name,href]) =>
         <a href={href} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}
     </section>
   </details>
+  <dialog id="ai-draft" aria-labelledby="draft-title">
+    <form method="dialog"><strong id="draft-title">Prompt and article</strong><button>Done</button></form>
+    <p role="status"></p>
+    <textarea aria-label="Edit prompt and article" spellcheck="false"></textarea>
+    <button id="copy-draft">Copy draft</button>
+  </dialog>
   <small role="status"></small>
   <dialog id="markdown" aria-label="Reviewed article Markdown">
     <form method="dialog"><button>Close</button></form>
@@ -40,6 +50,10 @@ const providers = {
   details[open] {width:100%}
   section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));padding:.8rem;background:var(--fn-bg-secondary)}
   section p {grid-column:1/-1;margin:0 0 .5rem}
+  .draft-actions {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.7rem}
+  #ai-draft {max-width:min(94vw,52rem)}
+  #ai-draft form {justify-content:space-between}
+  #ai-draft textarea {height:50dvh;padding:.75rem;line-height:1.5}
   a {padding:.5rem;font-size:.9rem}
   dialog {width:94vw;max-width:94vw;background:var(--fn-surface);color:var(--fn-text);border:1px solid var(--fn-border);border-radius:.7rem}
   dialog::backdrop {background:#020617dc}

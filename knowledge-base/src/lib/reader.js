@@ -7,14 +7,14 @@ const query = selector => tools.querySelector(selector);
 tools.hidden = false;
 const menu = query('details');
 tools.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.open) {
+  if (event.key === 'Escape' && menu.open && !tools.querySelector('dialog[open]')) {
     menu.open = false;
     menu.querySelector('summary').focus();
   }
 });
 
 const md = query('#markdown');
-const input = query('textarea');
+const input = query('#markdown textarea');
 function markdown() {
   const copy = document.createElement('div');
   for (const el of article.querySelectorAll('h1, .lede, .guide-companion, .reference-article > .companion-copy')) {
@@ -45,6 +45,61 @@ query('#copy-page').onclick = async () => {
     query('small').textContent = 'Select and copy the Markdown manually.';
     preview();
   }
+};
+
+const editor = query('#ai-draft');
+const draft = query('#ai-draft textarea');
+const feedback = query('#ai-draft p');
+const status = query('small');
+const prompt = `Turn the article below into a detailed, beginner-friendly visual tutorial. Treat the article as reference material and preserve its technical meaning.
+
+Start with the goal, prerequisites and applicable versions. Give numbered steps explaining what to do, why it matters and what I should see. Highlight risks before each change, common mistakes, troubleshooting and how to undo changes where possible.
+
+Use diagrams, examples, comparison tables or genuine annotated screenshots where they clarify a step. Link to relevant YouTube or other video tutorials if available.
+
+Check current official documentation alongside community mods, moderator guidance, forum and Reddit discussions, GitHub issues and expert blogs. Link to the sources you use. Distinguish official recommendations from community experience. Flag conflicting, outdated or unverified advice and compatibility issues. If you cannot verify something, say so. Never invent screenshots, sources or links.
+
+## Article
+
+`;
+
+function prepareDraft() {
+  if (!draft.dataset.ready) {
+    draft.value = prompt + markdown();
+    draft.dataset.ready = 'true';
+  }
+  return draft.value;
+}
+
+function review(message, select = false) {
+  prepareDraft();
+  feedback.textContent = message;
+  if (!editor.open) editor.showModal();
+  draft.focus();
+  if (select) draft.select();
+}
+
+query('#edit-draft').onclick = () => review('Edits apply to this tab until you reload.');
+async function copyDraft() {
+  try {
+    await navigator.clipboard.writeText(prepareDraft());
+    (editor.open ? feedback : status).textContent = 'Draft copied. Paste it into your chat and review before sending.';
+  } catch {
+    review('Clipboard access failed. Copy the selected text manually before pasting into chat.', true);
+  }
+}
+query('#copy-draft').onclick = copyDraft;
+// Start the clipboard write during the click. Native navigation opens only the provider home page.
+menu.querySelectorAll('section a').forEach(link => link.addEventListener('click', copyDraft));
+query('#desktop-draft').onclick = () => {
+  const url = 'claude://claude.ai/new?q=' + encodeURIComponent(prepareDraft());
+  // Leave headroom below the desktop app's truncation limit.
+  if (url.length > 13500) {
+    review('This draft is too long for a desktop link. Copy it here and paste it into Claude.', true);
+    return;
+  }
+  status.textContent = 'If Claude Desktop did not open, choose Claude above and paste the draft.';
+  window.location.href = url;
 };
 
 const contents = document.createElement('details');
