@@ -137,7 +137,7 @@ h3,
 h4 {
   margin-block: 0;
   color: var(--fn-text);
-  font-family: 'Manrope', 'Inter', sans-serif;
+  font-family: var(--sl-font);
   line-height: 1.15;
   text-wrap: balance;
 }
@@ -254,7 +254,7 @@ p {
 }
 
 .brand-lockup strong {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--sl-font);
   font-size: 0.94rem;
   letter-spacing: 0.09em;
 }
@@ -873,7 +873,7 @@ p {
 
 .stat-card strong {
   color: var(--fn-mint);
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--sl-font);
   font-size: 1.65rem;
 }
 
@@ -2594,7 +2594,7 @@ p {
 
 .figma-reference-row strong {
   overflow: hidden;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--sl-font);
   font-size: 0.875rem;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2897,7 +2897,7 @@ p {
 
   .architecture-panel > strong {
     color: var(--fn-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--sl-font);
     font-size: 1.05rem;
     font-weight: 600;
     text-transform: none;
@@ -3155,7 +3155,7 @@ p {
 
   .home-section-heading h2 {
     color: var(--fn-text);
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--sl-font);
     font-size: 1.15rem;
     font-weight: 600;
   }
