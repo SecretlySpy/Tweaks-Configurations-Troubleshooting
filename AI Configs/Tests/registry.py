@@ -53,6 +53,8 @@ def check(root):
         paths = [p for p in (root / "AI Skills").glob("*/Unified MD Skill Files/*.md") if p.name != "_INDEX.md"]
         names = [identity(p) for p in paths]
         packages = list((root / "AI Skills").glob("*/Packaged Skill Files/*/SKILL.md"))
+        if set(packages) != set((root / "AI Skills").glob("*/Packaged Skill Files/**/SKILL.md")):
+            raise ValueError("Unexpected nested skill")
         validate([identity(p) for p in packages], set(names))
         for source in paths:
             name = identity(source)

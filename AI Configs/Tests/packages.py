@@ -31,6 +31,21 @@ for p in sources:
     name = identity(p)
     folder = p.parents[1] / 'Packaged Skill Files' / name
     text = p.read_bytes().decode()
+    if name == 'local-ai-stack':
+        import re
+        def inline(value):
+            return re.sub(r'\]\((?:\./)?(?:references/)?([\w-]+)\.md\)', r'](#las-\1)', value)
+        source, manuals = text.split('\n\n<!-- Portable references -->', 1)
+        if source != inline((folder / 'SKILL.md').read_text(encoding='utf-8')):
+            raise ValueError('Local AI Stack entry drift')
+        if len(list((folder / 'references').glob('*.md'))) != 6 or not (folder / 'scripts/validate-and-export.py').is_file():
+            raise ValueError('Incomplete Local AI Stack package')
+        for ref in (folder / 'references').glob('*.md'):
+            if inline(ref.read_text(encoding='utf-8')) not in manuals:
+                raise ValueError(f'Manual drift in {ref}')
+        if text.split('\n---\n', 1)[1] not in (BASE / 'master_command.md').read_text(encoding='utf-8'):
+            raise ValueError('Local AI Stack compilation drift')
+        continue
     if name == 'persistent-memory':
         text = text.replace('Use the adjacent Persistent Memory.zip on Drive or ../Packaged Skill Files/persistent-memory/ in GitHub as bundle root. ', '')
     else:
