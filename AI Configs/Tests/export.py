@@ -10,19 +10,17 @@ def build(root):
     root.mkdir(parents=True, exist_ok=False)
     directives = BASE / "Project-Operating-Directives.md"
     skills = BASE / "AI Skills"
-    sources = {identity(p): p for p in skills.glob("*.md") if p.name != "_INDEX.md"}
+    sources = {identity(p): p for p in skills.glob("*/Unified MD Skill Files/*.md") if p.name != "_INDEX.md"}
     for name in sorted(names):
         folder = root / ("skill-" + name)
-        if name == "persistent-memory":
-            shutil.copytree(BASE / "Persistent Memory", folder, ignore=shutil.ignore_patterns("__pycache__"))
+        if name in sources:
+            package = sources[name].parents[1] / "Packaged Skill Files" / name
+            shutil.copytree(package, folder, ignore=shutil.ignore_patterns("__pycache__"))
             continue
         refs = folder / "references"
         refs.mkdir(parents=True)
         shutil.copyfile(directives, refs / directives.name)
-        if name in sources:
-            body = sources[name].read_text(encoding="utf-8").replace(
-                "../Project-Operating-Directives.md", "references/Project-Operating-Directives.md")
-        else:
+        if name in ("aio", "agents"):
             source = BASE / (name.upper() + ".md")
             body = source.read_text(encoding="utf-8")
             body = f"---\nname: {name}\ndescription: {body.splitlines()[0][2:]}\n---\n\n" + body

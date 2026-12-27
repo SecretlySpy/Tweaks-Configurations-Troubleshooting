@@ -8,10 +8,14 @@ A curated operational repository containing customized operating system optimiza
 
 ## Repository Overview
 
+Start with the [AI Configs index](AI%20Configs/_INDEX.md) and [skill catalog](AI%20Configs/AI%20Skills/_INDEX.md). Each category offers Unified MD Skill Files for individual uploads and Packaged Skill Files for directory-based imports. Choose one format per identity.
+
 ```
 Tweaks-Configurations-Troubleshooting/
 ├── AI Configs/                                    # Upstream AI agent distribution package
-│   ├── AI Skills/                                 # 15 modular AI specialist capabilities
+│   ├── AI Skills/                                 # 16 Domain Specialist Skills + 1 Durable Skill
+│   ├── _INDEX.md                                  # Configuration and migration map
+│   ├── Tests/                                     # Registry, export and acceptance checks
 │   └── Project Guidelines/                        # Canonical project documentation templates
 ├── Setups/                                        # Core system tweaks and configurations
 │   ├── OS Environment/
@@ -46,7 +50,7 @@ Tweaks-Configurations-Troubleshooting/
 | [`Setups/Softwares_Apps_Extensions Configurations/`](Setups/Softwares_Apps_Extensions%20Configurations/) | Browser extensions, system tools (Process Lasso, Revo, W10Privacy, UniGetUI), adblock filters, browser flags, and Xiaomi AX6000 Wi-Fi 6 router setup | `.json`, `.ini`, `.cfg`, `.adg`, `.rupset`, `.csv`, `.png`, `.docx`, `.pdf` | User / App Import |
 | [`Setups/Programming Related/`](Setups/Programming%20Related/) | Developer environment, toolchain troubleshooting, and runtime setup reference guide | `.docx`, `.pdf` | Reference only |
 | [`docs-audit/`](docs-audit/) | Content completeness and fidelity audit ledger comparing original files against built site routes | `.md` | Audit record |
-| [`AI Configs/`](AI%20Configs/) | Upstream package repository containing 15 specialized agent personas ([`AI Skills/`](AI%20Configs/AI%20Skills/)) and canonical guidelines ([`Project Guidelines/`](AI%20Configs/Project%20Guidelines/)) | `.md`, `.html` | AI Agent Framework |
+| [`AI Configs/`](AI%20Configs/) | Upstream package repository containing 16 specialists and one durable skill ([`AI Skills/`](AI%20Configs/AI%20Skills/)) and canonical guidelines ([`Project Guidelines/`](AI%20Configs/Project%20Guidelines/)) | `.md`, `.html` | AI Agent Framework |
 | Root Agent Protocol | Core multi-model orchestration contracts ([`AGENTS.md`](AGENTS.md), [`AIO.md`](AIO.md), [`Project-Operating-Directives.md`](Project-Operating-Directives.md), [`CLAUDE.md`](CLAUDE.md), [`GEMINI.md`](GEMINI.md)) | `.md` | AI Agent Framework |
 
 ---

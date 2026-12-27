@@ -45,7 +45,7 @@ Every published article links back to its unmodified repository file in three ho
 | Xiaomi and Termux notes | [Android sources](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/Setups/OS%20Environment/Android) |
 | Developer and application troubleshooting | [Programming sources](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/Setups/Programming%20Related) |
 | Software profiles and browser configuration files | [App configuration sources](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/Setups/Softwares_Apps_Extensions%20Configurations) |
-| Agent instructions and project templates | [AI Configs](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/AI%20Configs) |
+| Agent instructions and project templates | [AI Configs](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/_INDEX.md) |
 | Website build, migration tooling, and tests | [Knowledge base source](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/knowledge-base) |
 
 Read each guide’s compatibility, warnings, and companion notes before applying settings. Treat device-specific router exports and raw app configuration files as separate material requiring manual review before reuse.

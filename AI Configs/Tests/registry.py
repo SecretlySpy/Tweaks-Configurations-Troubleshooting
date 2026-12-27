@@ -7,7 +7,7 @@ from pathlib import Path
 import yaml
 
 BASE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(BASE / "Persistent Memory/scripts"))
+sys.path.insert(0, str(BASE / "AI Skills/Durable Skills/Packaged Skill Files/persistent-memory/scripts"))
 from memory import route
 
 
@@ -50,8 +50,15 @@ def check(root):
         if inventory(BASE / doc) != expected:
             raise ValueError(f"Inventory drift in {doc}")
     if (root / "AI Skills").is_dir():
-        paths = [p for p in (root / "AI Skills").glob("*.md") if p.name != "_INDEX.md"]
+        paths = [p for p in (root / "AI Skills").glob("*/Unified MD Skill Files/*.md") if p.name != "_INDEX.md"]
         names = [identity(p) for p in paths]
+        packages = list((root / "AI Skills").glob("*/Packaged Skill Files/*/SKILL.md"))
+        validate([identity(p) for p in packages], set(names))
+        for source in paths:
+            name = identity(source)
+            package = source.parents[1] / "Packaged Skill Files" / name / "SKILL.md"
+            if identity(package) != name:
+                raise ValueError(f"Package mismatch for {source}")
         names.extend(p.stem.lower() for p in (root / "AIO.md", root / "AGENTS.md") if p.is_file())
     else:
         names = [identity(p) for p in root.glob("*/SKILL.md")]

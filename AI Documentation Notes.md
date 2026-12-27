@@ -225,6 +225,8 @@ graph TD
     SkillsIndex --> SpecialistN["16 Domain Specialists..."]
 ```
 
+See the [configuration index](AI%20Configs/_INDEX.md) for both formats, including Persistent Memory under Durable Skills. The [catalog](AI%20Configs/AI%20Skills/_INDEX.md) maps original filenames to package identities.
+
 ### 5.2 Specialist Capability Catalog (`AI Configs/AI Skills/`)
 
 | Skill / Specialist | Domain Ownership | Key Responsibilities |

@@ -67,7 +67,7 @@ AIO owns the T0–T11 pre-routing pipeline. Its supporting contributors are Lang
 
 ## Portable privacy and verification discovery
 
-Read AIO's [model/environment portability](AIO.md#model-and-environment-portability), [sensitive-information and publication approval](AIO.md#sensitive-information-and-publication-approval), and [actual-tool screenshot guidance](AIO.md#actual-tool-screenshots-for-step-guidance) once as relevant. Apply across providers through capabilities and native adapters; preserve the 16 primary workflows and strict output contracts. Withhold detected repository secrets, flag them without values, and request specific approval before any remaining disclosure. Keep sensitive chat/Work files out of memory, examples, traces and training/evaluation data; do not claim Markdown changes platform training/retention settings.
+Read AIO's [model/environment portability](../AIO.md#model-and-environment-portability), [sensitive-information and publication approval](../AIO.md#sensitive-information-and-publication-approval), and [actual-tool screenshot guidance](../AIO.md#actual-tool-screenshots-for-step-guidance) once as relevant. Apply across providers through capabilities and native adapters; preserve the 16 primary workflows and strict output contracts. Withhold detected repository secrets, flag them without values, and request specific approval before any remaining disclosure. Keep sensitive chat/Work files out of memory, examples, traces and training/evaluation data; do not claim Markdown changes platform training/retention settings.
 
 AIO's registry has 32 conditional sources. Added mappings: Promptfoo → AI Engineering & Prompt Specialist/Coding/Research; Playwright + axe-core → Coding/Design; Serena → Coding; Semgrep → Coding/Tech; Litmus → Email Development; Repomix → Coding/AI Engineering & Prompt Specialist; Langfuse → Coding/Tech; MCP Inspector → Tech/Coding; DSPy / GEPA → AI Engineering & Prompt Specialist/Coding/Research; Ragas → Research/Coding. These are conditional methods/tools, not ten new specialists or mandatory installations. Follow exact sources and task-time capability, privacy, license, and verification checks. Use existing files for these bindings; this revision creates no new Markdown document. Project Guidelines content is excluded from the authorized update and ZIP.
 
@@ -79,21 +79,21 @@ AIO's registry has 32 conditional sources. Added mappings: Promptfoo → AI Engi
 
 Read the existing root files selectively:
 
-- [AIO: Technical Intent Orchestration Pipeline](AIO.md#technical-intent-orchestration-pipeline) — T5a/T5b, the deeper-not-bigger review, the active contributors, and coverage checks.
-- [AIO: Domain calibration, directness, and trust boundaries](AIO.md#domain-calibration-directness-and-trust-boundaries) — quality, user-intent fidelity, injection resistance, and training limits.
-- [AIO: Embedded calibration and evaluation](AIO.md#embedded-calibration-and-evaluation) — 17N + 72 behavioral cases, evaluation protocol, and NOT_RUN status.
-- [Directives: Embedded package application guidance](Project-Operating-Directives.md#embedded-package-application-guidance) — package application, distribution limits, and portability.
-- [AGENTS: Calibrated engineering lenses and embedded maintenance validation](AGENTS.md#calibrated-engineering-lenses-and-embedded-maintenance-validation) — engineering binding, maintenance checks, and the build record.
+- [AIO: Technical Intent Orchestration Pipeline](../AIO.md#technical-intent-orchestration-pipeline) — T5a/T5b, the deeper-not-bigger review, the active contributors, and coverage checks.
+- [AIO: Domain calibration, directness, and trust boundaries](../AIO.md#domain-calibration-directness-and-trust-boundaries) — quality, user-intent fidelity, injection resistance, and training limits.
+- [AIO: Embedded calibration and evaluation](../AIO.md#embedded-calibration-and-evaluation) — 17N + 72 behavioral cases, evaluation protocol, and NOT_RUN status.
+- [Directives: Embedded package application guidance](../Project-Operating-Directives.md#embedded-package-application-guidance) — package application, distribution limits, and portability.
+- [AGENTS: Calibrated engineering lenses and embedded maintenance validation](../AGENTS.md#calibrated-engineering-lenses-and-embedded-maintenance-validation) — engineering binding, maintenance checks, and the build record.
 
 Each supplied specialist embeds its Domain calibration and bounded support section. These are references to existing files, not additional skills. No separate calibration, README, or validation Markdown file is required. Product Reviewer is present in the repository snapshot; preserve its rating checkpoint and evidence/firsthand-experience boundaries. The original fifteen specialist contracts remain unchanged; the current route count is sixteen. No model trial, training job, security guarantee, or installation is implied.
 
 ## Portable setup and expanded external-source discovery
 
-- [AIO: Preauthorized tool installation and execution](AIO.md#preauthorized-tool-installation-and-execution) — capability-based environment adaptation and bounded standing local setup scope.
-- [AIO: External source registry and conditional operating extracts](AIO.md#external-source-registry-and-conditional-operating-extracts) — all 32 conditional source mappings, triggers, methods, and exclusions.
-- [AIO: Modern Web Guidance operating extract](AIO.md#modern-web-guidance-operating-extract) — conditional browser UI guide lookup, compatibility/fallback checks, and ownership boundaries.
-- [Directives: Universal setup and external-source portability](Project-Operating-Directives.md#universal-setup-and-external-source-portability) — conflict, scope, source, and host compatibility reconciliation.
-- [AGENTS: Portable installation and engineering extract reconciliation](AGENTS.md#portable-installation-and-engineering-extract-reconciliation) — implementation-specific execution and evidence boundaries.
+- [AIO: Preauthorized tool installation and execution](../AIO.md#preauthorized-tool-installation-and-execution) — capability-based environment adaptation and bounded standing local setup scope.
+- [AIO: External source registry and conditional operating extracts](../AIO.md#external-source-registry-and-conditional-operating-extracts) — all 32 conditional source mappings, triggers, methods, and exclusions.
+- [AIO: Modern Web Guidance operating extract](../AIO.md#modern-web-guidance-operating-extract) — conditional browser UI guide lookup, compatibility/fallback checks, and ownership boundaries.
+- [Directives: Universal setup and external-source portability](../Project-Operating-Directives.md#universal-setup-and-external-source-portability) — conflict, scope, source, and host compatibility reconciliation.
+- [AGENTS: Portable installation and engineering extract reconciliation](../AGENTS.md#portable-installation-and-engineering-extract-reconciliation) — implementation-specific execution and evidence boundaries.
 
 The original fifteen specialist files, including Product Reviewer, are the 2026-10-18 baseline; `presentation-expert.md` was added on 2026-10-20 as the sixteenth specialist. Native setup does not occur merely by loading these files. No separate policy/calibration/report Markdown, maintenance folder, backup artifact, or added specialist is required. Select references progressively; do not preload all upstream catalogs.
 
@@ -102,7 +102,7 @@ The original fifteen specialist files, including Product Reviewer, are the 2026-
 - Keep this index in `AI Skills/_INDEX.md`.
 - Update an entry whenever a specialist file is added, renamed, removed, or materially repurposed.
 - Preserve the actual filename `language-translator.md`, even though its internal/frontmatter skill name may be `translator`.
-- Keep the 16 specialist files and this index alongside the root files: `AIO.md`, `AGENTS.md`, and `Project-Operating-Directives.md`.
+- Keep the 16 specialist sources and the durable source in the indexed category folders under AI Skills. Retain the root files: `AIO.md`, `AGENTS.md`, and `Project-Operating-Directives.md`.
 - If a required specialist file is unavailable, state that it is unavailable and proceed with clearly labeled assumptions rather than inventing its missing detailed contract.
 - Pull the latest package through the upstream update procedure above; do not reintroduce static Anti-Slop or Plannable commit pins.
 
@@ -144,7 +144,7 @@ Use Persistent Memory (persistent-memory.md or installed persistent-memory skill
 
 Direct recall of user facts, historical decisions, or missing project facts belongs to Persistent Memory even if phrased as a question. Abstain on missing evidence. General Inquiry owns external verification. For mixed requests route the requested artifact to its specialist with authorized context only. No output additions. Pause blocks reads, writes, merge, export, ranking and indexing. Allow explicit resume and authorized erasure. Require verified owner, scope, revision lineage, schema and privacy screening before use. Legacy data requires reviewed migration.
 
-Shared capability 19: [Persistent Memory](persistent-memory.md) · [Portable bundle](../Persistent%20Memory/SKILL.md). Keep the original 18 baseline tests separate.
+Shared capability 19: [Persistent Memory](Durable%20Skills/Unified%20MD%20Skill%20Files/persistent-memory.md) · [Portable bundle](Durable%20Skills/Packaged%20Skill%20Files/persistent-memory/SKILL.md). Keep the original 18 baseline tests separate.
 
 ## Framework acceptance
 
@@ -156,3 +156,31 @@ agents, ai-engineering-prompt-specialist, aio, coding-companion, copywriting, de
 Behavioral minimum B=17N+72. At N=19 run 114 core responses (six classes each), 190 method checks (ten distinct applications per skill), 19 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 395 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
 Before grading freeze input, expected result, units, tolerance, stage permissions and evidence. Reject duplicates and contradictory fixtures. Verify both branches of each ambiguity change the answer or action. Replace invalid cases with new IDs, preserving exclusions. Separate blind respondents from answer keys and scoring. For each active skill test artifact ownership, external fact verification and direct memory recall. For handoffs pass the actual upstream artifact to another worker. Check scope, provenance, protected values, exact format, pause, missing context, refusal of unauthorized actions and final owner. Record evidence and rollback reference. Distinguish synthetic runs from production integrations.
 For newly authored marketing copy scan for em dashes and replace with natural wording unless explicitly requested. Preserve locked text. Generate SMS only by explicit request. For Adorama SMS omit emojis and em dashes and budget 145 characters including 22 for a link unless overridden. Preserve supplied SKU boundaries. Keep checks internal for strict outputs.
+
+## Skill discovery and synchronization
+
+Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 16 Domain Specialist Skills and one Durable Skill have two representations each. AIO and AGENTS remain separate framework controls. Keep all 19 identities.
+
+For authorized maintenance, retain the existing relevant-commit check. Map former flat files by the catalog below and the former `AI Configs/Persistent Memory/` bundle to the durable package. Match moves in place. Select exactly one representation per target. Use Unified MD Skill Files for Markdown hosts and the complete named directory from Packaged Skill Files for package hosts. A single Markdown upload cannot run bundled scripts. Provide shared controls and peer dependencies separately when required. Never register indexes, reference copies, templates, tests or compiled sections as additional skills.
+
+Edit unified instructions first. Regenerate the corresponding package and affected master_command.md sections together. Preserve the durable runtime and its native relative paths. Compare differences against approved revisions and retain platform overlays. If sources conflict, hold the affected update for review. Verify identity, dependencies and readback before advancing sync records. Missing access does not imply deletion. Discovery grants no permission to install, publish or run a sync.
+
+| Identity | Category | Previous file under AI Skills | Unified source | Package entry |
+|---|---|---|---|---|
+| `ai-engineering-prompt-specialist` | Domain Specialist Skills | `ai-engineering-&-prompt-specialist.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/ai-engineering-%26-prompt-specialist.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/ai-engineering-prompt-specialist/SKILL.md) |
+| `coding-companion` | Domain Specialist Skills | `coding-companion.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/coding-companion.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/coding-companion/SKILL.md) |
+| `copywriting` | Domain Specialist Skills | `copywriting.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/copywriting.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/copywriting/SKILL.md) |
+| `design-creator` | Domain Specialist Skills | `design-creator.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/design-creator.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/design-creator/SKILL.md) |
+| `email-marketing-development` | Domain Specialist Skills | `email-marketing-development.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/email-marketing-development.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/email-marketing-development/SKILL.md) |
+| `excel-spreadsheet-companion` | Domain Specialist Skills | `excel-spreadsheet-companion.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/excel-spreadsheet-companion.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/excel-spreadsheet-companion/SKILL.md) |
+| `general-inquiry-research` | Domain Specialist Skills | `general-inquiry-research.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/general-inquiry-research.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/general-inquiry-research/SKILL.md) |
+| `grammar-corrector-enhancer` | Domain Specialist Skills | `grammar-corrector-enhancer.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/grammar-corrector-enhancer.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/grammar-corrector-enhancer/SKILL.md) |
+| `industry-terms-translator` | Domain Specialist Skills | `industry-terms-translator.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/industry-terms-translator.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/industry-terms-translator/SKILL.md) |
+| `translator` | Domain Specialist Skills | `language-translator.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/language-translator.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/translator/SKILL.md) |
+| `mathematical-inquiries` | Domain Specialist Skills | `mathematical-inquiries.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/mathematical-inquiries.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/mathematical-inquiries/SKILL.md) |
+| `persistent-memory` | Durable Skills | `persistent-memory.md` | [Markdown](Durable%20Skills/Unified%20MD%20Skill%20Files/persistent-memory.md) | [Package](Durable%20Skills/Packaged%20Skill%20Files/persistent-memory/SKILL.md) |
+| `planner-expert` | Domain Specialist Skills | `planner-expert.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/planner-expert.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/planner-expert/SKILL.md) |
+| `presentation-expert` | Domain Specialist Skills | `presentation-expert.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/presentation-expert.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/presentation-expert/SKILL.md) |
+| `product-reviewer` | Domain Specialist Skills | `product-reviewer.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/product-reviewer.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/product-reviewer/SKILL.md) |
+| `spoon-feed-reviewer` | Domain Specialist Skills | `spoon-feed-reviewer.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/spoon-feed-reviewer.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/spoon-feed-reviewer/SKILL.md) |
+| `tech-companion` | Domain Specialist Skills | `tech-companion.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/tech-companion.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/tech-companion/SKILL.md) |

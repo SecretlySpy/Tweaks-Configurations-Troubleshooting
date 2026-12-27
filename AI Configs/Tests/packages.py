@@ -1,0 +1,42 @@
+"""Generate and verify the repository package views without changing canonical sources."""
+import sys
+from urllib.parse import quote
+from registry import BASE, identity
+
+skills = BASE / 'AI Skills'
+remote = 'https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/'
+write = sys.argv[1:] == ['--write']
+sources = sorted(skills.glob('*/Unified MD Skill Files/*.md'))
+paths = {p.name: quote(str(p.relative_to(BASE))) for p in sources}
+
+
+def verify(path, data):
+    if write:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    if path.read_bytes() != data:
+        raise ValueError(f'Content drift in {path}')
+
+
+def portable(text):
+    # Resolve cross-skill links without registering another copy of the peer.
+    for filename, target in paths.items():
+        text = text.replace('](' + filename + ')', '](' + remote + target + ')')
+        text = text.replace('](' + target + ')', '](' + remote + target + ')')
+        text = text.replace("](" + target + "#", "](" + remote + target + "#")
+    return text.replace('](AI%20Skills/_INDEX.md)', '](' + remote + 'AI%20Skills/_INDEX.md)').replace('](_INDEX.md)', '](' + remote + '_INDEX.md)')
+
+
+for p in sources:
+    name = identity(p)
+    folder = p.parents[1] / 'Packaged Skill Files' / name
+    text = p.read_bytes().decode()
+    if name == 'persistent-memory':
+        text = text.replace('Use the adjacent Persistent Memory.zip on Drive or ../Packaged Skill Files/persistent-memory/ in GitHub as bundle root. ', '')
+    else:
+        for control in ['AIO.md', 'AGENTS.md', 'Project-Operating-Directives.md']:
+            text = text.replace('../../../' + control, 'references/' + control)
+            verify(folder / 'references' / control, portable((BASE / control).read_bytes().decode()).encode())
+        text = portable(text)
+    verify(folder / 'SKILL.md', text.encode())
+print(len(sources), 'source/package pairs verified')

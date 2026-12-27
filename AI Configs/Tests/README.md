@@ -3,9 +3,10 @@
 Run from AI Configs with Python 3.10+ in UTF-8 mode and PyYAML installed. Choose a fresh export directory outside the package.
 
 ```sh
+python -B Tests/packages.py
 python -B Tests/export.py ../export
 python -B Tests/registry.py ../export
-python -B "Persistent Memory/scripts/isolation.py" ../export
+python -B "AI Skills/Durable Skills/Packaged Skill Files/persistent-memory/scripts/isolation.py" ../export
 python -B Tests/acceptance.py -v
 ```
 
@@ -18,3 +19,8 @@ The additional tests cover registry mutations, protected punctuation and SMS bou
 ## Independent trials
 
 Freeze prompts, material decision facts, answer keys, units, tolerances, permissions and evidence separately before running. Withhold keys from respondents. Reject repeated facts, contradictory keys and ambiguity pairs with unchanged outcomes. Require review of semantic uniqueness beyond exact matches. Grade actual outputs against results and methods. For each identity run six core cases, ten distinct method applications and one preference case. Add 36 ownership cases and 36 handoffs using real upstream outputs. Record failures, exclusions, unavailable targets and reproducible evidence separately. Never count the target as completed coverage.
+
+
+## Maintaining both formats
+
+See the [configuration map](../_INDEX.md). Edit unified Markdown first. Run `python -B Tests/packages.py --write` to refresh generated specialist entries and bundled references, then run the checks above. Persistent Memory scripts and schemas stay in the durable package. Its unified edition carries an additional distribution locator. Reconcile the compiled manual in the same change. Export retains the legacy skill- prefix for the test harness only.

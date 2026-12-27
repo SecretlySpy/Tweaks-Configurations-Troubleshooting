@@ -46,7 +46,7 @@ Suppose you are editing a stylesheet at `knowledge-base/src/styles/library.css`.
 | [AGENTS.md](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AGENTS.md) | Repository engineering protocol and verification rules |
 | [AIO.md](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AIO.md) | Task routing and specialist selection |
 | [Project Operating Directives](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/Project-Operating-Directives.md) | Shared environment, privacy, and handover rules |
-| [Specialist workflows](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/AI%20Configs/AI%20Skills) | Topic-specific procedures |
+| [Specialist workflows](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/AI%20Skills/_INDEX.md) | 16 specialist skills and one durable skill in unified Markdown and package formats |
 | [Project templates](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/AI%20Configs/Project%20Guidelines) | Reusable project documentation |
 
 For Codex, inspect the repository root `AGENTS.md` and any closer directory’s `AGENTS.md` governing the files you touch. The repository also ships Claude and Gemini entry files; available tools and skills depend on the client runtime and local configuration.
