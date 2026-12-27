@@ -7,8 +7,11 @@
 
 ## Repository Overview
 
+
 ```
 Tweaks-Configurations-Troubleshooting/
+│   ├── _INDEX.md                                  # Configuration and migration map
+│   ├── Tests/                                     # Registry, export and acceptance checks
 │   └── Project Guidelines/                        # Canonical project documentation templates
 ├── Setups/                                        # Core system tweaks and configurations
 │   ├── OS Environment/
