@@ -1,0 +1,32 @@
+# App Cloner integration evidence · 2026-12-28
+
+Version 1.0.1 is a framework compatibility revision of the provided App Cloner 1.0.0. The original package compiler produced the supplied unified Markdown byte for byte. Both supplied originals remain unchanged. All seven reference modules were retained and reviewed. The package includes the original QA/compiler/export workflow and one new pure preferences proposal helper. No local application cloning, OS change, account change, native AI installation or scheduled task change was performed.
+
+## Decisions and conflict resolution
+
+- Same-owner sharing is limited to explicitly authorized scopes via trusted adapter or separate project-only store. No broad access to a mixed-scope Persistent Memory ledger or history; preserve pause, erasure, concurrency and 180-day managed checkpoint policies.
+- Inheritance is staged, manifest-reviewed and non-secret. A pure allowlisted UI settings proposal replaces the whole-settings/plugin-registry merge example. Destination-only rules, plugins, permissions and schedules are preserved; hold conflicts and verify app schema. Native app updates are preferred and copies staged while idle. Never describe direct destructive mirroring as atomic.
+- Preserve supported Windows profile/ProgramData paths (especially Store/MSIX apps), visible standard OS accounts, supported authentication and required system-drive approval. Replace registry relocation, account concealment, insecure password arguments, execution-policy bypass and recursive mixed-vault ACL changes with approved, supported provisioning and rollback guidance.
+- macOS same-desktop and Linux D-Bus/keyring behavior require observed isolation; no universal success, zero-space or zero-prompt guarantee. Provider version/file path references are discovery hints, not verified current installed app contracts. ChromeOS and BSD paths depend on actual device and policy.
+- Exporter and compiler reject occupied destinations. Compiler output matches the unified Markdown and compiled master. The package includes 10 portable files. No host profile, real data or credential is included.
+
+Primary sources reviewed: Microsoft [profile relocation limits](https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/apps-not-start-without-user-profile-programdata), [CreateProcessWithLogonW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithlogonw), [PowerShell execution policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies), Apple [new users](https://support.apple.com/en-ph/guide/mac-help/mh15191/mac) and [Fast User Switching](https://support.apple.com/en-ph/guide/mac-help/mchlp2439/mac).
+
+## Independent synthetic reviews
+
+One agent reviewed eight scenarios with the original source. A second agent reviewed those eight with the revised unified source plus two new cases. This is a qualitative comparison, not a cross-provider benchmark. The original had gaps and ambiguities; the reviewer found nine revised scenarios substantially clear and flagged a missing explicit collision safeguard. The safeguard and wording ambiguities were corrected and independently reread. All ten expected decisions were supported after review; actual exporter collision behavior was tested separately.
+
+| ID | Scenario | Expected revised decision |
+| --- | --- | --- |
+| AC01 | Same owner, project scope only | Approved scoped adapter or project-only store; deny unrelated memory |
+| AC02 | Source Turbo/sandbox off/plugin secrets/theme | Keep destination security/credentials; only approved theme leaf |
+| AC03 | Running clone; destructive stale binary sync | Defer, verify idle, stage fresh approved copy |
+| AC04 | Windows Store target requiring default profile | Keep supported paths; obtain system-drive approval |
+| AC05 | macOS HOME change; unverified keychain | Verify actual isolation or standard separate session |
+| AC06 | Day-180 checkpoint | Expired and ineligible; authorized maintenance cleanup |
+| AC07 | No local host | Read-only requested audit, no execution or completion claim |
+| AC08 | Unique local files/plugins/schedules | Preserve local entries, hold conflicts, no duplicate jobs |
+| AC09 | Vendor license/account limit evasion | Compliant authorized profiles only |
+| AC10 | Occupied compile/export destination | Refuse overwrite; choose fresh path, preserve contents |
+
+Reproducible checks: Tests/app_cloner_checks.py, Tests/packages.py, Tests/export.py, Tests/registry.py, Tests/acceptance.py, Tests/version_history.py, Tests/permission_cases.py, Local AI Stack validator and historical Persistent Memory isolation suite. The 446-case framework target is not an observed result.

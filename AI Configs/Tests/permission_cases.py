@@ -21,7 +21,7 @@ class ApprovalContract(unittest.TestCase):
             self.assertIn('Permission Asker (permission-asker.md',f.read_text(),str(f))
         for f in SKILLS.glob('Domain Specialist Skills/Packaged Skill Files/*/references/AIO.md'):
             self.assertIn('Permission Asker (permission-asker.md',f.read_text(),str(f))
-        self.assertEqual(len(inventory(BASE/'AIO.md')),21)
+        self.assertEqual(len(inventory(BASE/'AIO.md')),22)
     def test_core_contract(self):
         body=SOURCE.read_text()
         for phrase in ('do not call tools','standing authorization','strict-format translations',

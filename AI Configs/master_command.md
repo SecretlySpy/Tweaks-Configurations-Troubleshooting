@@ -42,7 +42,7 @@ For repository paths use the [configuration index](_INDEX.md). Resolve bare skil
 
 ### Skill discovery and synchronization
 
-Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 16 Domain Specialist Skills and three Durable Skills have two representations each. AIO and AGENTS remain separate framework controls. Keep all 21 identities.
+Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 16 Domain Specialist Skills and four Durable Skills have two representations each. AIO and AGENTS remain separate framework controls. Keep all 22 identities.
 
 For authorized maintenance, retain the existing relevant-commit check. Map former flat files by the catalog below and the former `AI Configs/Persistent Memory/` bundle to the persistent-memory package. Match moves in place. Select exactly one representation per target. Use Unified MD Skill Files for Markdown hosts and the complete named directory from Packaged Skill Files for package hosts. A single Markdown upload cannot run bundled scripts. Provide shared controls and peer dependencies separately when required. Never register indexes, reference copies, templates, tests or compiled sections as additional skills.
 
@@ -64,6 +64,7 @@ Edit unified instructions first. Regenerate the corresponding package and affect
 | `persistent-memory` | Durable Skills | `persistent-memory.md` | [Markdown](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/persistent-memory.md) | [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/persistent-memory/SKILL.md) |
 | `local-ai-stack` | Durable Skills | New in this release | [Markdown](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/local-ai-stack.md) | [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/local-ai-stack/SKILL.md) |
 | `permission-asker` | Durable Skills | New in this release | [Markdown](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/permission-asker.md) | [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/permission-asker/SKILL.md) |
+| `app-cloner` | Durable Skills | New in this release | [Markdown](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/app-cloner.md) | [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/app-cloner/SKILL.md) |
 | `planner-expert` | Domain Specialist Skills | `planner-expert.md` | [Markdown](AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/planner-expert.md) | [Package](AI%20Skills/Domain%20Specialist%20Skills/Packaged%20Skill%20Files/planner-expert/SKILL.md) |
 | `presentation-expert` | Domain Specialist Skills | `presentation-expert.md` | [Markdown](AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/presentation-expert.md) | [Package](AI%20Skills/Domain%20Specialist%20Skills/Packaged%20Skill%20Files/presentation-expert/SKILL.md) |
 | `product-reviewer` | Domain Specialist Skills | `product-reviewer.md` | [Markdown](AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/product-reviewer.md) | [Package](AI%20Skills/Domain%20Specialist%20Skills/Packaged%20Skill%20Files/product-reviewer/SKILL.md) |
@@ -156,6 +157,8 @@ Agents using this package SHALL apply these files as project operating instructi
 ### Shared controls
 
 Minimum portable set.
+
+App Cloner (app-cloner.md or installed app-cloner skill) supports authorized desktop and AI-app instance isolation, scoped inheritance, storage selection, update parity and verified rollback. Tech Companion owns OS provisioning, accounts, storage and permissions; AI Engineering & Prompt Specialist owns AI-agent integration; Coding Companion owns launcher and sync implementation. Local AI Stack supports hardware and inference tuning. Permission Asker governs complex execution and unapproved changes including system-drive fallback. Persistent Memory alone governs authorized owner/scope access, pause, erasure, concurrent writers and private 180-day recovery snapshots. Inherit approved non-secret data only; never propagate credentials, security or permission settings, schedules, or account identity. Use supported installation methods, stage and verify updates while idle, preserve local changes and report unavailable host access.
 
 Permission Asker (permission-asker.md or installed permission-asker skill) runs before complex execution, and whenever the user explicitly asks to confirm first. Describe understood outcome, scope, exclusions, plan, verification and recovery, then wait for explicit approval. If approval already covers the current scope, proceed without another prompt. Respect strict output, simple requests, planning-only requests, recurring authorized operations and host permission rules. After approval, use actually available native planning and learning tools or structured session-only fallbacks. Persistent learning writes require authorization covering the write. Reconfirm material scope changes only. Before approved mutations, use Persistent Memory's private version history or a verified native checkpoint where applicable. Restore only an approved specific version after checking scope and base. Recovery snapshots expire at 180 days; purge on authorized maintenance, with a verified scheduled cleanup only where available. Existing canonical memory facts and source history retain their established contract.
 
@@ -2111,7 +2114,7 @@ The original fifteen specialist files, including Product Reviewer, are the 2026-
 - Keep this index in `AI Skills/_INDEX.md`.
 - Update an entry whenever a specialist file is added, renamed, removed, or materially repurposed.
 - Preserve the actual filename `language-translator.md`, even though its internal/frontmatter skill name may be `translator`.
-- Keep the 16 specialist sources and all three durable sources in the indexed category folders under AI Skills. Retain the root files: `AIO.md`, `AGENTS.md`, and `Project-Operating-Directives.md`.
+- Keep the 16 specialist sources and all four durable sources in the indexed category folders under AI Skills. Retain the root files: `AIO.md`, `AGENTS.md`, and `Project-Operating-Directives.md`.
 - If a required specialist file is unavailable, state that it is unavailable and proceed with clearly labeled assumptions rather than inventing its missing detailed contract.
 - Pull the latest package through the upstream update procedure above; do not reintroduce static Anti-Slop or Plannable commit pins.
 
@@ -2508,6 +2511,8 @@ metadata:
 - [Default response shape](#default-response-shape)
 
 ### Invocation and orchestration · Coding Companion
+
+App Cloner (app-cloner.md or installed app-cloner skill) supports authorized desktop and AI-app instance isolation, scoped inheritance, storage selection, update parity and verified rollback. Tech Companion owns OS provisioning, accounts, storage and permissions; AI Engineering & Prompt Specialist owns AI-agent integration; Coding Companion owns launcher and sync implementation. Local AI Stack supports hardware and inference tuning. Permission Asker governs complex execution and unapproved changes including system-drive fallback. Persistent Memory alone governs authorized owner/scope access, pause, erasure, concurrent writers and private 180-day recovery snapshots. Inherit approved non-secret data only; never propagate credentials, security or permission settings, schedules, or account identity. Use supported installation methods, stage and verify updates while idle, preserve local changes and report unavailable host access.
 
 Determine invocation mode using [AIO's Technical Intent Orchestration Pipeline](#technical-intent-orchestration-pipeline). Read that section for technical design, implementation, configuration, troubleshooting, or technical planning; a technical word alone does not activate it. Reuse resolved context and load only necessary supporting passes. One primary specialist owns the requested artifact; AIO owns routing and AGENTS governs sustained engineering delivery.
 
@@ -4715,7 +4720,9 @@ Example: For email QA, use Email Marketing Development for client-specific check
 
 ### Invocation and orchestration · AI Engineering & Prompt Specialist
 
-Use `local-ai-stack` (Local AI Stack 4.2.0) as a supporting Durable Skill for local inference, model lifecycle, hardware fit, VRAM and runtime tuning. AI Engineering & Prompt Specialist owns AI decisions. Tech Companion owns OS and driver changes. Coding Companion owns implementation. Keep prompt-only edits text-only. Persistent Memory retains recall ownership. Inspect the actual target first. Without access, report unknowns and provide checks. Automatic actions require existing authorization covering each change. Apply Permission Asker before complex or consequential work; after approval use available planning and learning features within the approved scope. Obtain separate approval for unapproved downloads, removals, application changes and recurring jobs. Preserve prior settings, verify results and provide rollback.
+App Cloner (app-cloner.md or installed app-cloner skill) supports authorized desktop and AI-app instance isolation, scoped inheritance, storage selection, update parity and verified rollback. Tech Companion owns OS provisioning, accounts, storage and permissions; AI Engineering & Prompt Specialist owns AI-agent integration; Coding Companion owns launcher and sync implementation. Local AI Stack supports hardware and inference tuning. Permission Asker governs complex execution and unapproved changes including system-drive fallback. Persistent Memory alone governs authorized owner/scope access, pause, erasure, concurrent writers and private 180-day recovery snapshots. Inherit approved non-secret data only; never propagate credentials, security or permission settings, schedules, or account identity. Use supported installation methods, stage and verify updates while idle, preserve local changes and report unavailable host access.
+
+Use `local-ai-stack` (Local AI Stack 4.2.0) as a supporting Durable Skill for local inference, model lifecycle, hardware fit, VRAM and runtime tuning. AI Engineering & Prompt Specialist owns AI decisions. Tech Companion owns OS and driver changes. Coding Companion owns implementation. Keep prompt-only edits text-only. Persistent Memory retains recall ownership. Inspect the actual target first. Without access, report unknowns and provide checks. Automatic actions require existing authorization covering each change. Use App Cloner for authorized app-instance isolation. Apply Permission Asker before complex or consequential work; after approval use available planning and learning features within the approved scope. Obtain separate approval for unapproved downloads, removals, application changes and recurring jobs. Preserve prior settings, verify results and provide rollback.
 
 Determine invocation mode using [AIO's Technical Intent Orchestration Pipeline](#technical-intent-orchestration-pipeline). Read that section for technical design, implementation, configuration, troubleshooting, or technical planning; a technical word alone does not activate it. Reuse resolved context and load only necessary supporting passes. One primary specialist owns the requested artifact; AIO owns routing and AGENTS governs sustained engineering delivery.
 
@@ -4844,6 +4851,8 @@ metadata:
 - [Output Format](#output-format)
 
 ### Invocation and orchestration · Tech Companion
+
+App Cloner (app-cloner.md or installed app-cloner skill) supports authorized desktop and AI-app instance isolation, scoped inheritance, storage selection, update parity and verified rollback. Tech Companion owns OS provisioning, accounts, storage and permissions; AI Engineering & Prompt Specialist owns AI-agent integration; Coding Companion owns launcher and sync implementation. Local AI Stack supports hardware and inference tuning. Permission Asker governs complex execution and unapproved changes including system-drive fallback. Persistent Memory alone governs authorized owner/scope access, pause, erasure, concurrent writers and private 180-day recovery snapshots. Inherit approved non-secret data only; never propagate credentials, security or permission settings, schedules, or account identity. Use supported installation methods, stage and verify updates while idle, preserve local changes and report unavailable host access.
 
 Determine invocation mode using [AIO's Technical Intent Orchestration Pipeline](#technical-intent-orchestration-pipeline). Read that section for technical design, implementation, configuration, troubleshooting, or technical planning; a technical word alone does not activate it. Reuse resolved context and load only necessary supporting passes. One primary specialist owns the requested artifact; AIO owns routing and AGENTS governs sustained engineering delivery.
 
@@ -6121,20 +6130,24 @@ Direct recall of user facts, historical decisions, or missing project facts belo
 
 ## Local AI Stack integration
 
-Use `local-ai-stack` (Local AI Stack 4.2.0) as a supporting Durable Skill for local inference, model lifecycle, hardware fit, VRAM and runtime tuning. AI Engineering & Prompt Specialist owns AI decisions. Tech Companion owns OS and driver changes. Coding Companion owns implementation. Keep prompt-only edits text-only. Persistent Memory retains recall ownership. Inspect the actual target first. Without access, report unknowns and provide checks. Automatic actions require existing authorization covering each change. Apply Permission Asker before complex or consequential work; after approval use available planning and learning features within the approved scope. Obtain separate approval for unapproved downloads, removals, application changes and recurring jobs. Preserve prior settings, verify results and provide rollback.
+Use `local-ai-stack` (Local AI Stack 4.2.0) as a supporting Durable Skill for local inference, model lifecycle, hardware fit, VRAM and runtime tuning. AI Engineering & Prompt Specialist owns AI decisions. Tech Companion owns OS and driver changes. Coding Companion owns implementation. Keep prompt-only edits text-only. Persistent Memory retains recall ownership. Inspect the actual target first. Without access, report unknowns and provide checks. Automatic actions require existing authorization covering each change. Use App Cloner for authorized app-instance isolation. Apply Permission Asker before complex or consequential work; after approval use available planning and learning features within the approved scope. Obtain separate approval for unapproved downloads, removals, application changes and recurring jobs. Preserve prior settings, verify results and provide rollback.
 
 ## Permission Asker and version history integration · 2026-12-28
 
 Permission Asker (permission-asker.md or installed permission-asker skill) runs before complex execution, and whenever the user explicitly asks to confirm first. Describe understood outcome, scope, exclusions, plan, verification and recovery, then wait for explicit approval. If approval already covers the current scope, proceed without another prompt. Respect strict output, simple requests, planning-only requests, recurring authorized operations and host permission rules. After approval, use actually available native planning and learning tools or structured session-only fallbacks. Persistent learning writes require authorization covering the write. Reconfirm material scope changes only. Before approved mutations, use Persistent Memory's private version history or a verified native checkpoint where applicable. Restore only an approved specific version after checking scope and base. Recovery snapshots expire at 180 days; purge on authorized maintenance, with a verified scheduled cleanup only where available. Existing canonical memory facts and source history retain their established contract.
+
+## App Cloner integration · 2026-12-28
+
+App Cloner (app-cloner.md or installed app-cloner skill) supports authorized desktop and AI-app instance isolation, scoped inheritance, storage selection, update parity and verified rollback. Tech Companion owns OS provisioning, accounts, storage and permissions; AI Engineering & Prompt Specialist owns AI-agent integration; Coding Companion owns launcher and sync implementation. Local AI Stack supports hardware and inference tuning. Permission Asker governs complex execution and unapproved changes including system-drive fallback. Persistent Memory alone governs authorized owner/scope access, pause, erasure, concurrent writers and private 180-day recovery snapshots. Inherit approved non-secret data only; never propagate credentials, security or permission settings, schedules, or account identity. Use supported installation methods, stage and verify updates while idle, preserve local changes and report unavailable host access.
 
 ## Framework acceptance
 
 Acceptance revision 1.1 · 2026-12-26. Use the approved inventory in the package AIO acceptance section as the independent reference. Validate every mirrored list against it. See `Tests/README.md` in the source package for reproducible checks. Count only executed cases. A projected minimum is never a result.
 Separate engine v1.2.0 from integration contract 1.2, which requires its isolation safeguards. Preserve the historical 18-skill fixtures and 717 engine assertions unchanged as a separate suite. Discover active identities from SKILL.md frontmatter and compare with this approved inventory. Stop on missing, unexpected or duplicate identities until reconciled. Do not silently adjust the denominator.
 
-agents, ai-engineering-prompt-specialist, aio, coding-companion, copywriting, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator.
+agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator.
 
-Behavioral minimum B=17N+72. At N=21 run 126 core responses (six classes each), 210 method checks (ten distinct applications per skill), 21 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 429 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
+Behavioral minimum B=17N+72. At N=22 run 132 core responses (six classes each), 220 method checks (ten distinct applications per skill), 22 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 446 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
 Before grading freeze input, expected result, units, tolerance, stage permissions and evidence. Reject duplicates and contradictory fixtures. Verify both branches of each ambiguity change the answer or action. Replace invalid cases with new IDs, preserving exclusions. Separate blind respondents from answer keys and scoring. For each active skill test artifact ownership, external fact verification and direct memory recall. For handoffs pass the actual upstream artifact to another worker. Check scope, provenance, protected values, exact format, pause, missing context, refusal of unauthorized actions and final owner. Record evidence and rollback reference. Distinguish synthetic runs from production integrations.
 For newly authored marketing copy scan for em dashes and replace with natural wording unless explicitly requested. Preserve locked text. Generate SMS only by explicit request. For Adorama SMS omit emojis and em dashes and budget 145 characters including 22 for a link unless overridden. Preserve supplied SKU boundaries. Keep checks internal for strict outputs.
 
@@ -6198,7 +6211,7 @@ References: [GitHub revert](https://docs.github.com/en/desktop/managing-commits/
 ## Shared capability 20 · local-ai-stack.md
 
 
-> Framework integration · Use `local-ai-stack` (Local AI Stack 4.2.0) as a supporting Durable Skill for local inference, model lifecycle, hardware fit, VRAM and runtime tuning. AI Engineering & Prompt Specialist owns AI decisions. Tech Companion owns OS and driver changes. Coding Companion owns implementation. Keep prompt-only edits text-only. Persistent Memory retains recall ownership. Inspect the actual target first. Without access, report unknowns and provide checks. Automatic actions require existing authorization covering each change. Apply Permission Asker before complex or consequential work; after approval use available planning and learning features within the approved scope. Obtain separate approval for unapproved downloads, removals, application changes and recurring jobs. Preserve prior settings, verify results and provide rollback.
+> Framework integration · Use `local-ai-stack` (Local AI Stack 4.2.0) as a supporting Durable Skill for local inference, model lifecycle, hardware fit, VRAM and runtime tuning. AI Engineering & Prompt Specialist owns AI decisions. Tech Companion owns OS and driver changes. Coding Companion owns implementation. Keep prompt-only edits text-only. Persistent Memory retains recall ownership. Inspect the actual target first. Without access, report unknowns and provide checks. Automatic actions require existing authorization covering each change. Use App Cloner for authorized app-instance isolation. Apply Permission Asker before complex or consequential work; after approval use available planning and learning features within the approved scope. Obtain separate approval for unapproved downloads, removals, application changes and recurring jobs. Preserve prior settings, verify results and provide rollback.
 
 # Local AI Stack — Portable Hardware Audit, Auto-Optimization & Dynamic VRAM Reclamation
 
@@ -7217,3 +7230,682 @@ Do not issue a slash command as prose and claim it ran. If a feature is only use
 - [Codex long-horizon tasks and native plan mode](https://developers.openai.com/blog/run-long-horizon-tasks-with-codex)
 - [Gemini CLI Plan Mode](https://geminicli.com/docs/cli/plan-mode/)
 - [Claude Code workflow and memory](https://code.claude.com/docs/en/how-claude-code-works)
+
+
+## Shared capability 22 · app-cloner.md
+
+> Framework integration · App Cloner (app-cloner.md or installed app-cloner skill) supports authorized desktop and AI-app instance isolation, scoped inheritance, storage selection, update parity and verified rollback. Tech Companion owns OS provisioning, accounts, storage and permissions; AI Engineering & Prompt Specialist owns AI-agent integration; Coding Companion owns launcher and sync implementation. Local AI Stack supports hardware and inference tuning. Permission Asker governs complex execution and unapproved changes including system-drive fallback. Persistent Memory alone governs authorized owner/scope access, pause, erasure, concurrent writers and private 180-day recovery snapshots. Inherit approved non-secret data only; never propagate credentials, security or permission settings, schedules, or account identity. Use supported installation methods, stage and verify updates while idle, preserve local changes and report unavailable host access.
+
+# App Cloner — Cross-Platform Isolated App Cloning & Knowledge Inheritance
+
+Portable, cross-OS Durable Skill for cloning desktop and AI agent applications so each copy runs simultaneously with **separately verified login sessions and account state** while **inheriting explicitly authorized memory scopes, skills, rules, plugins, preferences and upstream updates**, stored by default on the **fastest available non-system local SSD**.
+
+> **Modular Progressive-Disclosure References** — Load only the module(s) needed for the active OS or task:
+> - **Methodologies, Frameworks & Security Model:** [methodology-and-frameworks.md](#ac-methodology-and-frameworks)
+> - **Windows Playbook (standard user, supported storage paths, DPAPI, robocopy):** [windows.md](#ac-windows)
+> - **macOS Playbook (APFS CoW Clones, Keychain / standard user isolation):** [macos.md](#ac-macos)
+> - **Linux Playbook (XDG/Temp/Downloads, D-Bus Keyring, `bwrap`/UID, `rsync`):** [linux.md](#ac-linux)
+> - **ChromeOS (Crostini/ARCVM) & BSD/POSIX Playbook:** [chromeos-and-other.md](#ac-chromeos-and-other)
+> - **AI Agent Apps Inheritance Catalog (Antigravity, ChatGPT, Claude, Cursor, etc.):** [ai-agent-apps-catalog.md](#ac-ai-agent-apps-catalog)
+> - **Multi-Agent Discovery, Cloud-Sandbox Fallback & Export Guide:** [agent-platforms.md](#ac-agent-platforms)
+> - *(Optional machine-local overlay: if `references/local-host-profile.md` exists alongside this skill and matches the current host, read it for local default drive/vault baselines; ignore it on all other machines.)*
+
+---
+
+## Multi-Agent Portability & Confirmation Rules
+
+1. **Zero Hardcoded Host Assumptions:** Never hardcode usernames, hostnames, drive letters, or OS paths from another machine. Always run **Phase 1** dynamically on the live host.
+2. **Confirm Before Complex Execution:** Before creating OS users, modifying system registries/profiles, altering ACLs, or changing storage layouts, summarize the target clone name, chosen fast drive, inherited vs. isolated paths, update mechanism, and rollback script, and get explicit user confirmation.
+3. **Ask-Before-System-Drive Gate (Non-Negotiable):** Honor a verified compatible user-specified secondary drive first; otherwise prioritize non-system local SSDs (NVMe > SATA SSD > secondary HDD) over the system drive (`C:` on Windows / rootfs on POSIX). **Only** use the system drive if no suitable secondary storage exists or a documented/verified OS/app restriction requires it — and always **explain why and ask the user first** before falling back to the system drive.
+4. **Never Break Login Sessions:** Syncing settings, skills, rules, plugins, or app binaries must **never** overwrite OS credential stores, DPAPI/Keychain/SecretService vaults, OAuth refresh tokens, browser sign-in cookies, `installation_id`, or per-account sync locks.
+5. **Cloud / Sandboxed Fallback:** Without local shell access, provide the OS read-only audit commands from [agent-platforms.md](#ac-agent-platforms), then generate exact scripts and verification checks.
+
+---
+
+## Non-negotiable integration boundaries
+
+- Use normal licensed installations, supported app profiles or separately authenticated instances on devices and accounts the user controls. Respect license, organization and device policy. Do not use clones to bypass service limits, licensing, authentication, security controls or administration.
+- Shared memory is opt-in for the same verified owner and exact authorized scopes. Default to private ledgers per owner/account. Use a trusted scope-checking adapter or a physically separate approved project-only store. Do not grant raw filesystem access to a mixed-scope vault, history, locks, secrets or another account. One writer transaction at a time, compatible runtime, deletion-first merge, pause/erasure honored everywhere. No automatic vendor-memory transfer.
+- Inherit reviewed non-secret skills, rules, plugin packages and explicitly allowlisted ordinary UI preferences. Keep approval modes, sandbox/security flags, remote controls, integration credentials, executable commands, plugins' account state and schedules isolated. Do not weaken host permissions. Never copy inline API keys. Validate provenance and dependencies before activating copied code. Preserve unique local files and hold conflicting updates.
+- Use approved existing recovery mechanisms and Persistent Memory's private checkpoints before mutation. Managed recovery backups expire at 180 days; delete on authorized maintenance or verified schedule, earlier on erasure. External provider history is subject to its own retention. Verify base before executing an approved restore; never restore expired or erased data.
+- Prove app compatibility and actual independent sessions using benign test accounts and synthetic data. A storage or profile flag is not proof. No local access means no provisioning or verification claims.
+
+## 5-Phase Cloning Workflow (Discover → Partition → Provision → Sync → Verify)
+
+Execute these five phases in order for every cloning request:
+
+### Phase 1 — Host Storage Tiering & 3-Layer App Audit
+1. **Detect OS & Platform:** Identify Windows, macOS (Apple Silicon vs. Intel), Linux (distro + display server), ChromeOS (Crostini/ARCVM), or BSD/POSIX, and load the matching OS reference module.
+2. **Rank Storage Devices (I/O-Tier Scoring):** Enumerate mounted local drives with media type (`NVMe SSD` > `SATA SSD` > `HDD`), bus speed, filesystem (`NTFS`, `APFS`, `ext4`/`btrfs`/`ZFS`), and free space. Select:
+   - First: Any non-system drive explicitly specified by the user (verified healthy & compatible).
+   - Otherwise: The **fastest secondary local SSD** with ample free space (preferring NVMe/SSD over HDD, and any healthy secondary local drive over the system drive).
+   - Fallback: Only propose the system drive (`C:` / `/`) if no secondary drive exists or a specific OS/app restriction breaks relocation — explain the exact technical reason and wait for user approval.
+3. **3-Layer State Audit:** Inspect the original application to map:
+   - **Layer 1 (Process & Locks):** Executable path, version file/bundle plist, single-instance lock, IPC sockets, helper daemons (e.g., `language_server`).
+   - **Layer 2 (Filesystem & High-Growth Paths):** Config/profile dirs, `Downloads`, `TEMP`/`TMP`, caches, logs, and AI agent knowledge dirs (memory vault, skills, rules, plugins, settings).
+   - **Layer 3 (OS Secret & Identity Vault):** Check Windows Credential Manager (`cmdkey /list` target names only), macOS Keychain, or Linux `org.freedesktop.secrets`. **Never rely on `--user-data-dir` alone if Layer 3 stores shared OS-keyring tokens.**
+
+### Phase 2 — "Shared Brain, Isolated Identity" Partition Design
+Load [methodology-and-frameworks.md](#ac-methodology-and-frameworks) and [ai-agent-apps-catalog.md](#ac-ai-agent-apps-catalog):
+- **Shared / Inherited Plane (Live Sync or Single Shared Folder):**
+  - **Persistent Memory Vault:** Use only the verified same-owner, approved scope through a trusted adapter or a separate approved project-only store. Do not expose raw mixed-scope ledgers, snapshots, locks or private account data.
+  - **Skills, Rules & Non-Secret Plugins:** Sync reviewed, approved non-secret manifests and files with a staged three-way comparison. Keep clone-only entries, record conflicts and never activate unapproved code.
+  - **Retroactive Global Settings:** Copy only explicitly approved ordinary UI preference keys. Keep permission presets, execution policies, sandbox flags, remote-control identity, schedules, account and plugin credentials unchanged.
+- **Strictly Isolated Plane (Per-Clone Private):**
+  - OS Credential Manager / Keychain / Secret Service vault, OAuth refresh tokens, plugin OAuth secrets, browser sign-in profiles/cookies, lockfiles, `installation_id`, conversations/local state, downloads, temp files, and caches.
+
+### Phase 3 — OS-Native Isolation & 4-Path Redirection
+Follow the loaded OS module to provision the clone cleanly:
+1. Create a supported isolation boundary: standard Windows/macOS users, app-supported independent profiles, or tested Linux private D-Bus/UID/namespace and XDG paths; ChromeOS supported Crostini or profile isolation. Use visibly administered accounts. Never conceal accounts or modify unsupported OS profile paths by default.
+2. **4-Path Redirection on Chosen Drive:** Place eligible app binaries, app data/profile, downloads, and temporary/cache directories on the chosen non-system SSD using supported settings. Preserve mandatory OS profile/runtime paths; explain the exception and obtain explicit system-drive approval before provisioning.
+3. Apply least-privilege ACLs to exact dedicated targets, preserving OS-managed ACLs and avoiding broad recursive resets. Use supported interactive authentication or explicitly approved OS-native credential storage limited to the launching owner. Do not store or expose raw credentials.
+4. Create a clean **Uninstall / Rollback** script alongside the launcher.
+
+### Phase 4 — Pull-Through Update Parity & Retroactive Inheritance Launcher
+Build a single-click launcher (Desktop / Start Menu / `.app` / `.desktop`) that executes three fast pre-launch stages before starting the clone:
+1. **Binary Update Sync:** Verify official upstream version, signature/digest and app packaging. Prefer native updater or shared supported binaries. If a copy is permitted, stage a new dedicated binary-only directory while idle, verify manifest and dependencies, perform a checked activation and keep a bounded rollback checkpoint. Never mirror or delete live data.
+2. **Retroactive Config, Rules, Skills & Plugins Sync:** Use reviewed manifests, safe per-key preference merging and checked writes. Preserve local additions, hold conflicts, never copy credentials, schedules, security or execution permissions. Verify idle status, prior hash, recovery and readback.
+3. **Isolated Launch:** Start the clone under its verified OS identity/keyring. Prompt for credentials when needed, preserve vendor security prompts and verify the actual UI/session.
+
+### Phase 5 — 6-Point Closed-Loop Verification Gate
+Never declare a clone complete without observed verification of all six checks:
+1. **Process & Identity Separation:** Confirm original and clone processes run simultaneously under distinct OS users/namespaces/PIDs.
+2. **Credential & Session Isolation:** Test two authorized accounts without exposing credentials; verify both remain signed in before and after a scoped sync. Results apply to the tested version and host only.
+3. **Storage Placement:** Check eligible redirected paths and measure unintended system-drive growth; verify approved required system paths remain intact.
+4. **Shared Memory, Skills, Rules, Plugins & Settings Parity:** Test allowed project-only read/write and denied unrelated scopes, unchanged approvals/credentials/schedules, approved sync and preservation of clone-only entries.
+5. **Downloads & Temp Redirection:** Confirm eligible paths resolve to the chosen SSD; verify any approved mandatory system-path exceptions.
+6. **Cold-Restart Persistence & Update-Check Dry Run:** Relaunch, verify expected account and legitimate prompts, compare versions, simulate manifest diff and rollback in a safe fixture.
+
+---
+
+## Cross-OS Quick Decision Matrix
+
+| OS | Best Credential Isolation | Storage & 4-Path Redirection | Update Parity Mechanism | Primary Gotcha |
+| :--- | :--- | :--- | :--- | :--- |
+| **Windows** | Standard OS user or vendor-supported independent profiles; verified credential isolation | Supported application data/download/cache settings on secondary NTFS SSD; preserve default Windows profiles | Official installer/updater or staged binary-only copy while idle | Store/MSIX profile relocation unsupported; use supported paths; approval for system-drive exceptions |
+| **macOS** | Standard OS user + Fast User Switching; vendor-supported profiles where proven isolated | Secondary APFS SSD for eligible data; preserve OS-managed home/keychain paths unless supported | Verified signed bundle or native updater | Custom HOME/Keychain alone does not prove isolation; do not alter signed bundle |
+| **Linux** | Private `dbus-run-session` + isolated keyring, or `bwrap`/dedicated UID + Wayland/X11 forward | Secondary NVMe/SSD mount (`lsblk ROTA=0`); `HOME`, `XDG_*`, `TMPDIR`, `user-dirs.dirs` | Shared read-only upstream binary/Flatpak or staged checked copy | Shared session `DBUS_SESSION_BUS_ADDRESS` leaks `org.freedesktop.secrets` |
+| **ChromeOS** | Crostini isolated `HOME`/`dbus-run-session`/`bwrap`; ARCVM Work Profile for Android | Crostini SSD storage or removable SSD (verify `exec`/symlink support first!) | Upstream `apt`/Flatpak binary shared read-only or pre-launch `rsync` | Removable FUSE mounts often set `noexec`/no symlinks — test before relocating binaries |
+| **BSD / POSIX** | Separate UID (`doas`/`su`) or Jail + private `dbus-run-session` | Secondary SSD/ZFS dataset (`zfs clone`) + `XDG_*` / `TMPDIR` | Read-only base binary or ZFS snapshot clone + pre-launch `rsync` | Missing `XDG_RUNTIME_DIR` permissions (`0700`) break IPC/Wayland |
+
+---
+
+## Automated QA, Unified Compilation & Portable Export
+
+Use a fresh export directory named app-cloner, a fresh optional ZIP path, and a fresh unified Markdown path. The helper refuses existing destinations; choose another output path and do not delete or overwrite user content. Run `scripts/validate-and-export.py` after any edit to verify all 7 QA gates, compile a single-file edition, or export a standalone portable `.zip`:
+
+```bash
+python3 scripts/validate-and-export.py --qa
+python3 scripts/validate-and-export.py --export /path/to/export/app-cloner --zip
+```
+
+
+<!-- Portable references -->
+
+The modular OS and methodology reference manuals follow inline. Use the packaged edition for the optional QA and export script. Machine-local host overlays stay local.
+
+<a id="ac-methodology-and-frameworks"></a>
+
+# App Cloning Methodologies, Frameworks & Security Principles
+
+Foundational systems-engineering principles, isolation models, storage optimization algorithms, and verification contracts that power `app-cloner` across every operating system.
+
+---
+
+## 1. The 3-Layer State Isolation Taxonomy
+
+Desktop applications — especially modern Electron, Chromium, and AI agent apps — store state across **three distinct OS layers**. Cloning fails whenever an approach isolates only Layer 1 or Layer 2 while leaving Layer 3 shared.
+
+| Layer | What Lives Here | Failure Mode If Unisolated | Required Isolation Mechanism |
+| :--- | :--- | :--- | :--- |
+| **Layer 1: Process, Locks & IPC** | Single-instance lockfiles, Chromium `SingletonLock`/`SingletonSocket`, named pipes, `language_server` / RPC daemon ports | Launching the clone focuses the original window or exits immediately | Distinct `userData` / `XDG_RUNTIME_DIR` + dynamic ephemeral ports + OS user/namespace isolation |
+| **Layer 2: Filesystem & High-Growth Paths** | App binaries, user config, `AppData`/`~/.config`, `Downloads`, `TEMP`/`TMP`, Chromium caches, conversation DBs | Cross-instance file corruption, SQLite lock errors, system drive (`C:` / `/`) exhaustion | Dedicated non-system SSD root containing profile, binaries, `Downloads`, `TEMP`, and caches |
+| **Layer 3: OS Secret & Identity Vault** | Windows Credential Manager + DPAPI, macOS Keychain, Linux `org.freedesktop.secrets` (D-Bus), browser OAuth cookie jar | **Cross-account forced logout**: signing into Account #2 overwrites Account #1's unified OAuth token (`gemini:antigravity-unified`, etc.) | Distinct OS user SID/UID, isolated Keychain, or private `dbus-run-session` + isolated keyring |
+
+**Golden Rule:** Never claim an app supports independent multi-account login via `--user-data-dir` alone until Layer 3 (OS credential vault) has been explicitly inspected and proven isolated.
+
+---
+
+## 2. The "Shared Brain, Isolated Identity" Partition Contract
+
+Cloned AI agent apps need two opposing properties simultaneously: **shared intelligence & behavior** (so each clone inherits only its approved knowledge scopes, skills, rules, plugins and UI preferences) alongside **independently verified account separation** (so Account #1 and Account #2 never collide or log each other out).
+
+```text
++-------------------------------------------------------------------+
+|                     SHARED KNOWLEDGE PLANE                        |
+|  (Approved shared project scope — verified owner)    |
+|  • Approved same-owner project store / adapter (scoped R/W)        |
+|  • Approved Rules & Skills (checked staged sync)        |
+|  • Approved Plugin Packages & Manifests (reviewed staged sync)    |
+|  • Allowlisted ordinary UI preferences only  |
+|  • Verified vendor binaries (supported updater / staged sync)  |
++-------------------------------------------------------------------+
+                 ||  STRICT BOUNDARY (NEVER CROSS)  ||
++-------------------------------------------------------------------+
+|                    ISOLATED IDENTITY PLANE                        |
+|  (Strictly Private Per Clone — Zero Cross-Clone Read/Write)       |
+|  • OS Credential Vault / DPAPI / Keychain / Secret Service        |
+|  • OAuth Tokens, Plugin Account Secrets & Browser Cookie Profiles |
+|  • Lockfiles, installation_id, Unique Hostnames & Sync Cursors    |
+|  • Scheduled Background Sidecars (prevent N× duplicate cron runs) |
+|  • Local Conversations, Caches, Downloads & TEMP/TMP Scratch      |
++-------------------------------------------------------------------+
+```
+
+### Surgical Settings-Merge Principles
+1. Copy only reviewed non-secret leaf preferences using the safe pure helper described in ai-agent-apps-catalog.md. Scope and screen every field. Preserve all destination-specific credentials, permission/security settings, schedules, plugin credentials/registries and remote controls. Never copy a whole settings section merely because it is named non-account.
+2. Compare current source and target hashes and require idle status. Use a bounded private checkpoint, write atomically where supported, verify readback. Keep destination-only files; hold conflicts. Follow the Persistent Memory 180-day recovery and erasure policy for controlled backups.
+3. Share the same-owner approved project scope by a trusted adapter or physically separate scoped store. Never grant raw mixed-vault ACLs or transfer private vendor-side memory between accounts.
+
+## 3. Storage I/O-Tier Scoring & System-Drive Protection Framework
+
+To keep the OS system drive (`C:` on Windows, `/` on POSIX) fast and unclogged while maximizing clone startup and cache responsiveness, score all candidate storage targets deterministically in **Phase 1**:
+
+### Tier Priority Ladder
+1. **Tier 0 (Explicit User Override):** Any local non-system drive explicitly requested by the user (verified healthy, writable, and filesystem-compatible).
+2. **Tier 1 (Optimal Default — Secondary Local NVMe SSD):** Non-system local drive on NVMe/PCIe bus (`ROTA=0`, `BusType=NVMe`) with adequate free space (recommended ≥ 5 GB + 3× app binary size).
+3. **Tier 2 (Fast Default — Secondary Local SATA/USB4 SSD):** Non-system local solid-state drive (`MediaType=SSD` / `ROTA=0`) with full ACL & symlink/hardlink support (`NTFS`, `APFS`, `ext4`, `btrfs`, `XFS`, `ZFS`).
+4. **Tier 3 (Capacity Fallback — Secondary Local HDD):** Non-system mechanical drive (`MediaType=HDD` / `ROTA=1`) — used only when no secondary SSD is available; disclose expected slower cold-launch/cache I/O compared to SSD.
+5. **Tier 4 (Last Resort — System Drive `C:` / rootfs):** **Blocked by default.** Use **only** when:
+   - No viable secondary local drive exists, **or**
+   - Relocating a specific directory/executable onto the secondary drive triggers a verified OS/app failure (e.g., `noexec` FUSE mount, missing ACL/symlink support on exFAT/FAT32, or hardcoded OS security restriction).
+   - **Mandatory Gate:** Always explain the exact technical reason and obtain explicit user approval before writing clone binaries, profiles, downloads, or temp files to the system drive.
+
+### The 4-Path Redirection Contract
+Every clone must redirect **all four** storage-growth vectors onto the chosen non-system drive whenever technically supported:
+1. **Application Binaries (`App/`):** Standalone mirrored copy (or zero-copy CoW clone / read-only bind) on the target drive.
+2. **User Profile & App Data (`Profile/`, `AppData/`, `~/.config/`, `~/.local/share/`):** App-supported isolated data on the target drive; preserve mandatory OS profile paths and require approved system-drive exceptions. Windows Store apps do not support relocated OS profiles.
+3. **Download Location (`Downloads/`, `XDG_DOWNLOAD_DIR`):** Explicitly configured so files downloaded inside the cloned app or its isolated OAuth browser never accumulate on the system drive.
+4. **Temporary & Cache Data (`TEMP`/`TMP`, `TMPDIR`, `XDG_CACHE_HOME`, Electron `Cache`/`GPUCache`):** Explicitly routed to the target drive so temp extractions, installers, and browser caches stay off the system drive.
+
+*Filesystem Compatibility Check:* Before placing profiles or binaries on a secondary drive, verify the filesystem supports POSIX permissions/symlinks (Linux/macOS) or NTFS ACLs (Windows). Reject `FAT32`/`exFAT` for OS profiles and executable sandboxes (they lack ACLs and symlinks), explaining why to the user.
+
+---
+
+## 4. Pull-Through Idempotent Update-Parity Model
+
+Aim for verified compatible update parity without updater conflicts:
+
+1. **Single Authoritative Updater:** The original installation remains the sole upstream updater. Prefer a supported native updater. For vendor-supported portable copies, a dedicated updater may own a read-only binary directory; preserve required app updater behavior.
+2. **Pre-Launch Version/Digest Gate:** Every clone shortcut runs a proportional wrapper that compares the original app's version marker (`version` file, `Info.plist` `CFBundleVersion`, package version, or binary SHA-256) against the clone's copy.
+3. **Idle-Only Staged Update:** When versions differ:
+   - Check if any process is actively running from the clone's `App/` path.
+   - If running: log a warning and skip binary overwrite until the clone closes (avoiding half-updated DLLs/shared objects).
+   - If idle: verify provenance and stage a binary-only copy (e.g., robocopy or rsync without delete into a fresh directory, or APFS CoW where supported), compare manifest, then activate by a supported mechanism with rollback. Copy operations alone are not atomic.
+4. **Minimize Impact on Clone State:** Separate binaries and profile paths; reverify login and workspace compatibility after every update.
+
+---
+
+## 5. Defense-in-Depth & Least-Privilege Security Model
+
+- Use documented, visible standard accounts and supported app profiles. Do not hide administrative changes, bypass controls or use service restriction evasion.
+- Separate credentials, accounts, sessions and permissions. Do not store plaintext or pass passwords as command arguments. Use supported login, OS-controlled credential storage only if explicitly approved, and preserve prompts.
+- Configure least-privilege access only to dedicated paths. Verify real access for each identity, including negative tests for unrelated scopes. Avoid broad ACL resets or exposing a raw mixed-scope memory vault.
+- Prepare a rollback plan and retain private checkpoints for at most 180 days, with authorized cleanup and deletion priority. Before removing a clone, verify target identity, preview affected paths, preserve approved artifacts and unrelated state, obtain approval for removals and verify. Never remove shared records automatically.
+
+## 6. The 6-Point Closed-Loop Clone Integrity Verification Gate
+
+Adapted from USE/RED systems verification and TDD verification-before-completion — **never claim a clone is ready until all 6 checks pass with observed output**:
+
+| Gate | What Is Verified | Pass Criterion |
+| :--- | :--- | :--- |
+| **G1: Live Process Isolation** | OS process table while Original + Clone run simultaneously | Observed supported account, profile or namespace separation and distinct relevant instance locks; shared read-only executable permitted |
+| **G2: Credential & Session Independence** | Layer 3 vault & sign-in persistence | Signing into Account #2 leaves Account #1 signed in; running retroactive settings sync leaves Account #2 signed in |
+| **G3: Zero System-Drive Spill** | Check system drive (`C:\Users`, `/home`, `/tmp`) after launch | Eligible paths use approved SSD; documented necessary system paths match user-approved exception; no unintended growth |
+| **G4: Shared Knowledge Inheritance** | Memory vault R/W + rules/skills/plugins/settings diff | Approved scope access and denied unrelated scopes; reviewed change propagates without overwriting clone-local assets on launch |
+| **G5: 4-Path Redirection** | Active runtime env (`USERPROFILE`/`HOME`, `Downloads`, `TEMP`/`TMP`/`TMPDIR`, caches) | All eligible paths resolve to approved SSD; verify approved system-path exceptions |
+| **G6: Cold-Restart & Update Check** | Close clone cleanly, inspect logs, relaunch via desktop shortcut | Expected authentication prompts, no unresolved fatal log errors, intact login session, version parity confirmed |
+
+
+<a id="ac-windows"></a>
+
+# Windows App Cloning Playbook (Windows 10 / 11 / Enterprise LTSC)
+
+Windows procedure using supported standard OS users, app-specific storage, Windows credential isolation and verified binary syncing — zero third-party kernel drivers required.
+
+---
+
+## 1. Phase 1 — Windows Storage I/O-Tier Audit
+
+Run this read-only audit first to select the fastest non-`C:` NTFS SSD (never guess drive letters):
+
+```powershell
+# Rank physical disks by MediaType (SSD > HDD) and BusType (NVMe > SATA > USB)
+Get-PhysicalDisk | Select-Object DeviceId, FriendlyName, MediaType, BusType,
+    @{N='SizeGB';E={[math]::Round($_.Size/1GB,1)}} | Format-Table -AutoSize
+
+# Map partitions to drive letters, filesystem, and free space
+Get-Partition | Where-Object DriveLetter | ForEach-Object {
+    $vol = Get-Volume -DriveLetter $_.DriveLetter -ErrorAction SilentlyContinue
+    [PSCustomObject]@{
+        Drive      = "$($_.DriveLetter):"
+        DiskNumber = $_.DiskNumber
+        FileSystem = $vol.FileSystem
+        Label      = $vol.FileSystemLabel
+        FreeGB     = [math]::Round($vol.SizeRemaining/1GB, 2)
+    }
+} | Sort-Object Drive | Format-Table -AutoSize
+```
+
+**Selection Rule:**
+- Pick a compatible user-specified non-system drive first (if NTFS with adequate space), else the fastest non-`C:` **NTFS SSD** (`NVMe` > `SATA SSD` > `HDD`).
+- Reject `FAT32`/`exFAT` for Windows user profiles (NTFS ACLs are mandatory for `NTUSER.DAT`, `AppData\Local\Microsoft\Credentials`, and DPAPI `Protect`).
+- Verify `Secondary Logon` (`seclogon`) service exists: `Get-Service seclogon`.
+- Review Windows Credential Manager locally for relevant target labels only if authorized. Do not collect or transmit identifying labels or secret values.
+
+---
+
+## 2. Supported Windows storage and identity design
+
+Windows Credential Manager and DPAPI can be scoped to an OS account. A distinct app user-data directory alone does not establish separate credentials. Prefer native independent profiles if the vendor supports them; otherwise create an ordinary, visible standard Windows account through supported Windows Settings or organization-approved administration. Verify sign-in, account policy and NTFS security. Do not create hidden accounts by default or change password lifetime policy.
+
+Microsoft documents that moving Users or an individual profile can leave Store apps unsupported. Keep default Windows user profile and ProgramData paths, including for Store/MSIX targets. Do not perform ProfileImagePath or ProfilesDirectory registry relocation as a default. If an existing manually moved profile is broken, use supported recovery guidance, an authorized backup and a spare test environment. Avoid editing registry hives or deleting duplicate folders without backup and scope verification.
+
+Use secondary NTFS storage for vendor-supported install locations, app data, downloads and scratch/cache paths where allowed. If a required path must remain on the system drive or no compatible SSD exists, explain the concrete restriction and await the user's explicit fallback approval. Preserve OS-managed profile and credential paths; do not junction or move them wholesale.
+
+## 3. Provisioning blueprint
+
+1. Ask Permission Asker to confirm target app/version, authorized account, approved storage, exact eligible paths, supported updater, access changes and rollback. Inspect the actual host first.
+2. Use Settings > Accounts or approved administrative account creation. Keep authentication interactive unless a legitimate OS-supported secure-launch mechanism has been separately approved. Do not change Secondary Logon startup policy without a demonstrated requirement and approval.
+3. Verify NTFS and available space. Create dedicated clone directories with appropriate inherited OS ACLs. Grant only the cloned standard user the access actually required; app binaries may be read-and-execute if the vendor permits. Review all actual effective ACLs, including hidden child folders, and preserve known OS-managed ACLs. Do not broadly reset permissions.
+4. Use a trusted approved memory adapter or physically separate project-only store; do not grant a clone Modify on the full shared memory vault. Keep passwords, DPAPI/master keys, user profile, auth state and other accounts' files private.
+5. Create a distinct named shortcut using the actual desktop location from `[Environment]::GetFolderPath('Desktop')`. Use a verified signed/approved launcher under the host's existing execution policy. Never force execution-policy bypass. Verify launch target and privileges.
+6. Capture a private baseline and approved rollback plan. Keep controlled recovery backups for no more than 180 days and purge earlier on authorized erasure.
+
+## 4. Native launch and credential verification
+
+For a supported Win32 application, `CreateProcessWithLogonW` can load a specified user's profile with LOGON_WITH_PROFILE. A null environment lets Windows construct an environment from that user's profile; actual desktop access and application behavior depend on Windows session and supported app packaging. The API requires credentials, which must be handled by an authorized trusted launcher with no plaintext storage, command-line secrets or logging. Verify success/error, close process handles and use vendor-supported startup where possible. Do not assume this works for Store/MSIX apps.
+
+DPAPI-protected PowerShell credential export may be readable only by the same Windows user on the same machine in supported contexts; prefer interactive authentication or organization-approved credential storage. Do not use saved credentials to bypass authorization prompts. Never place credential material in a shared directory, source repo, skill or recovery backup. Confirm each login in a benign authorized test and report any limitation.
+
+## 5. Pre-launch sync and update parity
+
+Prefer official updater and supported installation. When an authorized Win32 portable copy is appropriate, check upstream version and trusted signature/hash. Verify app and helper processes are idle with real process/session evidence, not just an unlocked single file. Stage binary-only copy into a fresh private directory (robocopy without destructive mirroring), inspect exact manifest, verify integrity, and activate with a supported atomic replacement or checked rollback. Capture a private checkpoint. Preserve the clone's unique rules and plugins, hold conflicts, merge only approved preference leaf keys and never overwrite account state, security/approval settings or scheduled jobs.
+
+## 6. Repair and rollback
+
+If an existing customized path is broken, stop affected actions, verify actual version, default supported paths, exact backup and whether the app is running. Preserve known-good and clone-local files. Use Microsoft/vendor-supported recovery or reinstall the supported app into a verified standard profile, restoring only authorized data after preview. Do not move or delete entire profiles or change registry values blindly. Verify both sessions, version, eligible storage, independent scopes, permissions and rollback after recovery.
+
+Primary references: [Microsoft profile relocation limitations](https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/apps-not-start-without-user-profile-programdata), [CreateProcessWithLogonW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithlogonw), [PowerShell execution policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies).
+
+
+<a id="ac-macos"></a>
+
+# macOS App Cloning Playbook (Apple Silicon & Intel)
+
+Modular isolation, APFS zero-copy cloning, Keychain/user separation, and storage redirection playbook for macOS.
+
+---
+
+## 1. Phase 1 — macOS Storage I/O-Tier Audit
+
+Enumerate local APFS volumes and physical NVMe/SSD drives before choosing a clone root:
+
+```bash
+diskutil list physical
+system_profiler SPNVMeDataType SPStorageDataType | grep -E "Volume Name|Mount Point|Free|Capacity|Medium Type|Protocol|File System"
+```
+
+**Selection Rule:**
+- If a fast secondary/external **APFS NVMe/Thunderbolt/USB4 SSD** volume is mounted (e.g., `/Volumes/FastSSD`) or explicitly specified by the user, place the clone root there (`/Volumes/<FastSSD>/AppClones/<CloneName>`).
+- Verify the target volume is formatted **APFS** (supports copy-on-write `cp -c`, POSIX permissions, and symlinks — reject `exFAT`/`MS-DOS` for profiles/apps).
+- If only the internal Apple Silicon NVMe SSD exists (no secondary drive mounted), explain that no secondary local drive is attached and confirm placing the clone under a clean dedicated directory/volume on the internal SSD (or a separate APFS volume in the same container).
+
+---
+
+## 2. Two-Tier macOS Isolation Architecture
+
+Check Layer 3 (macOS Keychain) first (`inspect approved app keychain references through Keychain Access` — target labels only, never dump secrets!).
+
+### Tier A — Standard Profile Isolation (Apps NOT Colliding on Login Keychain)
+For Electron/Chromium/native apps that store session tokens strictly inside `--user-data-dir` or `$HOME`:
+- Create a thin launcher `.app` bundle (`/Volumes/<SSD>/AppClones/<CloneName>/<CloneName>.app`) with its own `Info.plist` (`CFBundleIdentifier = com.local.clone.<slug>`, `LSMultipleInstancesProhibited = false`) and a shell entrypoint that sets:
+  ```bash
+  export HOME="$CLONE_ROOT/Home"
+  export TMPDIR="$CLONE_ROOT/Temp/"
+  export XDG_CONFIG_HOME="$CLONE_ROOT/Home/.config"
+  export XDG_DATA_HOME="$CLONE_ROOT/Home/.local/share"
+  export XDG_CACHE_HOME="$CLONE_ROOT/Cache"
+  mkdir -p "$HOME/Downloads" "$TMPDIR" "$XDG_CACHE_HOME"
+  ```
+- Only if the vendor supports independent profiles, launch the verified approved app binary with `--user-data-dir="$CLONE_ROOT/UserData"`.
+
+### Tier B — Full Keychain & Identity Isolation (AI Agent Apps & Unified OAuth Tokens)
+Apps like **Antigravity, ChatGPT Desktop, Claude Desktop, Cursor, and Electron OAuth apps** store login sessions in macOS **Keychain Services** (`SecItemAdd`/`SecItemCopyMatching`). Instances under one user may share the default keychain and collide; actual behavior must be verified.
+
+**Two isolation paths on macOS:**
+1. Use a standard named user through System Settings > Users & Groups and Fast User Switching, with independently verified account and Keychain. Keep password entry interactive and do not hide accounts. Prefer OS-managed home/keychain paths, supported app storage on secondary APFS SSD, and ask before necessary system-volume placement. Verify data-only sharing through an explicitly scoped memory adapter or dedicated project store.
+2. Vendor-supported simultaneous profiles or a separate dedicated Keychain may help same-desktop use. Changing HOME or default-keychain output alone does not establish actual app identity isolation; applications may use system services tied to the Aqua session or shared keychain access. Do not change the primary user's default Keychain or pass passwords on command lines. Validate app-supported isolation and independent sign-ins using benign accounts; use Fast User Switching if unproven. Do not force same-desktop launch or bypass OS security.
+
+Primary references: [Apple users and groups](https://support.apple.com/en-ph/guide/mac-help/mh15191/mac), [Apple Fast User Switching](https://support.apple.com/en-ph/guide/mac-help/mchlp2439/mac).
+
+---
+
+## 3. Update Parity Without Breaking Apple Code Signatures
+
+> **CRITICAL macOS RULE:** Never modify files inside a signed `/Applications/<App>.app` bundle — doing so invalidates the Apple notarization / Hardened Runtime signature and breaks Keychain access entitlements!
+
+Prefer an official signed bundle and native update. If the vendor supports a standalone copied bundle, first verify actual idle status (including helpers), signatures and version. APFS copy-on-write can reduce initial storage usage on the same volume. Stage into a fresh dedicated directory with `cp -cR` where supported; do not modify or delete an active bundle. Verify staged signature (e.g., `codesign --verify --deep --strict`), provenance, dependencies, and version before checked activation. Keep a bounded private recovery checkpoint and verify both logins after update. Cross-volume copy may need a full copy; no zero-space or signature guarantee.
+
+---
+
+## 4. 4-Path Redirection on macOS
+
+Inside the clone launcher before exec:
+- **Binaries:** `$CLONE_ROOT/App/<App>.app`
+- **Profile & App Support:** supported app-specific data directory on the target SSD; custom HOME alone does not guarantee relocation of OS-managed paths or keychain.
+- **Downloads:** `$CLONE_ROOT/Home/Downloads` (plus `--download-dir` / app download preference where supported)
+- **Temp & Caches:** `TMPDIR="$CLONE_ROOT/Temp/"`, `XDG_CACHE_HOME="$CLONE_ROOT/Cache"`
+
+
+<a id="ac-linux"></a>
+
+# Linux App Cloning Playbook (Desktop & Workstation Distros)
+
+Modular Linux isolation playbook using SSD I/O-tier detection, XDG/Temp/Downloads redirection, private D-Bus Secret Service isolation (`dbus-run-session` + `bwrap` / `firejail` / dedicated UID), and automatic upstream binary parity.
+
+---
+
+## 1. Phase 1 — Linux Storage I/O-Tier Audit
+
+Rank local storage devices (`ROTA=0` SSD over `ROTA=1` HDD; `nvme` over `sata`/`usb`) and check mount options (`noexec`, filesystem type, free space):
+
+```bash
+lsblk -d -o NAME,ROTA,TRAN,SIZE,MODEL
+findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS,AVAIL -t ext4,btrfs,xfs,zfs,f2fs
+```
+
+**Selection Rule:**
+- Pick a compatible user-specified non-system mount first, else the fastest mounted non-root **SSD** (`ROTA=0`, `TRAN=nvme` > `sata`, filesystem `ext4`/`btrfs`/`xfs`/`zfs` WITHOUT `noexec` or `nosuid` blocking binaries).
+- If only `/` exists (single partition/disk), explain why no secondary drive is available and ask before placing clone storage under `/home/<user>/AppClones/<CloneName>` or `/var/lib/app-clones/`.
+
+---
+
+## 2. 3-Layer Isolation on Linux (Why `HOME` Alone Isn't Enough)
+
+On Linux desktops (GNOME, KDE Plasma, Hyprland, Sway), apps like Antigravity, VS Code, Cursor, Chrome, and Electron OAuth clients store login tokens in the D-Bus **Secret Service API** (`org.freedesktop.secrets` via `gnome-keyring-daemon` or `kwalletd`), addressed by `DBUS_SESSION_BUS_ADDRESS`.
+- If you only override `HOME` and `--user-data-dir`, both instances still connect to the **same `DBUS_SESSION_BUS_ADDRESS`** and may share or overwrite account state. Verify behavior.
+
+### Preferred Architecture: Private `dbus-run-session` + Isolated `HOME`/`XDG_*` + `bwrap` (requires host support and actual verification)
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+CLONE_ROOT="/mnt/fastssd/AppClones/<CloneName>"
+export HOME="$CLONE_ROOT/Home"
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_CACHE_HOME="$CLONE_ROOT/Cache"
+export XDG_STATE_HOME="$HOME/.local/state"
+export TMPDIR="$CLONE_ROOT/Temp"
+export TEMP="$TMPDIR"
+export TMP="$TMPDIR"
+export XDG_RUNTIME_DIR="$CLONE_ROOT/Runtime"
+
+mkdir -p "$HOME/Downloads" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME" \
+         "$XDG_STATE_HOME" "$TMPDIR" "$XDG_RUNTIME_DIR"
+chmod 0700 "$XDG_RUNTIME_DIR"
+
+# Redirect XDG Downloads explicitly onto the chosen fast SSD
+cat > "$XDG_CONFIG_HOME/user-dirs.dirs" <<EOF
+XDG_DOWNLOAD_DIR="$HOME/Downloads"
+XDG_DOCUMENTS_DIR="$HOME/Documents"
+EOF
+
+# Run pre-launch binary + rules/skills/plugins/settings inheritance sync here
+# ...
+
+# Illustrative approved launcher: first verify private runtime/keyring and approved binary and profile paths.
+# A private D-Bus bus alone is not a full security boundary.
+exec dbus-run-session -- bash -c '
+  gnome-keyring-daemon --start --components=secrets --daemonize >/dev/null
+  exec "$1" --user-data-dir="$2" --class="$3"
+' _ "$CLONE_APP_BIN" "$XDG_CONFIG_HOME/<AppName>" "<CloneName>"
+```
+
+### Hardened Variant (Strict Cross-Clone UID / Mount Namespace Firewall)
+When stronger OS-enforced isolation is desired (preventing Clone V2 from reading Clone V3 or primary `$HOME` files):
+- **Option 1 (bubblewrap / bwrap):** Use a documented, tested sandbox profile with read-only system components, isolated runtime/home and only approved project directories. Preserve managed security policy; review display/socket access and do not claim X11 or shared display access gives strict isolation.
+- **Option 2 (Dedicated standard local UID):** Use supported user administration and a private home directory with least-privilege permissions. Use a scoped adapter or separate approved project store for shared data, never grant raw mixed-vault ACLs. Prefer separate graphical sessions; validate display access without weakening X11/Wayland controls.
+
+---
+
+## 3. Update Parity on Linux
+
+Linux makes update parity clean and near-zero-cost:
+- **System Package / Flatpak Apps (`/usr/bin/...`, `/opt/...`):** Because upstream binaries are already root-owned read-only, clones executing the upstream binary directly (inside their isolated `HOME` + `dbus-run-session` + `bwrap` sandbox) **may inherit supported `apt`/`dnf`/`pacman`/`flatpak` update immediately** with zero duplication!
+- **User-Local Self-Updating Apps (AppImage / `~/.local/opt/<App>`):** Use a pre-launch version check + `staged rsync into a fresh binary-only directory without delete` (or Btrfs/XFS reflink `cp -a --reflink=auto`) into `$CLONE_ROOT/App` when the clone is idle, keeping `$CLONE_ROOT/App` read-only (`chmod -R a-w`) to the clone process.
+
+---
+
+## 4. Clean Desktop Integration (`.desktop` Launcher)
+
+Create `~/.local/share/applications/<clone-slug>.desktop` with a distinct `Name` and `StartupWMClass` so the clone gets its own taskbar/dock icon separate from the original app:
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=<App Name> Clone
+Comment=Isolated Clone on Fast SSD with Shared Memory & Auto-Update Parity
+Exec=/mnt/fastssd/AppClones/<CloneName>/Scripts/launch.sh
+Icon=/mnt/fastssd/AppClones/<CloneName>/App/icon.png
+Terminal=false
+StartupWMClass=<CloneName>
+Categories=Development;
+```
+
+
+<a id="ac-chromeos-and-other"></a>
+
+# ChromeOS & BSD / Other POSIX App Cloning Playbook
+
+Modular isolation, storage-redirection, and update-parity procedures for **ChromeOS (Crostini Linux, Web/PWA, ARCVM Android)** and **FreeBSD / OpenBSD / Other POSIX** systems.
+
+---
+
+## 1. ChromeOS Playbook
+
+ChromeOS spans three distinct app runtimes; detect which runtime hosts the target app before choosing the isolation strategy:
+
+### Runtime A — Crostini Linux Desktop Apps (Antigravity, VS Code, Cursor, Electron, CLI Agents)
+1. **Storage Audit & `noexec` Gate (Critical on ChromeOS!):**
+   ```bash
+   df -h
+   mount | grep -E "chromeos|removable|crostini"
+   ```
+   - **Check removable SSD / SD storage first** (`/mnt/chromeos/removable/<FastSSD>`): On ChromeOS, `/mnt/chromeos/removable/*` is exposed via `9p`/FUSE and frequently mounts **`noexec`** and **without POSIX symlink/chmod support**!
+   - **Actionable Rule:** Inspect mount flags first. After approval, test executable and symlink capability only inside a new disposable directory, then clean up the test files.
+     - If executable + symlinks work: place the full clone root on the removable fast SSD.
+     - If `noexec` or no-symlink FUSE blocks binaries/profiles: **route large data, Downloads, Workspaces, and authorized project-only data onto the removable SSD if it satisfies private-storage controls** while keeping the tiny executable launcher/runtime sockets inside Crostini's NVMe/SSD container — and **explain this exact ChromeOS FUSE constraint to the user before placing runtime files on Crostini's primary container storage!**
+2. **Isolation & Update Parity:**
+   - Use the supported Linux `HOME` + `XDG_*` + `TMPDIR` + `XDG_DOWNLOAD_DIR` + private `dbus-run-session` pattern from [linux.md](#ac-linux).
+   - Shared `apt`/Flatpak binaries in `/usr` or `/opt` stay automatically updated for every clone.
+   - Register a distinct `~/.local/share/applications/<clone>.desktop` file (ChromeOS Launcher automatically surfaces Crostini `.desktop` entries!).
+
+### Runtime B — Android Apps Inside ChromeOS (ARCVM)
+- Native ChromeOS ARCVM enforces Android UID isolation. Use a supported and policy-permitted Android work profile only where available (or open-source work-profile managers such as Shelter / Insular where supported by device policy) to run a second completely isolated login instance.
+- Use supported Play Store updates and verify each profile. Do not bypass device management or sideload untrusted APKs.
+- *Limitation:* Android sandbox boundaries prevent arbitrary cross-profile hidden memory-folder mounting unless both profiles access a user-granted shared storage folder (`/mnt/chromeos/MyFiles/...`). Disclose this cleanly.
+
+### Runtime C — Web Apps / PWAs (ChatGPT Web, Claude Web, Gemini Web)
+- Use ChromeOS secondary **Chrome Browser Profiles** (or dedicated `--user-data-dir` Linux Chrome instances inside Crostini) with separate Google/SaaS sign-in sessions and isolated download directories configured per profile.
+
+---
+
+## 2. FreeBSD / OpenBSD / Other POSIX Playbook
+
+### Storage Discovery & ZFS Zero-Copy Advantage
+```sh
+# FreeBSD
+geom disk list | grep -E "Name:|Mediasize:|rotationrate:|descr:"
+zpool list; zfs list
+
+# OpenBSD
+sysctl hw.disknames; df -h
+```
+- **ZFS Superpower (FreeBSD / OpenZFS):** If a secondary SSD ZFS pool exists (e.g., `fastpool`), create an isolated dataset per clone (`zfs create fastpool/clones/<CloneName>`) with native quotas, native snapshots for approved recovery. Verify snapshot scope, retention and rollback impact; never perform destructive rollback without preview, approval and preservation of unrelated data.
+- Place `Home/`, `Downloads/`, `Temp/`, `Cache/`, and `App/` directly inside the clone dataset on the secondary SSD pool.
+
+### Credential & Process Isolation
+- Create a dedicated non-login UID (`pw useradd` on FreeBSD / `useradd` on OpenBSD) with home directory on the secondary SSD dataset and `chmod 0700`.
+- Use supported standard account/session launch with appropriately restricted privileges. Do not grant sudo/doas to writable launcher scripts or disable authentication.
+- Use an owner-bound scope-checking adapter or separate approved project-only store. Grant only verified access to that store, never a mixed-scope vault.
+- Keep upstream binaries read-only from `pkg`/`ports` (automatic update parity on `pkg upgrade`) or pre-launch `staged rsync into a fresh directory without delete` for user-space binaries.
+
+
+<a id="ac-ai-agent-apps-catalog"></a>
+
+# AI Agent & Desktop Apps — Inheritance vs. Isolation Catalog
+
+Illustrative file-level audit hints for what may be authorized to inherit/share (Persistent Memory, Skills, Rules, Plugins, Global Settings, Binaries) vs. what must remain strictly isolated (Login Credentials, OAuth Sessions, Locks, Caches, Downloads, Temp) for major AI agent apps and generic desktop apps.
+
+---
+
+## 1. Universal Inheritance vs. Isolation Contract
+
+Before syncing ANY file from Original → Clone, classify it into one of three buckets:
+
+| Bucket | Action on Every Launch | Examples |
+| :--- | :--- | :--- |
+| **A. Approved project-only data** | Verified same-owner scope through a trusted adapter or separate project-only store | Shared local project scope only; private account, organization, history and credential state remain isolated |
+| **B. Approved inheritance** | Staged reviewed manifest or exact safe leaf preference merge while idle | Approved non-secret rules, skills, plugin packages and UI preferences; preserve all local entries and hold conflicts |
+| **C. Strictly Isolated (NEVER Sync/Overwrite)** | Private per-clone; **never** touched by sync scripts | OS Credential Manager / Keychain / Secret Service tokens, DPAPI `Protect/`, browser cookies, `Local State`, `Network/`, `plugin-secrets.json`, `credential-user-scope`, `remote_plugin_sync_state.json`, `installation_id`, lockfiles, scheduled cron `sidecars`, `remoteControlHostname`, Downloads, `TEMP`/`TMP` |
+
+---
+
+## 2. Per-App Inheritance & Isolation Maps
+
+These are supplied discovery hints, not verified current vendor filesystem contracts. Inspect the installed release and consult current vendor documentation before acting; never enumerate or print secret values.
+
+### A. Google Antigravity (Desktop App / Hub)
+- **Layer 3 Credential Store (MUST ISOLATE):**
+  - Windows Credential Manager: `gemini:antigravity-unified` and `antigravity.plugins:*`
+  - macOS Keychain / Linux `org.freedesktop.secrets`: equivalent unified session & plugin OAuth entries
+  - Profile auth/session files: `AppData\Roaming\Antigravity\credential-user-scope`, `plugin-secrets.json`, `Local State`, `Network\`, `.gemini\antigravity-unified-session`, `.gemini\antigravity\installation_id`, `.gemini\config\remote_plugin_sync_state.json`
+- **Eligible Knowledge & Behavior (approved only):**
+  - **Persistent Memory Vault:** Share only an explicitly authorized project scope through an owner-bound adapter; no broad raw-vault ACLs.
+  - **Rules & Skills:** Compare reviewed `~/.gemini/config/rules/` and `~/.gemini/config/skills/` manifests and sync approved changes only; preserve local additions.
+  - **Plugins:** Review package manifests and integrity, install approved non-secret packages via supported mechanism. Do not copy an entire plugin registry, credentials or activation state.
+  - **Global Settings (Retroactive):** Review exact UI preference leaf keys only; permissionPreset, autoExecutionPolicy, browser controls, sandbox, remote controls and schedules stay clone-local and unchanged.
+  - **MCP Definitions:** Review and explicitly approve each non-secret server definition in `mcp_config.json` (never copy inline API keys; configure approved credentials separately in the target account through a supported secret store).
+- **Binary Update Parity:** Compare `<MainApp>/version` vs. `<CloneApp>/version` and use the supported updater or verified staged copy while idle.
+
+### B. Claude Desktop
+- **Layer 3 Credential Store (MUST ISOLATE):**
+  - OS Credential Manager / Keychain / Secret Service session cookies + Electron `userData` (`%APPDATA%\Claude` / `~/Library/Application Support/Claude` / `~/.config/Claude`) including `Network/Cookies`, `Local Storage`, `IndexedDB`.
+- **Eligible Knowledge & Behavior (approved only):**
+  - **MCP Servers, Local Skills & Shared Memory MCP:** Review and explicitly approve each non-secret server definition in `claude_desktop_config.json` before installing it (pointing local filesystem/memory MCP servers at the approved scoped Persistent Memory folder!) and share local Claude skills/extensions directories where present.
+  - **Global UI/App Preferences:** Merge only explicitly allowlisted ordinary UI leaf keys while leaving `cookies`, `session`, and `Cache` strictly isolated.
+- **Cloud-Memory Honesty Clause:** Claude's remote account-level cloud memory/projects live on Anthropic's servers per signed-in account and cannot be merged locally; any approved same-owner project continuity requires a verified scoped local adapter; private remote data stays separate.
+
+### C. ChatGPT Desktop / OpenAI Codex Desktop
+- **Layer 3 Credential Store (MUST ISOLATE):**
+  - Windows Credential Manager / macOS Keychain / Linux keyring OAuth tokens, MSIX/Electron `Local State`, `Network/Cookies`, `Session Storage`, and `~/.codex/auth.json`.
+- **Eligible Knowledge & Behavior (approved only):**
+  - **Shared Skills, Rules & Instructions:** Review approved `~/.codex/skills/`, `~/.agents/skills/`, and UI preference changes; preserve approval mode, sandbox and MCP server definitions, exclude auth.json and account tokens.
+  - **Persistent Memory Vault:** Use verified same-owner scoped project access only; keep private ledgers and remote account memory separate.
+- **Cloud-Memory Honesty Clause:** OpenAI's server-side ChatGPT Memory is bound to each remote OpenAI account; only authorized same-owner project context and reviewed skills may be shared through a scoped adapter.
+
+### D. Cursor / VS Code / Windsurf (Electron AI IDEs)
+- **Layer 3 Credential Store (MUST ISOLATE):**
+  - OS Keyring / `safeStorage` DPAPI keys + `state.vscdb` auth tokens + `--user-data-dir` (`Cookies`, `Local State`, `CachedData`).
+- **Eligible Knowledge & Behavior (approved only):**
+  - **Extensions / Plugins:** Install approved extensions from verified sources or stage a reviewed non-secret manifest, only where supported.
+  - **Global Settings, Keybindings, Snippets & Rules:** Review exact preference leaf keys in User/settings.json; review executable keybindings, snippets and rules individually before syncing. Preserve local differences and credentials. Shared memory requires same-owner scope-bound adapter.
+- **Downloads & Temp:** Route `TEMP`/`TMP`, extension caches, and workspace storage onto the chosen non-system SSD.
+
+### E. Gemini CLI / Perplexity Desktop / Generic Electron & Native Apps
+- **Gemini CLI:** Share reviewed `~/.gemini/skills/`, `GEMINI.md` rules, and explicitly approved Persistent Memory scopes; isolate `~/.gemini/oauth_creds.json` and OS keyring per clone user/profile.
+- **Perplexity Desktop:** Isolate `.perplexity/profiles/` auth & OS keyring; review local model selection and endpoint settings separately; changing endpoints may expose data and requires explicit scope approval. Verify actual app schema.
+- **Generic Electron / Chromium Apps (Slack, Discord, Notion, Obsidian, Postman, Telegram, etc.):**
+  - **Isolate:** Supported independently authenticated OS user/profile, verified keyring and app-specific data path, with `Downloads` + `TEMP`/`TMP` + `Cache` on the chosen fast SSD.
+  - **Inherit:** Verified upstream binaries using supported updater and any user-requested shared theme/plugin/extension folders (never cookies/tokens).
+
+---
+
+## 3. Safe Surgical Preference Merge
+
+The optional pure helper `scripts/preferences.py` accepts reviewed source and destination JSON objects plus an explicit set of approved ordinary preference keys. It returns a proposed object and performs no file I/O. It uses a narrow known UI preference allowlist; verify actual app schema and types before invoking it. No account fields, permissions, sandbox, plugin registry, schedules, auth or MCP definitions are copied. Preserve destination values and additions, even when a source field is missing. Unknown keys require a separately reviewed vendor-specific adapter; do not broaden the helper to whole nested blocks.
+
+```python
+from preferences import merge_preferences
+proposal = merge_preferences(source_config, clone_config, {"theme"})
+```
+
+Validate and preview the diff without exposing private values, verify app idle and exact base revision, capture a private checkpoint, apply the approved diff with an atomic or provider-guarded write, and verify readback. No blind mirroring, recursive deletion, or overwriting clone-local files. Preserve the destination’s existing security settings and schedules; review plugin code and approved configuration separately. Keep restoration backups only within the private 180-day retention policy and respect earlier erasure.
+
+
+<a id="ac-agent-platforms"></a>
+
+# Multi-Agent Installation, Discovery & Cloud-Sandbox Guide
+
+Deployment paths, cross-platform agent compatibility, and cloud-agent audit prompts for running `app-cloner` universally on any device or AI agent platform.
+
+---
+
+## 1. Universal Agent Skills Discovery Paths
+
+`app-cloner` conforms strictly to the **Agent Skills open specification (`agentskills.io`)** (`name <= 64 chars`, `description <= 1024 chars`, `compatibility <= 500 chars`, UTF-8 without BOM, LF line endings, self-contained relative links, zero hardcoded personal host data in the portable core).
+
+| AI Agent Platform | Repo-Local Discovery Path | Global User Discovery Path | Notes |
+| :--- | :--- | :--- | :--- |
+| **Antigravity** | `.agents/skills/app-cloner/SKILL.md` | `~/.gemini/config/skills/app-cloner/SKILL.md` | Progressive disclosure; inherit only after approved reviewed sync |
+| **OpenAI Codex** | `.agents/skills/app-cloner/SKILL.md` | `~/.codex/skills/app-cloner/SKILL.md` | Standard `SKILL.md` frontmatter and linked `./references/*.md` |
+| **Grok Build** | `.grok/skills/app-cloner/SKILL.md` or `.agents/skills/app-cloner/SKILL.md` | `~/.grok/skills/app-cloner/SKILL.md` | Also scans `.codex/skills/`, `.claude/skills/`, and `.cursor/skills/` |
+| **Claude Code** | `.claude/skills/app-cloner/SKILL.md` | `~/.claude/skills/app-cloner/SKILL.md` | Standard `SKILL.md` progressive disclosure |
+| **Cursor** | `.cursor/skills/app-cloner/SKILL.md` | `~/.cursor/skills/app-cloner/SKILL.md` | Works alongside `.cursor/rules/` |
+| **Gemini CLI** | `.gemini/skills/app-cloner/SKILL.md` | `~/.gemini/skills/app-cloner/SKILL.md` | Standard `SKILL.md` discovery |
+| **GitHub Copilot / Other Agents** | `.agents/skills/app-cloner/SKILL.md` or `.github/skills/app-cloner/SKILL.md` | Platform-specific skills folder or unified single-file `.md` | Use the `--compile-unified` single-file `.md` if the platform only accepts flat custom instructions |
+
+---
+
+## 2. Cloud / Sandboxed Agent Protocol (No Direct Local Shell)
+
+When running `app-cloner` inside a cloud or read-only agent without local shell access:
+
+1. Ask the user for their OS and target application, and give them the matching **read-only Phase 1 Audit snippet** to paste back:
+   - **Windows (PowerShell):**
+     ```powershell
+     Get-PhysicalDisk | Select FriendlyName,MediaType,BusType,@{N='SizeGB';E={[math]::Round($_.Size/1GB,1)}}
+     Get-Volume | ? DriveLetter | Select DriveLetter,FileSystem,@{N='FreeGB';E={[math]::Round($_.SizeRemaining/1GB,2)}}
+     Get-Service seclogon | Select Name,Status,StartType
+     # Inspect credential target labels locally; do not paste identifiers or secrets into chat.
+     ```
+   - **macOS (Terminal):**
+     ```bash
+     diskutil list physical; df -h / /Volumes/* 2>/dev/null
+     ```
+   - **Linux / ChromeOS Crostini (Terminal):**
+     ```bash
+     lsblk -d -o NAME,ROTA,TRAN,SIZE,MODEL; findmnt -o TARGET,FSTYPE,OPTIONS,AVAIL
+     ```
+2. Score storage tiers (SSD > HDD, non-system drive > system drive), verify Layer 3 credential isolation requirements without exposing account data, and confirm the target drive + Shared vs. Isolated plan before generating exact provisioning, launcher, inheritance-sync, and uninstall scripts.
+
+---
+
+## 3. Portable Packaging, QA Validation & Unified Compilation
+
+Always separate the **Universal Portable Core** from machine-local overlays before sharing or uploading to another device:
+
+- **Universal Portable Core (10 files):**
+  - `SKILL.md`
+  - `references/methodology-and-frameworks.md`
+  - `references/windows.md`
+  - `references/macos.md`
+  - `references/linux.md`
+  - `references/chromeos-and-other.md`
+  - `references/ai-agent-apps-catalog.md`
+  - `references/agent-platforms.md`
+  - `scripts/validate-and-export.py`
+  - `scripts/preferences.py`
+- **Optional Local Host Overlay (keep machine-local; excluded from `--export`):**
+  - `references/local-host-profile.md`
+
+Use a fresh destination directory named app-cloner and fresh ZIP and unified output paths. Existing paths cause refusal and are preserved. Run the pure-Python 7-gate QA validator and exporter:
+
+```bash
+python3 scripts/validate-and-export.py --qa
+python3 scripts/validate-and-export.py --export ./dist/app-cloner --zip
+python3 scripts/validate-and-export.py --compile-unified ./dist/app-cloner.md
+```

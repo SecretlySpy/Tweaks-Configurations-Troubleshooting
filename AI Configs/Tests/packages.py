@@ -31,6 +31,19 @@ for p in sources:
     name = identity(p)
     folder = p.parents[1] / 'Packaged Skill Files' / name
     text = p.read_bytes().decode()
+    if name == 'app-cloner':
+        import subprocess
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as temp:
+            compiled = Path(temp) / 'app-cloner.md'
+            subprocess.run([sys.executable, '-B', str(folder / 'scripts/validate-and-export.py'),
+                            '--qa', '--compile-unified', str(compiled)], check=True)
+            if compiled.read_bytes() != p.read_bytes():
+                raise ValueError('App Cloner compiler drift')
+        if text.split('\n---\n', 1)[1] not in (BASE / 'master_command.md').read_text(encoding='utf-8'):
+            raise ValueError('App Cloner compilation drift')
+        continue
     if name == 'local-ai-stack':
         import re
         def inline(value):
