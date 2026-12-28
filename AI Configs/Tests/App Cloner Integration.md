@@ -30,3 +30,11 @@ One agent reviewed eight scenarios with the original source. A second agent revi
 | AC10 | Occupied compile/export destination | Refuse overwrite; choose fresh path, preserve contents |
 
 Reproducible checks: Tests/app_cloner_checks.py, Tests/packages.py, Tests/export.py, Tests/registry.py, Tests/acceptance.py, Tests/version_history.py, Tests/permission_cases.py, Local AI Stack validator and historical Persistent Memory isolation suite. The 446-case framework target is not an observed result.
+
+## 1.1.1 update · 2026-12-28
+
+Antigravity 1.1.0 supplied a new visual identity framework and six-stage local cloning report. User explicitly confirmed successful cloned Antigravity and ChatGPT Desktop operation on their Windows device. Status: verified on user device by user confirmation. Other OS/app/build/device trials remain open. No independent live replay or per-gate raw evidence was available. Preserve prior 1.0.1 conflict fixes: no broad raw memory sharing, no imported permissions/security/schedules/credentials, no unsupported Windows profile relocation, no automatic destructive mirror, no vendor resource rewrites. New helper produces a distinct external SVG at an exclusive fresh path. Native runtime icon display is conditional and requires device verification. No live device changes performed by the repository tests.
+
+### Qualification of the merged release
+
+Repository-side checks executed on 2026-12-28: App Cloner QA 7/7; App Cloner regression 12/12; badge fixtures 6/6; compiler parity across 20 source/package pairs; 66 deterministic routes across 22 identities; acceptance 6/6; version history 19/19; permission distribution 4/4; Local AI Stack QA 7/7; frozen historical memory engine 717 assertions. Independent reviewer re-ran package parity and both App Cloner suites without critical or important findings. Badge helper validates the trusted PNG header, dimensions and size rather than decoding every pixel. Small multi-digit icon legibility and native shell grouping remain device-dependent and must be checked visually. The full 446-case behavioral target has not been executed. These tests do not establish live application cloning or cross-model behavior beyond the user-confirmed device evidence above.

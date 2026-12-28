@@ -52,3 +52,9 @@ sysctl hw.disknames; df -h
 - Use supported standard account/session launch with appropriately restricted privileges. Do not grant sudo/doas to writable launcher scripts or disable authentication.
 - Use an owner-bound scope-checking adapter or separate approved project-only store. Grant only verified access to that store, never a mixed-scope vault.
 - Keep upstream binaries read-only from `pkg`/`ports` (automatic update parity on `pkg upgrade`) or pre-launch `staged rsync into a fresh directory without delete` for user-space binaries.
+
+---
+
+## 3. Visual identity and portability checks (candidate, not device-verified)
+
+Use supported Crostini Linux launcher integration or BSD desktop-entry mechanisms with external PNG/SVG badges and distinct names. ChromeOS native apps, Android app profiles, managed devices, and Linux container apps have different identity and launch boundaries; do not assume host taskbar control or Android cloning support. On BSD verify the actual desktop environment and app packaging before using distinct launcher or grouping metadata. Check external storage execution and filesystem support before provisioning, retain private session/credential boundaries, and use supported updates. Report unsupported runtime branding separately; no changes to protected package assets.

@@ -36,3 +36,7 @@ Run `python -B Tests/version_history.py -v` and `python -B Tests/permission_case
 ## App Cloner 1.0.1 integration
 
 The package compiler is authoritative for the unified App Cloner edition. Run its QA and compile to a fresh temporary path; compare bytes with the unified source and master section. Run `python -B Tests/app_cloner_checks.py -v`. The helper tests use synthetic JSON only and the exporter tests use disposable folders. No live OS/app clone, account, credential, provider or scheduler is modified by the tests. Retain all 717 legacy memory assertions and the previous 19 version-history and 4 approval-distribution checks. The current behavioral target is 446, separate from actual scenario results.
+
+## App Cloner 1.1.1 update
+
+Run `python -B Tests/app_cloner_badges.py -v` in addition to all previous checks. The badge helper uses synthetic PNG inputs and exclusive external SVG writes; it does not test native shell display. Verify both user-confirmed Windows outcomes separately from automated fixture coverage. Other applications, versions, devices and operating systems remain open for device testing.

@@ -76,3 +76,50 @@ proposal = merge_preferences(source_config, clone_config, {"theme"})
 ```
 
 Validate and preview the diff without exposing private values, verify app idle and exact base revision, capture a private checkpoint, apply the approved diff with an atomic or provider-guarded write, and verify readback. No blind mirroring, recursive deletion, or overwriting clone-local files. Preserve the destination’s existing security settings and schedules; review plugin code and approved configuration separately. Keep restoration backups only within the private 180-day retention policy and respect earlier erasure.
+
+---
+
+## 4. Antigravity reference blueprint and Windows verification record
+
+**Evidence status (2026-12-28): VERIFIED — user-confirmed on the user's Windows device.** The user confirmed both cloned Antigravity and ChatGPT Desktop worked, and explicitly accepted Antigravity's successful implementation report. Record successful clone outcomes for these two applications on that device. Antigravity's supplied v1.1.0 report describes its local engineering workflow, including numbered icons, independent sessions, secondary storage and pre-launch updating. No exact Windows/application versions, raw test logs, timestamps for each gate, or detailed ChatGPT Desktop per-feature measurements were supplied. This is not an independent replay of the live tests and does not establish that every technique is vendor-supported or applies to other hosts. Treat every other OS, app and build as open for testing.
+
+| Case | Status | Scope |
+| --- | --- | --- |
+| Antigravity clone | Verified — user-confirmed device success | Windows, supplied Antigravity report; individual gate logs not supplied |
+| ChatGPT Desktop clone | Verified — user-confirmed device success | Windows, user confirmation; packaging/version and individual gate details not supplied |
+| Other apps, builds and devices | Open | Run actual target-specific checks |
+| macOS, Linux, ChromeOS, BSD/POSIX | Open | Candidate methods only; no device verification |
+
+### A. Why the reported alternatives failed
+
+The report identified the limitations of relying on user-data-directory or environment overrides alone when a unified OAuth credential store is involved. It also reported third-party sandbox/keyring read-through and GPU/helper-process compatibility problems, and executable icon patching that broke the signature. These observations concern the tested configuration; do not generalize to all sandbox products or versions. Retain the useful architecture: verified OS-supported identity isolation, compatible secondary SSD placement, checked idle update, external numbered launcher identity and legitimate authentication. Keep the existing framework boundaries on scoped memory, permissions, supported profiles and licensed use.
+
+### B. Parameterized layout
+
+The dedicated clone root is a data/launcher layout, not a replacement OS profile. Select only eligible application paths. OS-owned profile, credential stores and required runtime paths remain in supported locations.
+
+```text
+<FastDrive>/<CloneName>/
+  App/           # optional authorized staged portable binaries
+  Icons/         # private original and numbered icon masters
+  Scripts/       # reviewed setup, launch, badge, shared-project access, rollback
+  Config/        # approved app configuration only; no raw credentials
+  Downloads/    # eligible redirected app downloads
+  Scratch/      # eligible temporary/cache paths
+  Workspaces/   # clone-local or explicitly approved project roots
+```
+
+Native credentials remain in the verified authorized OS account or vendor-supported storage; no credential files in the portable layout, skill, repository, shared folders or history. One scoped memory adapter or separate project-only store replaces broad raw-vault access.
+
+### C. Six-stage reusable implementation
+
+1. Discover hardware, eligible filesystems, app/version, account and process/helper architecture, actual OS vault mechanism (labels only locally when authorized), and current supported update model. Honor confirmed compatible non-system drive override, otherwise fastest compatible secondary storage. Ask before system-drive exceptions.
+2. Design independent supported profiles/accounts and eligible four-path storage, then confirm setup/rollback with Permission Asker. Keep visible standard accounts and mandatory OS paths; never assume ProfileImagePath relocation works for packaged apps.
+3. Review effective ACLs including hidden files, apply minimum access to dedicated roots, keep clone-only files and secret identity separate, and approve access only to project-scoped memory. Do not copy security/approval modes or schedules. Keep snapshot scope and 180-day expiry under Persistent Memory.
+4. Allocate stable clone number and deterministic external icon. Render frames and test shortcut, grouping and running surface separately. Use vendor-supported identity metadata only; keep vendor binaries and resources intact.
+5. Use supported launcher/authentication. When idle, verify upstream identity and manifest, stage eligible binary-only updates, compare approved rules/skills/plugins and merge only approved ordinary UI leaf preferences via the existing helper. Preserve conflicts and unique local files, remote control state, schedules and credentials. If process/lock evidence is incomplete, defer. Revalidate external launcher icons, launch and verify real sessions.
+6. Run the existing six verification gates and visual surface checks. Capture sanitized outcome, OS/app version, evidence source, remaining unsupported features, rollback status and next test. Use benign accounts/synthetic data when possible. Never infer host verification from a skill QA pass.
+
+### D. Open test matrix and failure handling
+
+For every new target test separately: same desktop with two authorized sessions, cold restart, approved scoped inheritance and denied unrelated memory, readback of unchanged permission/security/account/schedule state, storage placement and approved exceptions, update integrity and rollback, shortcut and supported live identity in light/dark themes, and supported uninstall retaining other clone/shared data. If a gate is unobserved, mark it unverified; if failed, preserve evidence and roll back only with approved scope. Native vendor memory remains account-scoped. Never export private host details.

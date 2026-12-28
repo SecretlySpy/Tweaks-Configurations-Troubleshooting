@@ -31,6 +31,7 @@ PORTABLE_FILES = [
     "references/agent-platforms.md",
     "scripts/validate-and-export.py",
     "scripts/preferences.py",
+    "scripts/badges.py",
 ]
 
 PORTABLE_MD_FILES = [f for f in PORTABLE_FILES if f.endswith(".md")]

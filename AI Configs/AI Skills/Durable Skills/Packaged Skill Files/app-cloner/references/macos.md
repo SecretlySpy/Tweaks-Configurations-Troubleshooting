@@ -63,3 +63,9 @@ Inside the clone launcher before exec:
 - **Profile & App Support:** supported app-specific data directory on the target SSD; custom HOME alone does not guarantee relocation of OS-managed paths or keychain.
 - **Downloads:** `$CLONE_ROOT/Home/Downloads` (plus `--download-dir` / app download preference where supported)
 - **Temp & Caches:** `TMPDIR="$CLONE_ROOT/Temp/"`, `XDG_CACHE_HOME="$CLONE_ROOT/Cache"`
+
+---
+
+## 5. External launcher identity and numbered icons (candidate, not device-verified)
+
+Use the shared badge geometry on a trusted extracted or user-supplied icon, convert validated frames to ICNS with supported macOS tooling (iconutil, sizes appropriate to iconset conventions). Keep icons outside the vendor app bundle. Where supported, customize a separate user-owned launcher/app wrapper with its own legitimate bundle identifier, display name and external icon; preserve code signing, notarization and consent prompts. This wrapper icon does not prove that the launched vendor process uses the same Dock icon or grouping. Verify Finder, Dock, running window, keychain and actual account separately. Never modify an upstream signed bundle or clone its identity. An APFS copy-on-write clone may save storage only on a compatible volume; measure real space usage. Use an approved staged copy, not delete-and-replace of a live bundle. Keep original and cloned credential boundaries as described above.

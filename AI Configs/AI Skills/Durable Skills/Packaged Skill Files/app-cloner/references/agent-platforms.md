@@ -69,3 +69,9 @@ python3 scripts/validate-and-export.py --qa
 python3 scripts/validate-and-export.py --export ./dist/app-cloner --zip
 python3 scripts/validate-and-export.py --compile-unified ./dist/app-cloner.md
 ```
+
+---
+
+## 4. Cross-platform evidence handling and capability-aware icon tooling
+
+Discover the actual agent's available local shell, supported image conversion utilities and application APIs. Use the external badge SVG helper on a trusted PNG as a portable starting point; validate native frame conversion and actual launcher/runtime display on the target. A cloud agent may validate fixtures and prepare a reviewed plan but cannot verify a local desktop by inference. Record the two user-confirmed Windows clone outcomes as verified on that device, separately from automated checks or any new platform trial. Do not export the reported host's private profile, account labels, logs or machine-specific paths. Other platform/app tests remain open.

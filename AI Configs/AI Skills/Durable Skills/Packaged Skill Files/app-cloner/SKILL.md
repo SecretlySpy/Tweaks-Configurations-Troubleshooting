@@ -4,15 +4,15 @@ description: >-
   Use when cloning, duplicating, or running multiple independent instances of
   desktop or AI agent applications (Antigravity, ChatGPT Desktop, Claude Desktop,
   Cursor, VS Code, Electron, or native apps) with separate login sessions,
-  authorized shared memory/skills/plugins/preferences, verified update parity, and
-  SSD-prioritized non-system-drive storage across Windows, macOS, Linux,
+  authorized shared memory/skills/plugins/preferences, verified update parity,
+  distinct numbered icons, and SSD-prioritized non-system-drive storage across Windows, macOS, Linux,
   ChromeOS, and BSD/POSIX systems.
 compatibility: >-
   Agent Skills open spec (agentskills.io). Works across Antigravity, OpenAI
   Codex, Grok Build, Claude Code, Cursor, Gemini CLI, GitHub Copilot, and
   sandboxed cloud agents on Windows, macOS, Linux, ChromeOS, and BSD/POSIX.
 metadata:
-  version: "1.0.1"
+  version: "1.1.1"
   portable: "true"
   platforms: "windows,macos,linux,chromeos,posix"
 ---
@@ -83,12 +83,13 @@ Follow the loaded OS module to provision the clone cleanly:
 2. **4-Path Redirection on Chosen Drive:** Place eligible app binaries, app data/profile, downloads, and temporary/cache directories on the chosen non-system SSD using supported settings. Preserve mandatory OS profile/runtime paths; explain the exception and obtain explicit system-drive approval before provisioning.
 3. Apply least-privilege ACLs to exact dedicated targets, preserving OS-managed ACLs and avoiding broad recursive resets. Use supported interactive authentication or explicitly approved OS-native credential storage limited to the launching owner. Do not store or expose raw credentials.
 4. Create a clean **Uninstall / Rollback** script alongside the launcher.
+5. Assign a stable clone number and distinct high-contrast numbered badge on the external launcher and, where vendor-supported and verified, on the running window/taskbar/dock. Keep generated icons in a separate private clone Icons directory; never modify signed binaries or protected vendor resources. Follow the visual-identity framework in [methodology-and-frameworks.md](./references/methodology-and-frameworks.md).
 
 ### Phase 4 — Pull-Through Update Parity & Retroactive Inheritance Launcher
 Build a single-click launcher (Desktop / Start Menu / `.app` / `.desktop`) that executes three fast pre-launch stages before starting the clone:
 1. **Binary Update Sync:** Verify official upstream version, signature/digest and app packaging. Prefer native updater or shared supported binaries. If a copy is permitted, stage a new dedicated binary-only directory while idle, verify manifest and dependencies, perform a checked activation and keep a bounded rollback checkpoint. Never mirror or delete live data.
 2. **Retroactive Config, Rules, Skills & Plugins Sync:** Use reviewed manifests, safe per-key preference merging and checked writes. Preserve local additions, hold conflicts, never copy credentials, schedules, security or execution permissions. Verify idle status, prior hash, recovery and readback.
-3. **Isolated Launch:** Start the clone under its verified OS identity/keyring. Prompt for credentials when needed, preserve vendor security prompts and verify the actual UI/session.
+3. **Isolated Launch:** Start the clone under its verified OS identity/keyring. Prompt for credentials when needed, preserve vendor security prompts and verify the actual UI/session and supported visual identity after any update.
 
 ### Phase 5 — 6-Point Closed-Loop Verification Gate
 Never declare a clone complete without observed verification of all six checks:
@@ -97,9 +98,13 @@ Never declare a clone complete without observed verification of all six checks:
 3. **Storage Placement:** Check eligible redirected paths and measure unintended system-drive growth; verify approved required system paths remain intact.
 4. **Shared Memory, Skills, Rules, Plugins & Settings Parity:** Test allowed project-only read/write and denied unrelated scopes, unchanged approvals/credentials/schedules, approved sync and preservation of clone-only entries.
 5. **Downloads & Temp Redirection:** Confirm eligible paths resolve to the chosen SSD; verify any approved mandatory system-path exceptions.
-6. **Cold-Restart Persistence & Update-Check Dry Run:** Relaunch, verify expected account and legitimate prompts, compare versions, simulate manifest diff and rollback in a safe fixture.
+6. **Cold-Restart Persistence & Update-Check Dry Run:** Relaunch, verify expected account and legitimate prompts, compare versions, simulate manifest diff and rollback in a safe fixture. Verify distinctive shortcut and running-window labels/icons where supported; record each unsupported surface separately.
 
 ---
+
+## Evidence and portability status
+
+**Verified on the user's Windows device (2026-12-28):** The user explicitly confirmed Antigravity's successful real-device cloning report for both Antigravity and ChatGPT Desktop. Treat these as verified successful local clone outcomes, with Antigravity's handover as implementation evidence. Exact app/OS builds, independently replayed checks and per-feature evidence for ChatGPT Desktop were not provided. Do not treat a local workaround as a supported universal procedure or infer that every six-point gate was independently measured. Keep testing open for other builds, devices, operating systems and applications. Run the specific app's six gates on the actual target before making new success claims. See [ai-agent-apps-catalog.md](./references/ai-agent-apps-catalog.md) for the parameterized reference blueprint and limitations.
 
 ## Cross-OS Quick Decision Matrix
 
@@ -115,7 +120,7 @@ Never declare a clone complete without observed verification of all six checks:
 
 ## Automated QA, Unified Compilation & Portable Export
 
-Use a fresh export directory named app-cloner, a fresh optional ZIP path, and a fresh unified Markdown path. The helper refuses existing destinations; choose another output path and do not delete or overwrite user content. Run `scripts/validate-and-export.py` after any edit to verify all 7 QA gates, compile a single-file edition, or export a standalone portable `.zip`:
+Use a fresh export directory named app-cloner, a fresh optional ZIP path, and a fresh unified Markdown path. The helper refuses existing destinations; choose another output path and do not delete or overwrite user content. Use `python3 scripts/badges.py trusted.png new-badge.svg 2 64` for a fresh external icon fixture (trusted input, no native app changes). Run `scripts/validate-and-export.py` after any edit to verify all 7 QA gates, compile a single-file edition, or export a standalone portable `.zip`:
 
 ```bash
 python3 scripts/validate-and-export.py --qa

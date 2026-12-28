@@ -92,3 +92,9 @@ Terminal=false
 StartupWMClass=<CloneName>
 Categories=Development;
 ```
+
+---
+
+## 5. Desktop identification and safe update behavior (candidate, not device-verified)
+
+Generate a private SVG or PNG badge using the shared visual identity method. Create a uniquely named, user-approved .desktop file with resolved Exec target/arguments and Icon pointing to the external generated icon. Use StartupWMClass or a Wayland application ID only when actually supported, matching the real window identifier; verify grouping and icon appearance on the target compositor. Never overwrite upstream resource icons or impersonate another app ID. If runtime labeling is unsupported, keep distinct launcher names and use appropriate separate sessions. Re-check desktop integration after updates. Shared read-only distro packages may inherit official updates, but still verify compatibility, version and independent sessions. Treat private D-Bus/keyring setup and namespace isolation as candidates until verified; never expose a full memory vault or grant broad display access solely for convenience.

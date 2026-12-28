@@ -58,7 +58,7 @@ class Packaging(unittest.TestCase):
    self.assertEqual(r.returncode,0,r.stderr+r.stdout)
    self.assertEqual(r.stdout.count('[PASS]'),7)
    files={str(Path(root.name)/f.relative_to(root)):f for f in root.rglob('*') if f.is_file()}
-   self.assertEqual(len(files),10)
+   self.assertEqual(len(files),11)
    with zipfile.ZipFile(out.with_suffix('.zip')) as z:
     self.assertEqual(set(z.namelist()),set(files))
     for k,f in files.items():

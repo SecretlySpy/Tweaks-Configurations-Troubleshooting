@@ -4,15 +4,15 @@ description: >-
   Use when cloning, duplicating, or running multiple independent instances of
   desktop or AI agent applications (Antigravity, ChatGPT Desktop, Claude Desktop,
   Cursor, VS Code, Electron, or native apps) with separate login sessions,
-  authorized shared memory/skills/plugins/preferences, verified update parity, and
-  SSD-prioritized non-system-drive storage across Windows, macOS, Linux,
+  authorized shared memory/skills/plugins/preferences, verified update parity,
+  distinct numbered icons, and SSD-prioritized non-system-drive storage across Windows, macOS, Linux,
   ChromeOS, and BSD/POSIX systems.
 compatibility: >-
   Agent Skills open spec (agentskills.io). Works across Antigravity, OpenAI
   Codex, Grok Build, Claude Code, Cursor, Gemini CLI, GitHub Copilot, and
   sandboxed cloud agents on Windows, macOS, Linux, ChromeOS, and BSD/POSIX.
 metadata:
-  version: "1.0.1"
+  version: "1.1.1"
   portable: "true"
   platforms: "windows,macos,linux,chromeos,posix"
 ---
@@ -83,12 +83,13 @@ Follow the loaded OS module to provision the clone cleanly:
 2. **4-Path Redirection on Chosen Drive:** Place eligible app binaries, app data/profile, downloads, and temporary/cache directories on the chosen non-system SSD using supported settings. Preserve mandatory OS profile/runtime paths; explain the exception and obtain explicit system-drive approval before provisioning.
 3. Apply least-privilege ACLs to exact dedicated targets, preserving OS-managed ACLs and avoiding broad recursive resets. Use supported interactive authentication or explicitly approved OS-native credential storage limited to the launching owner. Do not store or expose raw credentials.
 4. Create a clean **Uninstall / Rollback** script alongside the launcher.
+5. Assign a stable clone number and distinct high-contrast numbered badge on the external launcher and, where vendor-supported and verified, on the running window/taskbar/dock. Keep generated icons in a separate private clone Icons directory; never modify signed binaries or protected vendor resources. Follow the visual-identity framework in [methodology-and-frameworks.md](#ac-methodology-and-frameworks).
 
 ### Phase 4 — Pull-Through Update Parity & Retroactive Inheritance Launcher
 Build a single-click launcher (Desktop / Start Menu / `.app` / `.desktop`) that executes three fast pre-launch stages before starting the clone:
 1. **Binary Update Sync:** Verify official upstream version, signature/digest and app packaging. Prefer native updater or shared supported binaries. If a copy is permitted, stage a new dedicated binary-only directory while idle, verify manifest and dependencies, perform a checked activation and keep a bounded rollback checkpoint. Never mirror or delete live data.
 2. **Retroactive Config, Rules, Skills & Plugins Sync:** Use reviewed manifests, safe per-key preference merging and checked writes. Preserve local additions, hold conflicts, never copy credentials, schedules, security or execution permissions. Verify idle status, prior hash, recovery and readback.
-3. **Isolated Launch:** Start the clone under its verified OS identity/keyring. Prompt for credentials when needed, preserve vendor security prompts and verify the actual UI/session.
+3. **Isolated Launch:** Start the clone under its verified OS identity/keyring. Prompt for credentials when needed, preserve vendor security prompts and verify the actual UI/session and supported visual identity after any update.
 
 ### Phase 5 — 6-Point Closed-Loop Verification Gate
 Never declare a clone complete without observed verification of all six checks:
@@ -97,9 +98,13 @@ Never declare a clone complete without observed verification of all six checks:
 3. **Storage Placement:** Check eligible redirected paths and measure unintended system-drive growth; verify approved required system paths remain intact.
 4. **Shared Memory, Skills, Rules, Plugins & Settings Parity:** Test allowed project-only read/write and denied unrelated scopes, unchanged approvals/credentials/schedules, approved sync and preservation of clone-only entries.
 5. **Downloads & Temp Redirection:** Confirm eligible paths resolve to the chosen SSD; verify any approved mandatory system-path exceptions.
-6. **Cold-Restart Persistence & Update-Check Dry Run:** Relaunch, verify expected account and legitimate prompts, compare versions, simulate manifest diff and rollback in a safe fixture.
+6. **Cold-Restart Persistence & Update-Check Dry Run:** Relaunch, verify expected account and legitimate prompts, compare versions, simulate manifest diff and rollback in a safe fixture. Verify distinctive shortcut and running-window labels/icons where supported; record each unsupported surface separately.
 
 ---
+
+## Evidence and portability status
+
+**Verified on the user's Windows device (2026-12-28):** The user explicitly confirmed Antigravity's successful real-device cloning report for both Antigravity and ChatGPT Desktop. Treat these as verified successful local clone outcomes, with Antigravity's handover as implementation evidence. Exact app/OS builds, independently replayed checks and per-feature evidence for ChatGPT Desktop were not provided. Do not treat a local workaround as a supported universal procedure or infer that every six-point gate was independently measured. Keep testing open for other builds, devices, operating systems and applications. Run the specific app's six gates on the actual target before making new success claims. See [ai-agent-apps-catalog.md](#ac-ai-agent-apps-catalog) for the parameterized reference blueprint and limitations.
 
 ## Cross-OS Quick Decision Matrix
 
@@ -115,7 +120,7 @@ Never declare a clone complete without observed verification of all six checks:
 
 ## Automated QA, Unified Compilation & Portable Export
 
-Use a fresh export directory named app-cloner, a fresh optional ZIP path, and a fresh unified Markdown path. The helper refuses existing destinations; choose another output path and do not delete or overwrite user content. Run `scripts/validate-and-export.py` after any edit to verify all 7 QA gates, compile a single-file edition, or export a standalone portable `.zip`:
+Use a fresh export directory named app-cloner, a fresh optional ZIP path, and a fresh unified Markdown path. The helper refuses existing destinations; choose another output path and do not delete or overwrite user content. Use `python3 scripts/badges.py trusted.png new-badge.svg 2 64` for a fresh external icon fixture (trusted input, no native app changes). Run `scripts/validate-and-export.py` after any edit to verify all 7 QA gates, compile a single-file edition, or export a standalone portable `.zip`:
 
 ```bash
 python3 scripts/validate-and-export.py --qa
@@ -239,6 +244,33 @@ Adapted from USE/RED systems verification and TDD verification-before-completion
 | **G5: 4-Path Redirection** | Active runtime env (`USERPROFILE`/`HOME`, `Downloads`, `TEMP`/`TMP`/`TMPDIR`, caches) | All eligible paths resolve to approved SSD; verify approved system-path exceptions |
 | **G6: Cold-Restart & Update Check** | Close clone cleanly, inspect logs, relaunch via desktop shortcut | Expected authentication prompts, no unresolved fatal log errors, intact login session, version parity confirmed |
 
+---
+
+## 7. Visual identity (5B framework) and taskbar/dock differentiation
+
+Give each clone a persistent number (original is unbadged, clones start at 2). Keep an approved per-app registry of allocated numbers; do not reuse an active number, and retain the number on updates. Display the number in the clone name, shortcut and supported live window labeling to help prevent account mix-ups. Do not mistake a visual label for authentication or actual account isolation.
+
+Composite a bottom-right circular badge, white ring and bold white numeral, with a dark numeral outline where needed for readability. At 16–32 px use a badge about 58–64% of icon width; at larger sizes about 52%. Test light/dark backgrounds, small icon sizes, multiple digits and visual accessibility. Preserve the original icon as a trusted input; never extract or redistribute assets without authorization.
+
+| Clone | Color | Base hex |
+| --- | --- | --- |
+| 2 | Royal Blue | #2563EB |
+| 3 | Emerald Green | #059669 |
+| 4 | Vivid Purple | #7C3AED |
+| 5 | Amber Orange | #D97706 |
+| 6 | Crimson Rose | #E11D48 |
+| 7 | Cyan Teal | #0891B2 |
+| 8 | Fuchsia Magenta | #C026D3 |
+| 9 | Indigo | #4F46E5 |
+
+From clone 10 cycle the palette from blue; the numeral and unique label remain mandatory because colors repeat. The pure standard-library helper in scripts/badges.py produces an external SVG from a trusted PNG, with deterministic geometry for sizes 16–1024 and numbers 2–999. It refuses existing outputs; it does not allocate identities, install icons, alter apps, or claim that every shell renders SVG. Use approved local conversion tools for ICO/ICNS/PNG, validate frame sizes, render and visually inspect each surface. Never use color alone, never claim contrast ratios without measurement.
+
+Three independent surfaces: (1) external generated icon and shortcut, (2) shell grouping and pinning only where the vendor supports a distinct application identity, (3) runtime window badge where supported. Verify each independently; if runtime icon cannot be supported without modifying the vendor package or injecting code, leave it unchanged and use distinct shortcut/window names or separate desktop sessions. Keep master icon assets in Icons outside App; verify and re-register external launcher metadata after a checked update, without writing to signed or protected package content.
+
+### Update and inheritance refinements
+
+Compare version markers as a fast preflight, but verify the actual staged manifest and trusted package integrity before activating; no assumed timing or zero-spill guarantees. Prefer official updates or supported shared read-only binaries. When authorized portable copies are supported, stage into a fresh dedicated binary-only path while idle; do not use destructive mirror operations against a live or mixed data path. Assess helper processes, writer locks, and access failures together; unknown idle state means defer. Use explicitly allowed leaf preference keys, UTF-8 serialization and checked atomic writes with private recoverable baselines. A vendor's cloud memory remains per account; local scoped continuity never merges cloud accounts. Record source and destination version, approved scope, conflicts, before/after hashes, expiry and rollback result.
+
 
 <a id="ac-windows"></a>
 
@@ -311,6 +343,17 @@ If an existing customized path is broken, stop affected actions, verify actual v
 
 Primary references: [Microsoft profile relocation limitations](https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/apps-not-start-without-user-profile-programdata), [CreateProcessWithLogonW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithlogonw), [PowerShell execution policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies).
 
+---
+
+## 7. Windows visual identity and observed engineering lessons
+
+- Use the actual redirected Desktop location (the existing GetFolderPath method) and resolved Start Menu destination. Generate a multi-frame ICO from a trusted PNG/approved icon using an available trusted local image tool or .NET drawing facilities; include 16, 24, 32, 48, 64, 128 and 256 px frames where supported. Inspect the badge in Explorer, Start and the taskbar. Store the external ICO in the private clone Icons folder, set the shortcut's IconLocation and confirm the actual target and owner.
+- Distinct app grouping may depend on a vendor-supported AppUserModelID or package identity. Windows AppUserModelID/relaunch properties and WM_GETICON are diagnostic concepts; do not patch another process, impersonate its package, or force live window properties as a default. Verify pinning/grouping and runtime icon independently; if the vendor does not support custom runtime branding, report that limitation rather than modifying binaries or vendor resources.
+- The supplied Antigravity report describes successful external shortcut and unpacked Electron runtime icon changes on the user's device. Replacing resources/app.asar.unpacked/icon.ico may leave the EXE Authenticode result unchanged but is not proof of package integrity or vendor support. Do not generalize it into an automatic post-update resource rewrite. Never hex-patch the signed EXE; preserve the full upstream package, native update behavior, and signature checks.
+- The handover found cross-account process inspection may be restricted for non-admin shells; inaccessible process metadata is not proof of idleness. Combine supported process/session observations with application-aware lock checks; a lock probe alone is insufficient. Defer sync if status is unknown.
+- The handover also reported native profile initialization/relocation and sealed launch techniques on one host. These are recorded as historical observations, not default procedures. Keep supported default Windows profiles and ProgramData, particularly for ChatGPT Desktop Store/MSIX installations; apply the approved secondary-storage fallback rule. Use normal visible standard users and interactive or separately approved credential handling. Never create placeholder profiles, bypass prompts, or use profile path editing as a universal solution.
+- Validate authorized original/clone account separation, accessible data paths, legitimate OS prompts, signature/package integrity, independently distinguishable shortcuts and any supported live labels after cold restart and after a checked update. Do not presume that ChatGPT Desktop uses Electron or Antigravity's internal paths.
+
 
 <a id="ac-macos"></a>
 
@@ -379,6 +422,12 @@ Inside the clone launcher before exec:
 - **Profile & App Support:** supported app-specific data directory on the target SSD; custom HOME alone does not guarantee relocation of OS-managed paths or keychain.
 - **Downloads:** `$CLONE_ROOT/Home/Downloads` (plus `--download-dir` / app download preference where supported)
 - **Temp & Caches:** `TMPDIR="$CLONE_ROOT/Temp/"`, `XDG_CACHE_HOME="$CLONE_ROOT/Cache"`
+
+---
+
+## 5. External launcher identity and numbered icons (candidate, not device-verified)
+
+Use the shared badge geometry on a trusted extracted or user-supplied icon, convert validated frames to ICNS with supported macOS tooling (iconutil, sizes appropriate to iconset conventions). Keep icons outside the vendor app bundle. Where supported, customize a separate user-owned launcher/app wrapper with its own legitimate bundle identifier, display name and external icon; preserve code signing, notarization and consent prompts. This wrapper icon does not prove that the launched vendor process uses the same Dock icon or grouping. Verify Finder, Dock, running window, keychain and actual account separately. Never modify an upstream signed bundle or clone its identity. An APFS copy-on-write clone may save storage only on a compatible volume; measure real space usage. Use an approved staged copy, not delete-and-replace of a live bundle. Keep original and cloned credential boundaries as described above.
 
 
 <a id="ac-linux"></a>
@@ -478,6 +527,12 @@ StartupWMClass=<CloneName>
 Categories=Development;
 ```
 
+---
+
+## 5. Desktop identification and safe update behavior (candidate, not device-verified)
+
+Generate a private SVG or PNG badge using the shared visual identity method. Create a uniquely named, user-approved .desktop file with resolved Exec target/arguments and Icon pointing to the external generated icon. Use StartupWMClass or a Wayland application ID only when actually supported, matching the real window identifier; verify grouping and icon appearance on the target compositor. Never overwrite upstream resource icons or impersonate another app ID. If runtime labeling is unsupported, keep distinct launcher names and use appropriate separate sessions. Re-check desktop integration after updates. Shared read-only distro packages may inherit official updates, but still verify compatibility, version and independent sessions. Treat private D-Bus/keyring setup and namespace isolation as candidates until verified; never expose a full memory vault or grant broad display access solely for convenience.
+
 
 <a id="ac-chromeos-and-other"></a>
 
@@ -535,6 +590,12 @@ sysctl hw.disknames; df -h
 - Use supported standard account/session launch with appropriately restricted privileges. Do not grant sudo/doas to writable launcher scripts or disable authentication.
 - Use an owner-bound scope-checking adapter or separate approved project-only store. Grant only verified access to that store, never a mixed-scope vault.
 - Keep upstream binaries read-only from `pkg`/`ports` (automatic update parity on `pkg upgrade`) or pre-launch `staged rsync into a fresh directory without delete` for user-space binaries.
+
+---
+
+## 3. Visual identity and portability checks (candidate, not device-verified)
+
+Use supported Crostini Linux launcher integration or BSD desktop-entry mechanisms with external PNG/SVG badges and distinct names. ChromeOS native apps, Android app profiles, managed devices, and Linux container apps have different identity and launch boundaries; do not assume host taskbar control or Android cloning support. On BSD verify the actual desktop environment and app packaging before using distinct launcher or grouping metadata. Check external storage execution and filesystem support before provisioning, retain private session/credential boundaries, and use supported updates. Report unsupported runtime branding separately; no changes to protected package assets.
 
 
 <a id="ac-ai-agent-apps-catalog"></a>
@@ -618,6 +679,53 @@ proposal = merge_preferences(source_config, clone_config, {"theme"})
 
 Validate and preview the diff without exposing private values, verify app idle and exact base revision, capture a private checkpoint, apply the approved diff with an atomic or provider-guarded write, and verify readback. No blind mirroring, recursive deletion, or overwriting clone-local files. Preserve the destination’s existing security settings and schedules; review plugin code and approved configuration separately. Keep restoration backups only within the private 180-day retention policy and respect earlier erasure.
 
+---
+
+## 4. Antigravity reference blueprint and Windows verification record
+
+**Evidence status (2026-12-28): VERIFIED — user-confirmed on the user's Windows device.** The user confirmed both cloned Antigravity and ChatGPT Desktop worked, and explicitly accepted Antigravity's successful implementation report. Record successful clone outcomes for these two applications on that device. Antigravity's supplied v1.1.0 report describes its local engineering workflow, including numbered icons, independent sessions, secondary storage and pre-launch updating. No exact Windows/application versions, raw test logs, timestamps for each gate, or detailed ChatGPT Desktop per-feature measurements were supplied. This is not an independent replay of the live tests and does not establish that every technique is vendor-supported or applies to other hosts. Treat every other OS, app and build as open for testing.
+
+| Case | Status | Scope |
+| --- | --- | --- |
+| Antigravity clone | Verified — user-confirmed device success | Windows, supplied Antigravity report; individual gate logs not supplied |
+| ChatGPT Desktop clone | Verified — user-confirmed device success | Windows, user confirmation; packaging/version and individual gate details not supplied |
+| Other apps, builds and devices | Open | Run actual target-specific checks |
+| macOS, Linux, ChromeOS, BSD/POSIX | Open | Candidate methods only; no device verification |
+
+### A. Why the reported alternatives failed
+
+The report identified the limitations of relying on user-data-directory or environment overrides alone when a unified OAuth credential store is involved. It also reported third-party sandbox/keyring read-through and GPU/helper-process compatibility problems, and executable icon patching that broke the signature. These observations concern the tested configuration; do not generalize to all sandbox products or versions. Retain the useful architecture: verified OS-supported identity isolation, compatible secondary SSD placement, checked idle update, external numbered launcher identity and legitimate authentication. Keep the existing framework boundaries on scoped memory, permissions, supported profiles and licensed use.
+
+### B. Parameterized layout
+
+The dedicated clone root is a data/launcher layout, not a replacement OS profile. Select only eligible application paths. OS-owned profile, credential stores and required runtime paths remain in supported locations.
+
+```text
+<FastDrive>/<CloneName>/
+  App/           # optional authorized staged portable binaries
+  Icons/         # private original and numbered icon masters
+  Scripts/       # reviewed setup, launch, badge, shared-project access, rollback
+  Config/        # approved app configuration only; no raw credentials
+  Downloads/    # eligible redirected app downloads
+  Scratch/      # eligible temporary/cache paths
+  Workspaces/   # clone-local or explicitly approved project roots
+```
+
+Native credentials remain in the verified authorized OS account or vendor-supported storage; no credential files in the portable layout, skill, repository, shared folders or history. One scoped memory adapter or separate project-only store replaces broad raw-vault access.
+
+### C. Six-stage reusable implementation
+
+1. Discover hardware, eligible filesystems, app/version, account and process/helper architecture, actual OS vault mechanism (labels only locally when authorized), and current supported update model. Honor confirmed compatible non-system drive override, otherwise fastest compatible secondary storage. Ask before system-drive exceptions.
+2. Design independent supported profiles/accounts and eligible four-path storage, then confirm setup/rollback with Permission Asker. Keep visible standard accounts and mandatory OS paths; never assume ProfileImagePath relocation works for packaged apps.
+3. Review effective ACLs including hidden files, apply minimum access to dedicated roots, keep clone-only files and secret identity separate, and approve access only to project-scoped memory. Do not copy security/approval modes or schedules. Keep snapshot scope and 180-day expiry under Persistent Memory.
+4. Allocate stable clone number and deterministic external icon. Render frames and test shortcut, grouping and running surface separately. Use vendor-supported identity metadata only; keep vendor binaries and resources intact.
+5. Use supported launcher/authentication. When idle, verify upstream identity and manifest, stage eligible binary-only updates, compare approved rules/skills/plugins and merge only approved ordinary UI leaf preferences via the existing helper. Preserve conflicts and unique local files, remote control state, schedules and credentials. If process/lock evidence is incomplete, defer. Revalidate external launcher icons, launch and verify real sessions.
+6. Run the existing six verification gates and visual surface checks. Capture sanitized outcome, OS/app version, evidence source, remaining unsupported features, rollback status and next test. Use benign accounts/synthetic data when possible. Never infer host verification from a skill QA pass.
+
+### D. Open test matrix and failure handling
+
+For every new target test separately: same desktop with two authorized sessions, cold restart, approved scoped inheritance and denied unrelated memory, readback of unchanged permission/security/account/schedule state, storage placement and approved exceptions, update integrity and rollback, shortcut and supported live identity in light/dark themes, and supported uninstall retaining other clone/shared data. If a gate is unobserved, mark it unverified; if failed, preserve evidence and roll back only with approved scope. Native vendor memory remains account-scoped. Never export private host details.
+
 
 <a id="ac-agent-platforms"></a>
 
@@ -692,3 +800,9 @@ python3 scripts/validate-and-export.py --qa
 python3 scripts/validate-and-export.py --export ./dist/app-cloner --zip
 python3 scripts/validate-and-export.py --compile-unified ./dist/app-cloner.md
 ```
+
+---
+
+## 4. Cross-platform evidence handling and capability-aware icon tooling
+
+Discover the actual agent's available local shell, supported image conversion utilities and application APIs. Use the external badge SVG helper on a trusted PNG as a portable starting point; validate native frame conversion and actual launcher/runtime display on the target. A cloud agent may validate fixtures and prepare a reviewed plan but cannot verify a local desktop by inference. Record the two user-confirmed Windows clone outcomes as verified on that device, separately from automated checks or any new platform trial. Do not export the reported host's private profile, account labels, logs or machine-specific paths. Other platform/app tests remain open.
