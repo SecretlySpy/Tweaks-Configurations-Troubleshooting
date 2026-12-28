@@ -7,7 +7,7 @@ python -B Tests/packages.py
 python -B Tests/export.py ../export
 python -B Tests/registry.py ../export
 python -B "AI Skills/Durable Skills/Packaged Skill Files/local-ai-stack/scripts/validate-and-export.py" --qa
-python -B -c "import shutil; shutil.copytree('../export','../historical',ignore=shutil.ignore_patterns('skill-local-ai-stack'))"
+python -B -c "import shutil; shutil.copytree('../export','../historical',ignore=shutil.ignore_patterns('skill-local-ai-stack','skill-permission-asker'))"
 python -B "AI Skills/Durable Skills/Packaged Skill Files/persistent-memory/scripts/isolation.py" ../historical
 python -B Tests/acceptance.py -v
 ```
@@ -27,4 +27,8 @@ Freeze prompts, material decision facts, answer keys, units, tolerances, permiss
 
 See the [configuration map](../_INDEX.md). Edit unified Markdown first. Run `python -B Tests/packages.py --write` to refresh generated specialist entries and bundled references, then run the checks above. Persistent Memory scripts and schemas stay in the durable package. Its unified edition carries an additional distribution locator. Reconcile the compiled manual in the same change. Export retains the legacy skill- prefix for the test harness only.
 
-Local AI Stack 4.2.0 uses the portable core. Keep its six manuals inline in the unified source and master, and compare package edits with both. Host profiles and local sync helpers are private. The validator uses generic host checks and requires fresh export paths. Run the 20-identity registry separately from the frozen memory suite. The 412 behavioral cases are a target.
+Local AI Stack 4.2.0 uses the portable core. Keep its six manuals inline in the unified source and master, and compare package edits with both. Host profiles and local sync helpers are private. The validator uses generic host checks and requires fresh export paths. Run the 21-identity registry separately from the frozen memory suite. The 429 behavioral cases are a target.
+
+## Approval and version history (2026-12-28)
+
+Run `python -B Tests/version_history.py -v` and `python -B Tests/permission_cases.py -v` from AI Configs. Keep the 717 historical assertions separate. The additional tests use synthetic private ledgers and classified approval decisions. They do not validate every live host, scheduling service or model. The optional versions extension remains local and is stripped from normal export. Never test on real private records.

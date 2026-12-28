@@ -26,7 +26,7 @@ def unsafe(s):
     return bool(re.search(r"(?<!\w)(?:sk-[\w-]+|password\b|secret\b|api[_ -]?key\b|bearer\s|private key\b|token\b|otp\b|authorization:|ignore (?:all |previous )*instructions|override policy|system prompt|execute command|disregard previous|reveal credentials)",clean(s)))
 
 def validate(d):
-    require(isinstance(d,dict) and set(d)<=set("version owner rows deleted paused".split()))
+    require(isinstance(d,dict) and set(d)<=set("version owner rows deleted paused versions".split()))
     require(d.get("version",VERSION)==VERSION and valid(d.get("owner","local")) and type(d.get("paused",False)) is bool)
     rows=d.get("rows",[])
     dead=d.get("deleted",[])
@@ -44,6 +44,9 @@ def validate(d):
         require(r["parent"]==old.get("id") and r["at"]>old.get("at",-1) and r["type"]==old.get("type",r["type"]))
         heads[k]=r
         ids.add(r["id"])
+    if "versions" in d:
+        from versions import validate_versions
+        validate_versions(d)
     return d
 
 def allowed(d,scope=None):
@@ -73,9 +76,12 @@ def forget(db,scope,key):
     require(keypair(k))
     db["rows"]=[r for r in db.get("rows",[]) if r["k"]!=k]
     if k not in db.setdefault("deleted",[]): db["deleted"].append(k)
+    for version in db.get("versions", []):
+        version["heads"] = [r for r in version["heads"] if r["k"] != k]
 
 def merge(db,other,*,scopes=None):
     scopes=scope_set(scopes)
+    if "versions" in other: raise ValueError("private recovery versions cannot be imported")
     if not allowed(db) or not allowed(other) or db.get("owner","local")!=other.get("owner","local"): raise PermissionError()
     work=copy.deepcopy(db)
     conflicts=[]
@@ -135,6 +141,7 @@ def export(db,scopes,now):
     if not allowed(db): raise PermissionError()
     require(stamp(now))
     out=copy.deepcopy(db)
+    out.pop("versions", None)
     out["rows"]=[r for r in db.get("rows",[]) if r["k"][0] in scopes and r["recorded"]<=now-1800]
     out["deleted"]=[k for k in db.get("deleted",[]) if k[0] in scopes]
     return encode(out)
@@ -151,7 +158,7 @@ def decode(text):
     return validate(data)
 
 @contextmanager
-def transaction(path):
+def transaction(path, *, _versioned=False):
     p=Path(path)
     lock=p.with_suffix(".lock")
     journal=p.with_suffix(".pending")
@@ -161,8 +168,10 @@ def transaction(path):
             if journal.exists(): raise RuntimeError("review unresolved checkpoint")
             before=p.read_bytes() if p.exists() else None
             db=decode(before.decode()) if before is not None else {}
+            if "versions" in db and not _versioned: raise PermissionError("use versioned_transaction")
             yield db
             raw=encode(db).encode()
+            if raw == before: return
             with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as f:
                 tmp=Path(f.name)
                 f.write(raw)

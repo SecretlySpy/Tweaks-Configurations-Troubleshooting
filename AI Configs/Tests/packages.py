@@ -46,8 +46,14 @@ for p in sources:
         if text.split('\n---\n', 1)[1] not in (BASE / 'master_command.md').read_text(encoding='utf-8'):
             raise ValueError('Local AI Stack compilation drift')
         continue
+    if name in ('persistent-memory', 'permission-asker'):
+        if text.split('\n---\n', 1)[1] not in (BASE / 'master_command.md').read_text(encoding='utf-8'):
+            raise ValueError(f'Compilation drift in {name}')
+    if name == 'permission-asker':
+        verify(folder / 'SKILL.md', text.encode())
+        continue
     if name == 'persistent-memory':
-        text = text.replace('Use the adjacent Persistent Memory.zip on Drive or ../Packaged Skill Files/persistent-memory/ in GitHub as bundle root. ', '')
+        text = text.replace('Use the compatibility Persistent Memory.zip at the AI Configs + Skills Drive root or ../Packaged Skill Files/persistent-memory/ in GitHub as bundle root. ', '')
     else:
         for control in ['AIO.md', 'AGENTS.md', 'Project-Operating-Directives.md']:
             text = text.replace('../../../' + control, 'references/' + control)

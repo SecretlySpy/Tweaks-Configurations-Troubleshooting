@@ -1,0 +1,12 @@
+interface:
+  display_name: Persistent Memory
+  short_description: Help with Persistent Memory tasks
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
