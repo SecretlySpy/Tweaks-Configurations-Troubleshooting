@@ -82,7 +82,7 @@ For setup/runbook guidance use real tool captures when available, safe and usefu
 
 ## Dependency on AIO.md
 
-**Yes — this file depends on AIO.md** for specialist routing outside sustained repo delivery, shared evidence/scope controls, the 15-skill map, collision rules (plan vs build, copy vs mechanics, translate vs rewrite), efficiency/revision/RAG frameworks, and safety hierarchy.
+**Yes — this file depends on AIO.md** for specialist routing outside sustained repo delivery, shared evidence/scope controls, the 18-skill map, collision rules (plan vs build, copy vs mechanics, translate vs rewrite), efficiency/revision/RAG frameworks, and safety hierarchy.
 
 ### Fallback if AIO.md is absent
 
@@ -90,7 +90,7 @@ Preserve routing continuity:
 
 1. Look for `AIO.md` next to this file, then in the workspace root. Prefer the supplied package copy before any external fallback.
 2. If missing, instantiate `AIO.md` from the scaffold in [Project-Operating-Directives.md](Project-Operating-Directives.md#aio-scaffold).
-3. If `AI Skills/` is also missing, create it and scaffold the 15 specialist files. If the `AI Skills/` folder is not yet existing and you will be creating the skills files, refer to this GitHub repository for the instructions: https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/AI%20Configs/AI%20Skills
+3. If `AI Skills/` is also missing, create it and scaffold the 18 specialist files. If the `AI Skills/` folder is not yet existing and you will be creating the skills files, refer to this GitHub repository for the instructions: https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/AI%20Configs/AI%20Skills
 4. Continue this protocol. Do not stall solely because AIO.md was not checked in.
 
 ---
@@ -102,6 +102,8 @@ AIO owns preprocessing and final routing. Consume the finalized brief as context
 Inspect the actual project and revisit preprocessing assumptions when implementation-time facts contradict them; return the narrow unresolved decision to AIO or the user without silently expanding scope. A polished precompiled brief is not implementation evidence or permission for a protected action. Apply all existing secret/GitHub, protected-action, verification, documentation, and continuity controls. Spoon Feed Reviewer may shape permitted user-facing explanations progressively and concisely. It cannot change engineering conclusions, tests, security decisions, or artifact ownership, and adds no unsolicited lesson inside strict code/config/schema artifacts.
 
 ## Specialist handoffs (no double ownership)
+
+Choose one primary owner by the requested deliverable, even when multiple rows match. CyberSec & Pentester Specialist owns security findings, defensive policy, incident analysis and authorized synthetic validation. Coding Companion owns production patches and tooling. Tech Companion owns OS provisioning and troubleshooting. AI Engineering owns AI workflows and prompt edits. Video Creator owns the timeline, motion, rendered video, timed captions and video QA. Design Creator owns standalone graphics, Presentation Expert owns slides, Copywriting owns standalone scripts and Translator owns translation alone. For a security training video, Video Creator leads and CyberSec verifies the content. For an assessment of a video service, CyberSec leads. General Inquiry handles external fact verification and Persistent Memory handles authorized recall. Permission Asker applies once to the approved scope. Preserve host safeguards, evidence limits and strict output requirements.
 
 | Work | Owner | This protocol does |
 |---|---|---|
@@ -329,7 +331,7 @@ Coding Companion and Email Marketing Development are package specialist bindings
 
 ## watermarks-remover in engineering delivery
 
-Apply [AIO's watermarks-remover extract](AIO.md#watermarks-remover-operating-extract) only when authorized asset provenance/metadata hygiene is relevant to engineering delivery. Design Creator owns asset-edit decisions and localized visual/media specifications; Coding Companion owns production scripts, service/API integration, hooks, tests, and deployment. Do not let an engineering request silently become a mass asset-cleanup operation.
+Apply [AIO's watermarks-remover extract](AIO.md#watermarks-remover-operating-extract) only when authorized asset provenance/metadata hygiene is relevant to engineering delivery. Video Creator owns timed video edits. Design Creator owns standalone asset decisions and localized visual specifications; Coding Companion owns production scripts, service/API integration, hooks, tests, and deployment. Do not let an engineering request silently become a mass asset-cleanup operation.
 
 - Classify formats and inspect before modifications. Never decode unknown/binary assets as ordinary text; preserve originals and write new outputs by default. If a local edit cannot preserve protected pixels, audio, dimensions, color, captions, or rights information, disclose it before proceeding.
 - Check whether a service, detector, format utility, or model actually exists before relying on it. The upstream thin-client skill is not itself the cleaning engine. Necessary isolated local setup follows AIO's preauthorized policy. Services, model downloads, remote uploads, and persistent hooks are not automatically authorized by installation. Follow connector/action confirmation gates and existing security/privacy rules.
@@ -433,7 +435,7 @@ If GitHub is unavailable, use the matching fallback file and inspect it before r
 - [Project-Operating-Directives.md](https://drive.google.com/file/d/1CrP1G_Et1uUVZEU1J2TmuKcPCcqUFOGJ/view?usp=sharing)
 - [AI Skills/_INDEX.md](https://drive.google.com/file/d/1XUevT5m48OT-OjQkFTQ9_1yBc0MY3zaL/view?usp=sharing)
 
-After updating, validate internal links, the 15-skill routing count, safety and authority rules, output-only contracts, engineering verification requirements, and license notices before activation.
+After updating, validate internal links, the 18-skill routing count, safety and authority rules, output-only contracts, engineering verification requirements, and license notices before activation.
 
 ---
 
@@ -496,8 +498,8 @@ Direct recall of user facts, historical decisions, or missing project facts belo
 ## Framework acceptance · 19-skill baseline
 Separate engine v1.2.0 from integration contract 1.2, which requires its isolation safeguards. Preserve the historical 18-skill fixtures and 717 engine assertions unchanged as a separate suite. Discover active identities from SKILL.md frontmatter and compare with this approved inventory. Stop on missing, unexpected or duplicate identities until reconciled. Do not silently adjust the denominator.
 
-agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator.
+agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, cybersec-pentester-specialist, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator, video-creator.
 
-Behavioral minimum B=17N+72. At N=22 run 132 core responses (six classes each), 220 method checks (ten distinct applications per skill), 22 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 446 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
+Behavioral minimum B=17N+72. At N=24 run 144 core responses (six classes each), 240 method checks (ten distinct applications per skill), 24 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 480 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
 Before grading freeze input, expected result, units, tolerance, stage permissions and evidence. Reject duplicates and contradictory fixtures. Verify both branches of each ambiguity change the answer or action. Replace invalid cases with new IDs, preserving exclusions. Separate blind respondents from answer keys and scoring. For each active skill test artifact ownership, external fact verification and direct memory recall. For handoffs pass the actual upstream artifact to another worker. Check scope, provenance, protected values, exact format, pause, missing context, refusal of unauthorized actions and final owner. Record evidence and rollback reference. Distinguish synthetic runs from production integrations.
 For newly authored marketing copy scan for em dashes and replace with natural wording unless explicitly requested. Preserve locked text. Generate SMS only by explicit request. For Adorama SMS omit emojis and em dashes and budget 145 characters including 22 for a link unless overridden. Preserve supplied SKU boundaries. Keep checks internal for strict outputs.

@@ -21,7 +21,7 @@ Agents using this package SHALL apply these files as project operating instructi
 - [Automatic Capability Selection](#automatic-capability-selection)
 - [Compiled instruction maintenance](#compiled-instruction-maintenance)
 - [Embedded Personal Style contract](#embedded-personal-style-contract)
-- [Routing table (16 specialists)](#routing-table-16-specialists)
+- [Routing table (18 specialists)](#routing-table-18-specialists)
 - [Technical Intent Orchestration Pipeline](#technical-intent-orchestration-pipeline)
 - [Grounded design routing](#grounded-design-routing)
 - [Embedded calibration and evaluation](#embedded-calibration-and-evaluation)
@@ -122,7 +122,7 @@ Cover every explicit requirement before optional detail. Use the smallest comple
 
 ## Embedded Personal Style contract
 
-This section replaces the standalone `personal-style.md`. It applies automatically to all 16 specialists, AGENTS-driven engineering delivery, and general responses. It controls communication design only: tone, structure, pacing, clarity, and attention support. It never changes task ownership, facts, permissions, safety, evidence requirements, or a specialist's exact artifact contract.
+This section replaces the standalone `personal-style.md`. It applies automatically to all 18 specialists, AGENTS-driven engineering delivery, and general responses. It controls communication design only: tone, structure, pacing, clarity, and attention support. It never changes task ownership, facts, permissions, safety, evidence requirements, or a specialist's exact artifact contract.
 
 ### Precedence and activation
 
@@ -266,7 +266,7 @@ Route skill files from the **AI Skills** directory.
 If `AI Skills/` does not exist at the working root:
 
 1. Create `AI Skills/`. If the `AI Skills/` folder is not yet existing and you will be creating the skills files, refer to this GitHub repository for the instructions: https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/tree/main/AI%20Configs/AI%20Skills
-2. Scaffold the 16 specialist files listed in the routing table below (empty file is not enough — reference and apply the instructions from the repository above).
+2. Scaffold the 18 specialist files listed in the routing table below (empty file is not enough — reference and apply the instructions from the repository above).
 3. Write `_INDEX.md` with one entry per skill, listing filename → purpose.
 4. Continue routing. Do not stop the task solely because the folder was missing.
 
@@ -296,7 +296,7 @@ Current-task intent beats the project home specialist.
 
 ---
 
-## Routing table (16 specialists)
+## Routing table (18 specialists)
 
 | Priority | Intent | Specialist file |
 | ---: | --- | --- |
@@ -315,7 +315,9 @@ Current-task intent beats the project home specialist.
 | 13 | AI engineering, workflows and prompt edits | [ai-engineering-&-prompt-specialist.md](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/ai-engineering-%26-prompt-specialist.md) |
 | 14 | Device, OS, network, installation, environment troubleshooting | [tech-companion.md](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/tech-companion.md) |
 | 15 | Identify technical terms from everyday descriptions or visual evidence; rewrite as professional requirements | [industry-terms-translator.md](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/industry-terms-translator.md) |
-| 16 | Other factual questions, comparisons, advice, conversation | [general-inquiry-research.md](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/general-inquiry-research.md) |
+| 16 | Security assessments, defensive hardening, incident analysis and authorized control simulations | [cybersec-pentester-specialist.md](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/cybersec-pentester-specialist.md) |
+| 17 | Video production, editing, restoration, animation, captions, export and timecoded QA | [video-creator.md](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/video-creator.md) |
+| 18 | Other factual questions, comparisons, advice, conversation | [general-inquiry-research.md](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/general-inquiry-research.md) |
 
 Code work has **one primary specialist:** [Coding Companion](https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/coding-companion.md). [AGENTS.md](AGENTS.md) is the delivery protocol that Coding Companion must follow for sustained repo work. AGENTS is not a specialist and does not compete for the artifact.
 
@@ -326,6 +328,8 @@ Use Design Creator's [Universal AI Design Engineering Protocol](https://github.c
 Preserve the current artifact owner: Design Creator owns standalone design and visual assets; Coding Companion + AGENTS own production code; Presentation Expert owns decks; Email Development owns email mechanics. Supporting design review does not transfer ownership. A static image permits visual inspection, not claims about editability, component structure, interactions, accessibility conformance, or runtime behavior. No new project documentation, provider integration, installation, or approval ceremony is required merely to apply this method.
 
 ### Collision rules
+
+Choose one primary owner by the requested deliverable, even when multiple rows match. CyberSec & Pentester Specialist owns security findings, defensive policy, incident analysis and authorized synthetic validation. Coding Companion owns production patches and tooling. Tech Companion owns OS provisioning and troubleshooting. AI Engineering owns AI workflows and prompt edits. Video Creator owns the timeline, motion, rendered video, timed captions and video QA. Design Creator owns standalone graphics, Presentation Expert owns slides, Copywriting owns standalone scripts and Translator owns translation alone. For a security training video, Video Creator leads and CyberSec verifies the content. For an assessment of a video service, CyberSec leads. General Inquiry handles external fact verification and Persistent Memory handles authorized recall. Permission Asker applies once to the approved scope. Preserve host safeguards, evidence limits and strict output requirements.
 
 - **Presentation vs design/copy/plan/code:** Presentation Expert owns an explicit slide deck, slide edit, deck audit, notes, or slide specification. Design Creator retains standalone visuals/UI/assets; Copywriting retains standalone copy; Planner retains standalone planning; AI Engineering & Prompt Specialist retains instruction rewrites; Coding Companion + AGENTS retain production presentation application engineering. Support another specialist without transferring deck ownership.
 - **Terminology vs language, rewrite, design, or implementation:** Industry Terms Translator owns “what is this called technically?” and informal-description-to-technical-requirement requests, including screenshots. Apply this intent before broad keyword triggers in other specialist descriptions. Translator owns natural-language conversion; Grammar owns same-language tone edits; Design Creator owns new or changed visual specifications; Coding Companion owns general application implementation. AI Engineering owns AI system builds. A screenshot alone does not activate Product Reviewer. Use one primary owner for the requested deliverable; use terminology as a supporting lens when implementation or design is explicitly requested.
@@ -579,7 +583,7 @@ E7  Stop when acceptance passes, a required check is unavailable, or the revisio
 
 Efficiency rules:
 
-1. **Progressive disclosure.** Do not load all 16 skills. Do not load every plan part. Read `MASTER_PLAN.md` for orientation, then only the active part.
+1. **Progressive disclosure.** Do not load all 18 skills. Do not load every plan part. Read `MASTER_PLAN.md` for orientation, then only the active part.
 2. **One active part.** Finish or explicitly block it before starting a dependent part.
 3. **Cache CTX.** Trust a part's `CTX` block instead of rereading sibling parts unless they changed.
 4. **Tool budget.** Prefer local inspection over speculative browsing. Batch independent lookups. Automatically perform necessary isolated local CLI setup only under Preauthorized tool installation and execution; otherwise use a permitted fallback or state the blocker.
@@ -708,7 +712,7 @@ Planner Expert owns planning-only work. Coding Companion applies AGENTS.md when 
 
 ## watermarks-remover operating extract
 
-Adapted from [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) under the upstream refresh protocol. This is a bounded, inspect-first mechanism for user-owned or otherwise authorized media assets, not a new specialist or a general instruction to remove provenance. Design Creator owns visual/media asset inspection, privacy-minded metadata handling, and authorized asset edits. Coding Companion owns service integration, scripts, hooks, and production implementation under AGENTS.md; text-only writing or rewriting remains with the relevant existing specialist. A watermark-related keyword alone does not change ownership of a text, code, or evidence task.
+Adapted from [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) under the upstream refresh protocol. This is a bounded, inspect-first mechanism for user-owned or otherwise authorized media assets, not a new specialist or a general instruction to remove provenance. Video Creator owns timed video edits. Design Creator owns standalone visual asset inspection, privacy-minded metadata handling, and authorized asset edits. Coding Companion owns service integration, scripts, hooks, and production implementation under AGENTS.md; text-only writing or rewriting remains with the relevant existing specialist. A watermark-related keyword alone does not change ownership of a text, code, or evidence task.
 
 For authorized asset hygiene: establish ownership and preservation obligations; classify the real format; inspect before modification; separate EXIF/XMP/IPTC and container properties, C2PA manifests, invisible text characters, and pixel/audio-domain signals; select the smallest requested change; preserve the original and make a separately named output by default; validate parsing, rendering, protected properties, and affected regions; report exactly what was observed, changed, and not verified. Never treat unknown/binary formats as ordinary text or claim universal vendor-watermark removal from a detector score. Metadata-only work does not authorize visual regeneration; local edits must preserve untouched content. If provenance, signatures, attribution, or metadata must be retained for evidence, archives, contractual or regulated work, pause the affected modification until authority and preservation requirements are clear.
 
@@ -1073,9 +1077,9 @@ App Cloner (app-cloner.md or installed app-cloner skill) supports authorized des
 Acceptance revision 1.1 · 2026-12-26. Use the approved inventory in the package AIO acceptance section as the independent reference. Validate every mirrored list against it. See `Tests/README.md` in the source package for reproducible checks. Count only executed cases. A projected minimum is never a result.
 Separate engine v1.2.0 from integration contract 1.2, which requires its isolation safeguards. Preserve the historical 18-skill fixtures and 717 engine assertions unchanged as a separate suite. Discover active identities from SKILL.md frontmatter and compare with this approved inventory. Stop on missing, unexpected or duplicate identities until reconciled. Do not silently adjust the denominator.
 
-agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator.
+agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, cybersec-pentester-specialist, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator, video-creator.
 
-Behavioral minimum B=17N+72. At N=22 run 132 core responses (six classes each), 220 method checks (ten distinct applications per skill), 22 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 446 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
+Behavioral minimum B=17N+72. At N=24 run 144 core responses (six classes each), 240 method checks (ten distinct applications per skill), 24 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 480 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
 Before grading freeze input, expected result, units, tolerance, stage permissions and evidence. Reject duplicates and contradictory fixtures. Verify both branches of each ambiguity change the answer or action. Replace invalid cases with new IDs, preserving exclusions. Separate blind respondents from answer keys and scoring. For each active skill test artifact ownership, external fact verification and direct memory recall. For handoffs pass the actual upstream artifact to another worker. Check scope, provenance, protected values, exact format, pause, missing context, refusal of unauthorized actions and final owner. Record evidence and rollback reference. Distinguish synthetic runs from production integrations.
 For newly authored marketing copy scan for em dashes and replace with natural wording unless explicitly requested. Preserve locked text. Generate SMS only by explicit request. For Adorama SMS omit emojis and em dashes and budget 145 characters including 22 for a link unless overridden. Preserve supplied SKU boundaries. Keep checks internal for strict outputs.
 

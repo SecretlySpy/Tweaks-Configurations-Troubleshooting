@@ -78,9 +78,11 @@ Keep these files together:
 - `AIO.md` — router + shared controls + efficiency / revision / RAG / Anti-Slop / Plannable / watermarks-remover / Graphify / Ponytail extracts
 - `AGENTS.md` — delivery protocol Coding Companion applies on repo work (depends on AIO.md; not a specialist)
 - `Project-Operating-Directives.md` — this file
-- `AI Skills/` — 16 specialist Markdown files, including `presentation-expert.md`
+- `AI Skills/` — 18 specialist Markdown files, including `presentation-expert.md`
 
-### The 16 specialists
+### The 18 specialists
+
+Choose one primary owner by the requested deliverable, even when multiple rows match. CyberSec & Pentester Specialist owns security findings, defensive policy, incident analysis and authorized synthetic validation. Coding Companion owns production patches and tooling. Tech Companion owns OS provisioning and troubleshooting. AI Engineering owns AI workflows and prompt edits. Video Creator owns the timeline, motion, rendered video, timed captions and video QA. Design Creator owns standalone graphics, Presentation Expert owns slides, Copywriting owns standalone scripts and Translator owns translation alone. For a security training video, Video Creator leads and CyberSec verifies the content. For an assessment of a video service, CyberSec leads. General Inquiry handles external fact verification and Persistent Memory handles authorized recall. Permission Asker applies once to the approved scope. Preserve host safeguards, evidence limits and strict output requirements.
 
 1. product-reviewer (`product-reviewer.md`)
 2. mathematical-inquiries (`mathematical-inquiries.md`)
@@ -97,9 +99,11 @@ Keep these files together:
 13. ai-engineering-prompt-specialist (`ai-engineering-&-prompt-specialist.md`)
 14. tech-companion (`tech-companion.md`)
 15. industry-terms-translator (`industry-terms-translator.md`)
-16. general-inquiry-research (`general-inquiry-research.md`)
+16. cybersec-pentester-specialist (`cybersec-pentester-specialist.md`)
+17. video-creator (`video-creator.md`)
+18. general-inquiry-research (`general-inquiry-research.md`)
 
-This ordering matches the active `AIO.md` routing table and `AI Skills/_INDEX.md`. The original fifteen remain unchanged in identity and ownership; Presentation Expert is the additional specialist. The numbered priorities select owners by **requested deliverable**, not by keyword or presumed skill quality.
+This ordering matches the active `AIO.md` routing table and `AI Skills/_INDEX.md`. Existing identities remain stable. CyberSec and Video Creator precede the general fallback. The numbered priorities select owners by **requested deliverable**, not by keyword or presumed skill quality.
 
 Supporting layers (not in the numeric AIO table): master routing and delivery protocols. Personal style is embedded in the three root instruction files and is not a separate file or skill.
 
@@ -131,7 +135,7 @@ If `AI Skills/` is missing:
 
 ```
 mkdir -p "AI Skills"
-# Recover all 16 specialist .md files from the current approved local package first; check the GitHub source for matching versions, and supply presentation-expert.md if that source still contains only the historical 15
+# Recover all 18 specialist .md files from the current approved local package first; check the GitHub source for matching versions, and supply presentation-expert.md if that source still contains only the historical 15
 # Write AI Skills/_INDEX.md
 ```
 
@@ -187,7 +191,7 @@ Existing directives in AIO, AGENTS, and this file remain authoritative. External
 
 | Source | What was integrated | What was not integrated | Wins if conflict |
 | --- | --- | --- | --- |
-| Existing AIO / AGENTS / this file | Active 16-specialist routing (historical 15 preserved), collision rules, GitHub secret rule, verification labels, handoff, SMS opt-in, reference mirroring | — | This package + host safety |
+| Existing AIO / AGENTS / this file | Active 18-specialist routing (historical 15 preserved), collision rules, GitHub secret rule, verification labels, handoff, SMS opt-in, reference mirroring | — | This package + host safety |
 | [anti-slop](https://github.com/miqdadbadjuber/anti-slop) default-branch `HEAD`, resolved and reviewed at update time | Purpose test; identity/character test; functional craftsmanship; truthful content; comment hygiene; optional liveliness dials; scoped Coding Companion and Email Marketing Development bindings | Installer, plugin manifests, mandatory full Delivery Gate on every reply, blanket tool bans, silent changes to approved email copy | Specialist output contracts, engineering evidence, email-client fallbacks, and user direction over aesthetic defaults |
 | [plannable](https://github.com/suntay44/plannable) default-branch `HEAD`, resolved and reviewed at update time | One-active-part, `@PlannablePlan v0.1` fields, evidence-before-complete, generated `PLAN_STATE.md`, verify ≠ security audit | CLI installation outside preauthorized policy, calling the format PlanPack, inferring unrequested features | Planner vs Coding collision rule; AGENTS verification still required for application behavior |
 | [watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover) default-branch `HEAD`, resolved and reviewed at update time | Inspect-first, format-aware, separately saved and validated media-asset hygiene under Design Creator; cautious detector claims; check-only automation defaults | Installation outside preauthorized scope; unapproved service/hook/model actions, text-rewrite takeover, remote transmission, silent overwrite, attribution evasion, guaranteed watermark removal | Host safety, user authority, rights/provenance preservation, Design Creator localized edits; Coding owns production integration |
@@ -210,7 +214,7 @@ Coding Companion and Email Marketing Development retain their existing Anti-Slop
 
 ## watermarks-remover integration and ownership
 
-This is an external operating extract, not an additional specialist. Keep the active 16-specialist routing table unchanged. Design Creator owns visual/media asset decisions, authorized metadata-hygiene specifications and localized edits; Coding Companion owns production integration and verification of services/scripts/hooks; text-only tasks retain their existing owners. Route by the requested artifact, not merely the word “watermark.” The Design Creator skill carries task-level instructions; AIO holds the shared extract; AGENTS binds engineering work; this file records reconciliation and refresh policy. The upstream thin-client skill does not install its HTTP service in this package.
+This is an external operating extract, not an additional specialist. Keep the active 18-specialist routing table unchanged. Video Creator owns timed video edits. Design Creator owns standalone visual asset decisions, authorized metadata-hygiene specifications and localized edits; Coding Companion owns production integration and verification of services/scripts/hooks; text-only tasks retain their existing owners. Route by the requested artifact, not merely the word “watermark.” The Design Creator skill carries task-level instructions; AIO holds the shared extract; AGENTS binds engineering work; this file records reconciliation and refresh policy. The upstream thin-client skill does not install its HTTP service in this package.
 
 ## Graphify and Ponytail integration and ownership
 
@@ -218,7 +222,7 @@ These are external operating extracts, not additional specialists or installed p
 
 ## Modern Web Guidance integration and ownership
 
-AIO owns the conditional operating extract; Coding Companion owns browser implementation and runtime verification; Design Creator owns visual/interaction specifications and scoped prototypes; AGENTS binds sustained engineering checks. The upstream `modern-web-guidance` skill and `chrome-extensions` pack are source packages, not extra primary specialists in this 16-specialist router. Portable exports retain the source link and task-time lookup instructions rather than copying the full upstream guide corpus or claiming a CLI was installed. Keep HTML email, MJML, VML, and ESP validation under Email Marketing Development. Package updates recheck the upstream default branch and license; current guide compatibility and privacy/telemetry behavior require task-time verification.
+AIO owns the conditional operating extract; Coding Companion owns browser implementation and runtime verification; Design Creator owns visual/interaction specifications and scoped prototypes; AGENTS binds sustained engineering checks. The upstream `modern-web-guidance` skill and `chrome-extensions` pack are source packages, not extra primary specialists in this 18-specialist router. Portable exports retain the source link and task-time lookup instructions rather than copying the full upstream guide corpus or claiming a CLI was installed. Keep HTML email, MJML, VML, and ESP validation under Email Marketing Development. Package updates recheck the upstream default branch and license; current guide compatibility and privacy/telemetry behavior require task-time verification.
 
 ## Presentation Expert integration and ownership
 
@@ -262,7 +266,7 @@ If the user supplies a related document or file, extract supported details into 
 
 ## Package maintenance and activation
 
-- The active package contains 16 specialist Markdown files, including `presentation-expert.md`, plus `_INDEX.md` in `AI Skills/`, alongside the three root instruction files. Personal style is embedded in the root files; do not recreate `personal-style.md`.
+- The active package contains 18 specialist Markdown files, including `presentation-expert.md`, plus `_INDEX.md` in `AI Skills/`, alongside the three root instruction files. Personal style is embedded in the root files; do not recreate `personal-style.md`.
 - Strip only terminal numeric upload suffixes such as `(2)` or `(3)` from filenames. Preserve `language-translator.md`; its frontmatter name remains `translator`.
 - Read the supplied files before editing. Preserve existing mandatory, safety, authority, design-mirroring, SMS opt-in, and confidentiality sections; update routing, counts, paths, and task-specific integration without removing them.
 - Maintain the new skill as a self-contained installable `SKILL.md`; the portable `industry-terms-translator.md` carries identical instructions. File packaging alone does not activate every included specialist or update other platforms.
@@ -276,7 +280,7 @@ Local consolidated edition: 2026-10-17.2. This section absorbs the useful packag
 
 ### Ownership and portability
 
-AIO is canonical for expanded T5a/T5b orchestration, the original fifteen bounded calibration examples and the current sixteen primary routing entries, domain calibration, the exact deeper-not-bigger lens, directness, prompt-injection resistance, evaluation separation, and declared-versus-tested coverage. AGENTS binds engineering and maintenance verification. This file owns package application, portability, and conflict precedence. The index points to embedded sections, not extra documentation files. Existing specialist primary routes, exact outputs, and safeguards remain unchanged.
+AIO is canonical for expanded T5a/T5b orchestration, the original fifteen bounded calibration examples and the current eighteen primary routing entries, domain calibration, the exact deeper-not-bigger lens, directness, prompt-injection resistance, evaluation separation, and declared-versus-tested coverage. AGENTS binds engineering and maintenance verification. This file owns package application, portability, and conflict precedence. The index points to embedded sections, not extra documentation files. Existing specialist primary routes, exact outputs, and safeguards remain unchanged.
 
 The **2026-10-18 repository baseline** supplied three root files, one canonical AI Skills/_INDEX.md, and fifteen specialist files, including Product Reviewer. The **active 2026-10-20 package** additionally includes `presentation-expert.md`. Preserve all original identities, primary routes, exact output contracts, and rating/honesty safeguards. Baseline counts are historical and must not overwrite current routing. File presence does not establish activation or installed runtime capability.
 
@@ -308,7 +312,7 @@ Use this when AGENTS.md must instantiate a missing AIO.md:
 
 1. Copy the current `AIO.md` from this package if available.
 2. Otherwise write a minimal AIO.md containing:
-   - the current **16-row** routing table, including Presentation Expert at priority 5 and all original fifteen specialist identities
+   - the current **18-row** routing table, including Presentation Expert at priority 5 and all original fifteen specialist identities
    - primary/supporting invocation and the T0–T11 sequence under Technical Intent Orchestration portability above, including T5a/T5b, existing bounded supporting lenses, the original fifteen-skill calibration baseline, embedded calibration/evaluation, directness/trust controls, domain coverage, both AI Engineering & Prompt Specialist roles, proportional planning, source-phrase ambiguity, silent intermediate results, and the Spoon Feed Technical Explanation Layer
    - AI Skills directory rules
    - collision rules (presentation vs standalone design/copy/research/planning/prompt/code; plan vs build; terminology vs language/rewrite/design/build; translate vs rewrite; copy vs mechanics; SMS opt-in)
@@ -317,7 +321,7 @@ Use this when AGENTS.md must instantiate a missing AIO.md:
    - host/safety hierarchy (cannot lower guardrails)
    - pointer back to this file
 
-Do not invent extra specialists. Do not omit Presentation Expert, Translator, or Industry Terms Translator from the current sixteen. Historical fifteen-skill evaluation fixtures are not a directive to revert the current router.
+Do not invent extra specialists. Do not omit Presentation Expert, Translator, or Industry Terms Translator from the current eighteen. Historical fifteen-skill evaluation fixtures are not a directive to revert the current router.
 
 ---
 
@@ -363,7 +367,7 @@ Use these only when GitHub is unavailable. Verify the filename and inspect the c
 - [Project-Operating-Directives.md](https://drive.google.com/file/d/1CrP1G_Et1uUVZEU1J2TmuKcPCcqUFOGJ/view?usp=sharing)
 - [AI Skills/_INDEX.md](https://drive.google.com/file/d/1XUevT5m48OT-OjQkFTQ9_1yBc0MY3zaL/view?usp=sharing)
 
-After retrieval, verify the three root files, `_INDEX.md`, all **16 active** specialist filenames including `presentation-expert.md`, routing links, required safety and authority sections, output-only contracts, and license notices. If the retrieved snapshot only has the older fifteen, preserve/recover the additional current specialist from the approved local package instead of downgrading. File replacement alone does not activate instructions in a target platform.
+After retrieval, verify the three root files, `_INDEX.md`, all **18 active** specialist filenames including `presentation-expert.md`, routing links, required safety and authority sections, output-only contracts, and license notices. If the retrieved snapshot only has the older fifteen, preserve/recover the additional current specialist from the approved local package instead of downgrading. File replacement alone does not activate instructions in a target platform.
 
 ---
 
@@ -377,7 +381,7 @@ Baseline: SecretlySpy/Tweaks-Configurations-Troubleshooting, commit e64d0ae75b77
 
 ## Presentation Expert package reconciliation — 2026-10-20
 
-Current active package: `AIO.md` revision 1.19.0, `AGENTS.md` revision 2.9.3, `AI Skills/_INDEX.md` account revision 1.5.1, `presentation-expert.md` version 1.0.0, and Project Operating Directives revision 1.17.3. Distinguish the sixteen primary specialists from the shared Persistent Memory skill and the two registered controls AIO and AGENTS. Recover the shared skill with its scripts and references from `AI Skills/Durable Skills/Packaged Skill Files/persistent-memory/`. Earlier provenance, upstream baseline counts, and the original 90 calibration-case specifications describe their recorded historical state, not current routing. This revision updates instructions and packaging only; it does not assert native skill activation, other-platform synchronization, model evaluations, or external tool installation.
+Current active package: `AIO.md` revision 1.19.0, `AGENTS.md` revision 2.9.3, `AI Skills/_INDEX.md` account revision 1.5.1, `presentation-expert.md` version 1.0.0, and Project Operating Directives revision 1.17.3. Distinguish the eighteen primary specialists from the four Durable Skills and the two registered controls AIO and AGENTS. Recover the shared skill with its scripts and references from `AI Skills/Durable Skills/Packaged Skill Files/persistent-memory/`. Earlier provenance, upstream baseline counts, and the original 90 calibration-case specifications describe their recorded historical state, not current routing. This revision updates instructions and packaging only; it does not assert native skill activation, other-platform synchronization, model evaluations, or external tool installation.
 
 ## AI engineering routing
 
@@ -412,9 +416,9 @@ App Cloner (app-cloner.md or installed app-cloner skill) supports authorized des
 Acceptance revision 1.1 · 2026-12-26. Use the approved inventory in the package AIO acceptance section as the independent reference. Validate every mirrored list against it. See `Tests/README.md` in the source package for reproducible checks. Count only executed cases. A projected minimum is never a result.
 Separate engine v1.2.0 from integration contract 1.2, which requires its isolation safeguards. Preserve the historical 18-skill fixtures and 717 engine assertions unchanged as a separate suite. Discover active identities from SKILL.md frontmatter and compare with this approved inventory. Stop on missing, unexpected or duplicate identities until reconciled. Do not silently adjust the denominator.
 
-agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator.
+agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, cybersec-pentester-specialist, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator, video-creator.
 
-Behavioral minimum B=17N+72. At N=22 run 132 core responses (six classes each), 220 method checks (ten distinct applications per skill), 22 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 446 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
+Behavioral minimum B=17N+72. At N=24 run 144 core responses (six classes each), 240 method checks (ten distinct applications per skill), 24 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 480 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
 Before grading freeze input, expected result, units, tolerance, stage permissions and evidence. Reject duplicates and contradictory fixtures. Verify both branches of each ambiguity change the answer or action. Replace invalid cases with new IDs, preserving exclusions. Separate blind respondents from answer keys and scoring. For each active skill test artifact ownership, external fact verification and direct memory recall. For handoffs pass the actual upstream artifact to another worker. Check scope, provenance, protected values, exact format, pause, missing context, refusal of unauthorized actions and final owner. Record evidence and rollback reference. Distinguish synthetic runs from production integrations.
 For newly authored marketing copy scan for em dashes and replace with natural wording unless explicitly requested. Preserve locked text. Generate SMS only by explicit request. For Adorama SMS omit emojis and em dashes and budget 145 characters including 22 for a link unless overridden. Preserve supplied SKU boundaries. Keep checks internal for strict outputs.
 

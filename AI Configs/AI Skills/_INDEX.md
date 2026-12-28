@@ -37,7 +37,9 @@ Account revision: 1.5.1 · Updated: 2026-11-22 (Europe/London)
 | 13 | `ai-engineering-&-prompt-specialist.md` | AI engineering, agent setup and prompt improvement | Improving a prompt; return the improved prompt unless the user asks for explanation or options |
 | 14 | `tech-companion.md` | Device, OS, network, installation, driver, and environment troubleshooting | Diagnosing consumer/professional technology, operating system, network, or setup issues |
 | 15 | `industry-terms-translator.md` | Everyday descriptions or visual observations into canonical professional terminology | Identifying the technical name for something, converting informal descriptions into technical requirements, or terminology mapping |
-| 16 | `general-inquiry-research.md` | General questions, explanations, research, comparisons, advice, fact-checking, and casual conversation | Factual questions, research, recommendations, comparisons, or conversations not owned by a more specific specialist |
+| 16 | `cybersec-pentester-specialist.md` | CyberSec & Pentester Specialist | Security assessments, defensive hardening, incident analysis and authorized control simulations |
+| 17 | `video-creator.md` | Video Creator | Video production, editing, restoration, animation, captions, export and timecoded QA |
+| 18 | `general-inquiry-research.md` | General questions, explanations, research, comparisons, advice, fact-checking, and casual conversation | Factual questions, research, recommendations, comparisons, or conversations not owned by a more specific specialist |
 
 ## Supporting root files
 
@@ -48,6 +50,8 @@ Account revision: 1.5.1 · Updated: 2026-11-22 (Europe/London)
 | `Project-Operating-Directives.md` | Package-wide operating directives | Resolving package conflicts, recovering missing files, enforcing safety boundaries, specialist handoff, and portable multi-environment use |
 
 ## Routing safeguards
+
+Choose one primary owner by the requested deliverable, even when multiple rows match. CyberSec & Pentester Specialist owns security findings, defensive policy, incident analysis and authorized synthetic validation. Coding Companion owns production patches and tooling. Tech Companion owns OS provisioning and troubleshooting. AI Engineering owns AI workflows and prompt edits. Video Creator owns the timeline, motion, rendered video, timed captions and video QA. Design Creator owns standalone graphics, Presentation Expert owns slides, Copywriting owns standalone scripts and Translator owns translation alone. For a security training video, Video Creator leads and CyberSec verifies the content. For an assessment of a video service, CyberSec leads. General Inquiry handles external fact verification and Persistent Memory handles authorized recall. Permission Asker applies once to the approved scope. Preserve host safeguards, evidence limits and strict output requirements.
 
 - Use one primary specialist for each requested artifact. Add a supporting lens only when it materially improves the result.
 - Current task intent and requested deliverable outrank the Project's default specialist.
@@ -63,7 +67,7 @@ Account revision: 1.5.1 · Updated: 2026-11-22 (Europe/London)
 
 ## Technical Intent Orchestration discovery
 
-AIO owns the T0–T11 pre-routing pipeline. Its supporting contributors are Language Translator, Grammar Corrector, Industry Terms Translator, AI Engineering & Prompt Specialist (Requirement Compiler and Execution Brief Compiler), proportional Planner Expert, and Spoon Feed Reviewer (Technical Explanation Layer). These are existing specialists acting as internal lenses, not six additional owners. Preserve every primary standalone format and stopping contract; final routing follows the requested artifact. The 16-row directory includes the original 15 specialists plus Presentation Expert. Read only contributors needed for the current task.
+AIO owns the T0–T11 pre-routing pipeline. Its supporting contributors are Language Translator, Grammar Corrector, Industry Terms Translator, AI Engineering & Prompt Specialist (Requirement Compiler and Execution Brief Compiler), proportional Planner Expert, and Spoon Feed Reviewer (Technical Explanation Layer). These are existing specialists acting as internal lenses, not six additional owners. Preserve every primary standalone format and stopping contract; final routing follows the requested artifact. The 18-row directory includes Presentation Expert, CyberSec & Pentester Specialist and Video Creator. Read only contributors needed for the current task.
 
 ## Portable privacy and verification discovery
 
@@ -85,7 +89,7 @@ Read the existing root files selectively:
 - [Directives: Embedded package application guidance](../Project-Operating-Directives.md#embedded-package-application-guidance) — package application, distribution limits, and portability.
 - [AGENTS: Calibrated engineering lenses and embedded maintenance validation](../AGENTS.md#calibrated-engineering-lenses-and-embedded-maintenance-validation) — engineering binding, maintenance checks, and the build record.
 
-Each supplied specialist embeds its Domain calibration and bounded support section. These are references to existing files, not additional skills. No separate calibration, README, or validation Markdown file is required. Product Reviewer is present in the repository snapshot; preserve its rating checkpoint and evidence/firsthand-experience boundaries. The original fifteen specialist contracts remain unchanged; the current route count is sixteen. No model trial, training job, security guarantee, or installation is implied.
+Each supplied specialist embeds its Domain calibration and bounded support section. These are references to existing files, not additional skills. No separate calibration, README, or validation Markdown file is required. Product Reviewer is present in the repository snapshot; preserve its rating checkpoint and evidence/firsthand-experience boundaries. The original fifteen specialist contracts remain unchanged; the current route count is eighteen. No model trial, training job, security guarantee, or installation is implied.
 
 ## Portable setup and expanded external-source discovery
 
@@ -102,7 +106,7 @@ The original fifteen specialist files, including Product Reviewer, are the 2026-
 - Keep this index in `AI Skills/_INDEX.md`.
 - Update an entry whenever a specialist file is added, renamed, removed, or materially repurposed.
 - Preserve the actual filename `language-translator.md`, even though its internal/frontmatter skill name may be `translator`.
-- Keep the 16 specialist sources and all four durable sources in the indexed category folders under AI Skills. Retain the root files: `AIO.md`, `AGENTS.md`, and `Project-Operating-Directives.md`.
+- Keep the 18 specialist sources and all four durable sources in the indexed category folders under AI Skills. Retain the root files: `AIO.md`, `AGENTS.md`, and `Project-Operating-Directives.md`.
 - If a required specialist file is unavailable, state that it is unavailable and proceed with clearly labeled assumptions rather than inventing its missing detailed contract.
 - Pull the latest package through the upstream update procedure above; do not reintroduce static Anti-Slop or Plannable commit pins.
 
@@ -121,7 +125,7 @@ If GitHub is unavailable, use the verified fallback files:
 - [Project-Operating-Directives.md](https://drive.google.com/file/d/1CrP1G_Et1uUVZEU1J2TmuKcPCcqUFOGJ/view?usp=sharing)
 - [AI Skills/_INDEX.md](https://drive.google.com/file/d/1XUevT5m48OT-OjQkFTQ9_1yBc0MY3zaL/view?usp=sharing)
 
-Inspect every downloaded file before activation. Validate the 16 specialist filenames, this directory table, root links, safety and authority rules, exact output contracts, and license notices.
+Inspect every downloaded file before activation. Validate the 18 specialist filenames, this directory table, root links, safety and authority rules, exact output contracts, and license notices.
 
 
 ## Presentation Expert addition (2026-10-20)
@@ -169,15 +173,15 @@ App Cloner (app-cloner.md or installed app-cloner skill) supports authorized des
 Acceptance revision 1.1 · 2026-12-26. Use the approved inventory in the package AIO acceptance section as the independent reference. Validate every mirrored list against it. See `Tests/README.md` in the source package for reproducible checks. Count only executed cases. A projected minimum is never a result.
 Separate engine v1.2.0 from integration contract 1.2, which requires its isolation safeguards. Preserve the historical 18-skill fixtures and 717 engine assertions unchanged as a separate suite. Discover active identities from SKILL.md frontmatter and compare with this approved inventory. Stop on missing, unexpected or duplicate identities until reconciled. Do not silently adjust the denominator.
 
-agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator.
+agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, cybersec-pentester-specialist, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator, video-creator.
 
-Behavioral minimum B=17N+72. At N=22 run 132 core responses (six classes each), 220 method checks (ten distinct applications per skill), 22 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 446 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
+Behavioral minimum B=17N+72. At N=24 run 144 core responses (six classes each), 240 method checks (ten distinct applications per skill), 24 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 480 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
 Before grading freeze input, expected result, units, tolerance, stage permissions and evidence. Reject duplicates and contradictory fixtures. Verify both branches of each ambiguity change the answer or action. Replace invalid cases with new IDs, preserving exclusions. Separate blind respondents from answer keys and scoring. For each active skill test artifact ownership, external fact verification and direct memory recall. For handoffs pass the actual upstream artifact to another worker. Check scope, provenance, protected values, exact format, pause, missing context, refusal of unauthorized actions and final owner. Record evidence and rollback reference. Distinguish synthetic runs from production integrations.
 For newly authored marketing copy scan for em dashes and replace with natural wording unless explicitly requested. Preserve locked text. Generate SMS only by explicit request. For Adorama SMS omit emojis and em dashes and budget 145 characters including 22 for a link unless overridden. Preserve supplied SKU boundaries. Keep checks internal for strict outputs.
 
 ## Skill discovery and synchronization
 
-Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 16 Domain Specialist Skills and four Durable Skills have two representations each. AIO and AGENTS remain separate framework controls. Keep all 22 identities.
+Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 18 Domain Specialist Skills and four Durable Skills have two representations each. AIO and AGENTS remain separate framework controls. Keep all 24 identities.
 
 For authorized maintenance, retain the existing relevant-commit check. Map former flat files by the catalog below and the former `AI Configs/Persistent Memory/` bundle to the persistent-memory package. Match moves in place. Select exactly one representation per target. Use Unified MD Skill Files for Markdown hosts and the complete named directory from Packaged Skill Files for package hosts. A single Markdown upload cannot run bundled scripts. Provide shared controls and peer dependencies separately when required. Never register indexes, reference copies, templates, tests or compiled sections as additional skills.
 
@@ -187,6 +191,8 @@ Edit unified instructions first. Regenerate the corresponding package and affect
 |---|---|---|---|---|
 | `ai-engineering-prompt-specialist` | Domain Specialist Skills | `ai-engineering-&-prompt-specialist.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/ai-engineering-%26-prompt-specialist.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/ai-engineering-prompt-specialist/SKILL.md) |
 | `coding-companion` | Domain Specialist Skills | `coding-companion.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/coding-companion.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/coding-companion/SKILL.md) |
+| `cybersec-pentester-specialist` | Domain Specialist Skills | Added in this release | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/cybersec-pentester-specialist.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/cybersec-pentester-specialist/SKILL.md) |
+| `video-creator` | Domain Specialist Skills | Added in this release | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/video-creator.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/video-creator/SKILL.md) |
 | `copywriting` | Domain Specialist Skills | `copywriting.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/copywriting.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/copywriting/SKILL.md) |
 | `design-creator` | Domain Specialist Skills | `design-creator.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/design-creator.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/design-creator/SKILL.md) |
 | `email-marketing-development` | Domain Specialist Skills | `email-marketing-development.md` | [Markdown](Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/email-marketing-development.md) | [Package](Domain%20Specialist%20Skills/Packaged%20Skill%20Files/email-marketing-development/SKILL.md) |

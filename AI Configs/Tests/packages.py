@@ -31,6 +31,21 @@ for p in sources:
     name = identity(p)
     folder = p.parents[1] / 'Packaged Skill Files' / name
     text = p.read_bytes().decode()
+    if name in ('cybersec-pentester-specialist', 'video-creator'):
+        import re
+        entry, *parts = re.split(r'\n<a id="' + name + r'-[a-z0-9-]+"></a>\n\n', text)
+        modules = sorted([f for f in folder.glob('*/*.md') if f.name not in ('AIO.md','AGENTS.md','Project-Operating-Directives.md')])
+        if len(parts) != len(modules) or len(parts) != 10:
+            raise ValueError('Missing specialist modules')
+        for module, part in zip(modules, parts):
+            anchor = name + '-' + module.stem
+            if text.count('<a id="' + anchor + '"></a>') != 1 or '(#'+anchor+')' not in entry:
+                raise ValueError('Broken inline reference '+anchor)
+            entry = entry.replace('(#'+anchor+')', '('+module.relative_to(folder).as_posix()+')')
+            verify(module,part.removesuffix('\n').encode())
+        if text.split('\n---\n',1)[1] not in (BASE/'master_command.md').read_text():
+            raise ValueError('Master drift '+name)
+        text = entry
     if name == 'app-cloner':
         import subprocess
         import tempfile
