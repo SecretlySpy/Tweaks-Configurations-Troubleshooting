@@ -1,6 +1,7 @@
 """Generate a standalone external clone badge SVG from a trusted PNG; no OS changes."""
 import argparse
 import base64
+import io
 from pathlib import Path
 import struct
 
@@ -59,11 +60,70 @@ def write_svg(source, output, number, size):
         out.write(svg)
 
 
+def write_raster(source, output, number, size, font_path):
+    """Optional Pillow PNG/ICO output. Explicit trusted font, no vendor changes."""
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
+    source, output, font_path = Path(source), Path(output), Path(font_path)
+    ext = output.suffix.lower()
+    badge_spec(number, size)
+    if ext not in ('.png', '.ico') or source.resolve() == output.resolve():
+        raise ValueError('choose a distinct fresh .png or .ico destination')
+    if ext == '.ico' and size != 256:
+        raise ValueError('ICO requires size 256; generates seven distinct frames')
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
+    if source.stat().st_size > MAX_PNG_BYTES:
+        raise ValueError('PNG too large')
+    with source.open('rb') as inp:
+        png = inp.read(MAX_PNG_BYTES + 1)
+    # Header/size bounds first, then actual PNG decoding by Pillow.
+    render_svg(png, number, size)
+    with Image.open(io.BytesIO(png)) as im:
+        if im.format != 'PNG' or getattr(im, 'n_frames', 1) != 1:
+            raise ValueError('expected a single-frame PNG')
+        im.load()
+        base = im.convert('RGBA')
+
+    def frame(s):
+        scale = 4
+        g = badge_spec(number, s)
+        canvas = Image.new('RGBA', (s*scale, s*scale))
+        scaled = ImageOps.contain(base, canvas.size, Image.Resampling.LANCZOS)
+        canvas.alpha_composite(scaled, ((canvas.width-scaled.width)//2, (canvas.height-scaled.height)//2))
+        draw = ImageDraw.Draw(canvas)
+        c, radius = g['center']*scale, g['diameter']*scale/2
+        ring = g['ring']*scale
+        draw.ellipse((c-radius-ring/2,c-radius-ring/2,c+radius+ring/2,c+radius+ring/2),
+                     fill='#FFFFFF')
+        draw.ellipse((c-radius+ring/2,c-radius+ring/2,c+radius-ring/2,c+radius-ring/2),
+                     fill=g['color'])
+        font = ImageFont.truetype(str(font_path), max(1,round(g['font_size']*scale)))
+        stroke = max(1,round(max(.35,g['font_size']*.065)*scale))
+        left,top,right,bottom=draw.textbbox((0,0),g['label'],font=font,stroke_width=stroke)
+        draw.text((c-(left+right)/2,c-(top+bottom)/2),g['label'],font=font,
+                  fill='#FFFFFF',stroke_width=stroke,stroke_fill='#202020')
+        return canvas.resize((s,s),Image.Resampling.LANCZOS)
+
+    buf = io.BytesIO()
+    if ext == '.ico':
+        sizes=(16,24,32,48,64,128,256)
+        frames=[frame(s) for s in sizes]
+        frames[-1].save(buf,format='ICO',sizes=[(s,s) for s in sizes],append_images=frames[:-1])
+    else:
+        frame(size).save(buf,format='PNG')
+    with output.open('xb') as out:
+        out.write(buf.getvalue())
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('number', type=int)
     parser.add_argument('size', type=int)
+    parser.add_argument('--font', type=Path, help='explicit trusted font for optional Pillow PNG/ICO output')
     args = parser.parse_args()
-    write_svg(args.source, args.output, args.number, args.size)
+    if args.font is not None:
+        write_raster(args.source,args.output,args.number,args.size,args.font)
+    else:
+        write_svg(args.source,args.output,args.number,args.size)

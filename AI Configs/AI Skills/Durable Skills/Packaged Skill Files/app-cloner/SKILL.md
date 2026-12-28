@@ -12,7 +12,7 @@ compatibility: >-
   Codex, Grok Build, Claude Code, Cursor, Gemini CLI, GitHub Copilot, and
   sandboxed cloud agents on Windows, macOS, Linux, ChromeOS, and BSD/POSIX.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   portable: "true"
   platforms: "windows,macos,linux,chromeos,posix"
 ---
@@ -106,6 +106,8 @@ Never declare a clone complete without observed verification of all six checks:
 
 **Verified on the user's Windows device (2026-12-28):** The user explicitly confirmed Antigravity's successful real-device cloning report for both Antigravity and ChatGPT Desktop. Treat these as verified successful local clone outcomes, with Antigravity's handover as implementation evidence. Exact app/OS builds, independently replayed checks and per-feature evidence for ChatGPT Desktop were not provided. Do not treat a local workaround as a supported universal procedure or infer that every six-point gate was independently measured. Keep testing open for other builds, devices, operating systems and applications. Run the specific app's six gates on the actual target before making new success claims. See [ai-agent-apps-catalog.md](./references/ai-agent-apps-catalog.md) for the parameterized reference blueprint and limitations.
 
+**1.1.2 sandbox qualification (2026-12-28):** 39 executable checks covering twenty hypothetical platform-policy cases, eight synthetic app-named workloads (not vendor schemas), six fault-injection/recovery fixtures, two Linux filesystem/process tests, one numeric-input regression and two raster icon tests. Linux Bubblewrap user/PID/IPC/mount isolation passed against synthetic files; the environment blocked D-Bus session startup and network namespace creation, so neither private keyrings nor network isolation was verified. No native app or other OS was run. Windows user-confirmed outcomes above remain unchanged. See the integration evidence for reproducible details.
+
 ## Cross-OS Quick Decision Matrix
 
 | OS | Best Credential Isolation | Storage & 4-Path Redirection | Update Parity Mechanism | Primary Gotcha |
@@ -120,7 +122,7 @@ Never declare a clone complete without observed verification of all six checks:
 
 ## Automated QA, Unified Compilation & Portable Export
 
-Use a fresh export directory named app-cloner, a fresh optional ZIP path, and a fresh unified Markdown path. The helper refuses existing destinations; choose another output path and do not delete or overwrite user content. Use `python3 scripts/badges.py trusted.png new-badge.svg 2 64` for a fresh external icon fixture (trusted input, no native app changes). Run `scripts/validate-and-export.py` after any edit to verify all 7 QA gates, compile a single-file edition, or export a standalone portable `.zip`:
+Use a fresh export directory named app-cloner, a fresh optional ZIP path, and a fresh unified Markdown path. The helper refuses existing destinations; choose another output path and do not delete or overwrite user content. Use `python3 scripts/badges.py trusted.png new-badge.svg 2 64` for a fresh external icon fixture (trusted input, no native app changes). If an SVG rasterizer is unavailable, the optional Pillow helper accepts an explicit trusted font and can directly write a fresh PNG or seven-frame ICO, e.g. `python3 scripts/badges.py trusted.png new-badge.ico 2 256 --font /path/to/trusted-bold.ttf`. Pillow is optional; do not install it without existing authorization. Check native icon display independently. Run `scripts/validate-and-export.py` after any edit to verify all 7 QA gates, compile a single-file edition, or export a standalone portable `.zip`:
 
 ```bash
 python3 scripts/validate-and-export.py --qa

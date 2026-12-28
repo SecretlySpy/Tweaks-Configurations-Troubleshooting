@@ -27,7 +27,12 @@ def merge_preferences(source, destination, approved_keys):
         if key in TEXT_KEYS:
             if type(value) is not str or not value.strip() or len(value)>128 or any(ord(c)<32 for c in value):
                 raise ValueError("invalid text preference")
-        elif type(value) not in (int,float) or not math.isfinite(value) or value<=0:
-            raise ValueError("invalid numeric preference")
+        else:
+            try:
+                valid = type(value) in (int, float) and math.isfinite(value) and value > 0
+            except OverflowError:
+                valid = False
+            if not valid:
+                raise ValueError("invalid numeric preference")
         proposal.setdefault("userSettings", {})[key] = value
     return proposal

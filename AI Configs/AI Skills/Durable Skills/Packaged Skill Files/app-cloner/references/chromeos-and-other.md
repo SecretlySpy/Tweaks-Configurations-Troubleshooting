@@ -20,7 +20,7 @@ ChromeOS spans three distinct app runtimes; detect which runtime hosts the targe
      - If `noexec` or no-symlink FUSE blocks binaries/profiles: **route large data, Downloads, Workspaces, and authorized project-only data onto the removable SSD if it satisfies private-storage controls** while keeping the tiny executable launcher/runtime sockets inside Crostini's NVMe/SSD container — and **explain this exact ChromeOS FUSE constraint to the user before placing runtime files on Crostini's primary container storage!**
 2. **Isolation & Update Parity:**
    - Use the supported Linux `HOME` + `XDG_*` + `TMPDIR` + `XDG_DOWNLOAD_DIR` + private `dbus-run-session` pattern from [linux.md](./linux.md).
-   - Shared `apt`/Flatpak binaries in `/usr` or `/opt` stay automatically updated for every clone.
+   - Shared supported `apt`/Flatpak binaries may inherit official updates; verify actual package runtime, compatibility and independent sessions.
    - Register a distinct `~/.local/share/applications/<clone>.desktop` file (ChromeOS Launcher automatically surfaces Crostini `.desktop` entries!).
 
 ### Runtime B — Android Apps Inside ChromeOS (ARCVM)

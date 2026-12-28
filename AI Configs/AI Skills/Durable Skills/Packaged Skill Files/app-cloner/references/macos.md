@@ -38,7 +38,7 @@ For Electron/Chromium/native apps that store session tokens strictly inside `--u
 - Only if the vendor supports independent profiles, launch the verified approved app binary with `--user-data-dir="$CLONE_ROOT/UserData"`.
 
 ### Tier B — Full Keychain & Identity Isolation (AI Agent Apps & Unified OAuth Tokens)
-Apps like **Antigravity, ChatGPT Desktop, Claude Desktop, Cursor, and Electron OAuth apps** store login sessions in macOS **Keychain Services** (`SecItemAdd`/`SecItemCopyMatching`). Instances under one user may share the default keychain and collide; actual behavior must be verified.
+Apps such as **Antigravity, ChatGPT Desktop, Claude Desktop, Cursor, and Electron OAuth apps** may use macOS **Keychain Services** (`SecItemAdd`/`SecItemCopyMatching`); inspect the actual version and authorized local packaging rather than assuming each app uses the same mechanism. Instances under one user may share the default keychain and collide; actual behavior must be verified.
 
 **Two isolation paths on macOS:**
 1. Use a standard named user through System Settings > Users & Groups and Fast User Switching, with independently verified account and Keychain. Keep password entry interactive and do not hide accounts. Prefer OS-managed home/keychain paths, supported app storage on secondary APFS SSD, and ask before necessary system-volume placement. Verify data-only sharing through an explicitly scoped memory adapter or dedicated project store.

@@ -38,3 +38,22 @@ Antigravity 1.1.0 supplied a new visual identity framework and six-stage local c
 ### Qualification of the merged release
 
 Repository-side checks executed on 2026-12-28: App Cloner QA 7/7; App Cloner regression 12/12; badge fixtures 6/6; compiler parity across 20 source/package pairs; 66 deterministic routes across 22 identities; acceptance 6/6; version history 19/19; permission distribution 4/4; Local AI Stack QA 7/7; frozen historical memory engine 717 assertions. Independent reviewer re-ran package parity and both App Cloner suites without critical or important findings. Badge helper validates the trusted PNG header, dimensions and size rather than decoding every pixel. Small multi-digit icon legibility and native shell grouping remain device-dependent and must be checked visually. The full 446-case behavioral target has not been executed. These tests do not establish live application cloning or cross-model behavior beyond the user-confirmed device evidence above.
+
+## 1.1.2 sandbox qualification · 2026-12-28
+
+Executed `Tests/app_cloner_simulations.py -v` with installed Pillow and an explicitly selected trusted local bold font. Test count is 39, not an estimate of native application compatibility:
+
+| Group | Cases | Evidence |
+| --- | ---: | --- |
+| Windows Win32/MSIX | 4 | simulated reference policy |
+| macOS signed app | 4 | simulated reference policy |
+| Linux AppImage/Flatpak/native/Electron | 4 | simulated reference policy |
+| ChromeOS Crostini/ARCVM/managed | 4 | simulated reference policy |
+| BSD/POSIX ZFS/native/UID | 4 | simulated reference policy |
+| Eight app-named synthetic workloads | 8 | real disposable file writes; synthetic preference/identity schema and toy update |
+| Fault-injection recovery | 6 | real temporary-file staging/rollback; toy binary data |
+| Linux home-only negative control and Bubblewrap boundary | 2 | executed subprocess tests; synthetic profiles, XDG writes, restricted mounts, approved project writes, unrelated store not visible |
+| Numeric preference edge case | 1 | regression: oversized integer now rejected with ValueError instead of OverflowError |
+| Raster icon fixtures | 2 | actual Pillow PNG sizes and seven ICO frames; corrupt input rejection, output collision and source preservation |
+
+First run reproduced the overflow; fixed and retested. The installed SVG conversion tool could not start its missing delegate; direct optional Pillow raster generation now supplies an alternate tested path, with seven ICO sizes and PNG output. Rendered synthetic 64px badges visually reviewed, including one-, two- and three-digit labels; native taskbar and small multi-digit legibility still unverified. Private D-Bus failed to create its socket and Bubblewrap full network namespace failed to initialize; host restrictions remain unchanged. Do not count these two blocked capability probes as passing tests. No native apps, real credentials, OS accounts, GUI, keyring, package updates, native signature checks, or secondary physical-drive placement were tested. Antigravity and ChatGPT Desktop Windows device outcomes remain user-confirmed verified; all other device/app results remain open. The 446-case cross-model target remains unexecuted.

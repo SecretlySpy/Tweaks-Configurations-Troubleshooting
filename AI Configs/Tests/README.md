@@ -40,3 +40,7 @@ The package compiler is authoritative for the unified App Cloner edition. Run it
 ## App Cloner 1.1.1 update
 
 Run `python -B Tests/app_cloner_badges.py -v` in addition to all previous checks. The badge helper uses synthetic PNG inputs and exclusive external SVG writes; it does not test native shell display. Verify both user-confirmed Windows outcomes separately from automated fixture coverage. Other applications, versions, devices and operating systems remain open for device testing.
+
+## App Cloner 1.1.2 simulation and sandbox qualification
+
+Run `python -B Tests/app_cloner_simulations.py -v` from AI Configs. The twenty policy scenarios and eight application-named workloads are synthetic reference fixtures, not actual vendor schemas or app launches. Six toy file-transaction tests inject failures and check preserved baseline/identity. Linux Bubblewrap tests run only with its required capabilities; report skips. Raster tests require installed Pillow and an explicitly trusted test font selected through APP_CLONER_TEST_FONT; report skips rather than treating them as passes. No dependency downloads or native app installations are performed. Keep this suite separate from the full 446-case model behavioral target.

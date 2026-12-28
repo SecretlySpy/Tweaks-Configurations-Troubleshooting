@@ -54,7 +54,7 @@ Edit unified instructions first. Regenerate the corresponding package and affect
 | `persistent-memory` | Durable Skills | `persistent-memory.md` | [Markdown](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/persistent-memory.md) | [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/persistent-memory/SKILL.md) |
 | `local-ai-stack` | Durable Skills | New in this release | [Markdown](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/local-ai-stack.md) | [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/local-ai-stack/SKILL.md) |
 | `permission-asker` | Durable Skills | New in this release | [Markdown](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/permission-asker.md) | [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/permission-asker/SKILL.md) |
-| `app-cloner` | Durable Skills | 1.1.1 | [Markdown](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/app-cloner.md) | [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/app-cloner/SKILL.md) |
+| `app-cloner` | Durable Skills | 1.1.2 | [Markdown](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/app-cloner.md) | [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/app-cloner/SKILL.md) |
 | `planner-expert` | Domain Specialist Skills | `planner-expert.md` | [Markdown](AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/planner-expert.md) | [Package](AI%20Skills/Domain%20Specialist%20Skills/Packaged%20Skill%20Files/planner-expert/SKILL.md) |
 | `presentation-expert` | Domain Specialist Skills | `presentation-expert.md` | [Markdown](AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/presentation-expert.md) | [Package](AI%20Skills/Domain%20Specialist%20Skills/Packaged%20Skill%20Files/presentation-expert/SKILL.md) |
 | `product-reviewer` | Domain Specialist Skills | `product-reviewer.md` | [Markdown](AI%20Skills/Domain%20Specialist%20Skills/Unified%20MD%20Skill%20Files/product-reviewer.md) | [Package](AI%20Skills/Domain%20Specialist%20Skills/Packaged%20Skill%20Files/product-reviewer/SKILL.md) |
@@ -72,3 +72,7 @@ App Cloner (app-cloner.md or installed app-cloner skill) supports authorized des
 ## App Cloner 1.1.1 · 2026-12-28
 
 Adds Antigravity reference blueprint, external numbered clone icons, cross-platform visual identity and scoped update checks. Antigravity and ChatGPT Desktop cloning are verified by the user on the user’s Windows device; other apps/platforms/builds remain open for testing. See the App Cloner package/unified manual for evidence limits and Tests/App Cloner Integration.md for qualification. Existing identity, permission, memory and recovery ownership is unchanged.
+
+## App Cloner 1.1.2 · 2026-12-28
+
+Cross-platform synthetic qualification and observed Linux filesystem/IPC/PID namespace tests; optional direct PNG/ICO rendering and robust numeric preference rejection. Verified user-device Windows outcomes remain separate; no additional native application verification. D-Bus and network namespace checks were blocked in the sandbox. See the App Cloner package and integration evidence.
