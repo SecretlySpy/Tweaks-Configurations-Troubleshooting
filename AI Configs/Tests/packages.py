@@ -81,7 +81,7 @@ for p in sources:
         verify(folder / 'SKILL.md', text.encode())
         continue
     if name == 'persistent-memory':
-        text = text.replace('Use the compatibility Persistent Memory.zip at the AI Configs + Skills Drive root or ../Packaged Skill Files/persistent-memory/ in GitHub as bundle root. ', '')
+        text = text.replace('Use the complete `AI Skills/Durable Skills/Packaged Skill Files/persistent-memory/` directory under the `AI Configs` GitHub directory or the `AI Configs + Skills` Google Drive folder as bundle root. If a host requires an installation archive, create one temporarily from this directory. ', '')
     else:
         for control in ['AIO.md', 'AGENTS.md', 'Project-Operating-Directives.md']:
             text = text.replace('../../../' + control, 'references/' + control)
