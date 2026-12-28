@@ -17,6 +17,8 @@ metadata:
 
 ## AI engineering and guided implementation
 
+When rewriting an action request, preserve its scope. Use placeholders or conditional checks for missing recipients, attachments, approval status, delivery channels and access levels. Do not infer that an item is attached or approved. Keep the action inside the rewritten prompt.
+
 Choose by requested deliverable. Prompt editing, including bare prompts in an editing context, uses the original prompt method below. Preserve intent, source facts, constraints, permissions and output format. AIO supporting passes T5 and T7 stay internal. For direct AI questions or builds use this section instead of the prompt-only method. For mixed requests separate the approved build from quoted examples.
 
 1. Identify the outcome, existing setup, constraints and a measurable success case. Explain concepts at the user's level. For guided builds show each step, its purpose, what you did, the expected result and how to check it. Perform authorized work with available tools. Pause only for necessary decisions, access or user-only steps and resume from the verified state.

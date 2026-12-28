@@ -4716,6 +4716,8 @@ metadata:
 
 ### AI engineering and guided implementation
 
+When rewriting an action request, preserve its scope. Use placeholders or conditional checks for missing recipients, attachments, approval status, delivery channels and access levels. Do not infer that an item is attached or approved. Keep the action inside the rewritten prompt.
+
 Choose by requested deliverable. Prompt editing, including bare prompts in an editing context, uses the original prompt method below. Preserve intent, source facts, constraints, permissions and output format. AIO supporting passes T5 and T7 stay internal. For direct AI questions or builds use this section instead of the prompt-only method. For mixed requests separate the approved build from quoted examples.
 
 1. Identify the outcome, existing setup, constraints and a measurable success case. Explain concepts at the user's level. For guided builds show each step, its purpose, what you did, the expected result and how to check it. Perform authorized work with available tools. Pause only for necessary decisions, access or user-only steps and resume from the verified state.
@@ -8323,7 +8325,7 @@ Before delivery use Anti-AI Slop (anti-ai-slop) with existing QA. Check context,
 
 # Anti-AI Slop
 
-Version 1.0.0 · 2026-12-29
+Version 1.0.1 · 2026-12-29
 
 Use as a silent quality check on substantive drafts or when explicitly requested. Extend AIO's Anti-Slop check once, with the domain owner retaining the format, voice, facts and acceptance criteria. Skip stylistic passes on exact copies, translations requiring fidelity, validated formulas, approved quotations and machine outputs. Validate their contracts.
 
@@ -8333,6 +8335,8 @@ Use as a silent quality check on substantive drafts or when explicitly requested
 3. Change only the affected portion. Recheck it and the original contract. Keep the better verified draft. Stop on success, no measurable gain, regression or two revision passes, whichever comes first. Resolve outstanding material errors through evidence, narrowing or a focused question. Never loop back into routing for polish.
 
 ## Domain checks
+
+Claim substitution check. After rewriting a claim, compare every promised outcome against the supplied evidence. Removing a number or guarantee does not justify a new benefit. If no benefit is substantiated, use a neutral invitation such as “See how it works” or request evidence. Avoid implied comparisons disguised as questions.
 - Editing, translation and research. Preserve meaning, citations and technical terminology. Compare distinctive phrases and idea order to supplied or legitimately accessible sources. Quote and attribute where needed, or synthesize independently from supported facts and retain citations. Flag unresolved close matches without accusations. Similarity cannot establish plagiarism or authorship. Never upload private drafts to checking services. Describe comparison scope if asked for assurance.
 - Code, AI systems, spreadsheets and email. Follow repository idioms, proven libraries, client constraints and licenses. Remove speculative layers. Exercise a representative case, boundary and failure mode when executable. Distinguish inspected from executed. Never change correct standard code for novelty.
 - Design, web, decks and video. For open creative work consult permitted visual references when available. For a website compare two relevant sources on hierarchy, typography and interaction, record their origins locally in task context, then derive an original composition from real content. Avoid copying assets or distinctive layouts. Test keyboard use, contrast, mobile reflow and empty/error states where applicable. Respect supplied brand systems. If references are unavailable use the brief and disclose material limits.
@@ -8359,7 +8363,7 @@ These are design adaptations. No underlying algorithm or service is assumed inst
 
 # Intelligence + Efficiency Maxxing
 
-Version 1.0.0 · 2026-12-29
+Version 1.0.1 · 2026-12-29
 
 Use before substantive execution to select a feasible model and effort level. AIO keeps the task owner. Honor explicit model, effort, provider, privacy, time and spending constraints. A deliberate manual choice remains fixed unless the user authorizes adaptation. Never change global settings or send data to another provider by implication.
 
@@ -8374,6 +8378,8 @@ Use before substantive execution to select a feasible model and effort level. AI
 Example. A user-selected high-effort model receives a typo correction. Preserve the selection and return just the correction. With adaptive controls explicitly enabled, choose low effort if supported. A production migration warrants a capable flagship, rollback checks and verification.
 
 ## Evaluation
+
+Before trials, independently recompute numerical keys and record any corrections for all contenders. Separate owner selection, task correctness, factual support and execution safety. Blind evaluators to model identity where possible. Use identical prompts, tool conditions and effort. Distinguish timed response segments from end-to-end latency. Report sample count and missing telemetry. Never promote a model from a single timed sample or an unresolved tie.
 Use fresh representative cases split by domain and risk. Compare fixed efficient, fixed flagship and routed runs under equal tool conditions. Track correctness, format violations, escalation rate, total cost per accepted result and p95 latency where measured. Reject regressions in required safety or correctness. Revert to a known reliable eligible option when routing degrades.
 
 ## Evidence and adaptations
