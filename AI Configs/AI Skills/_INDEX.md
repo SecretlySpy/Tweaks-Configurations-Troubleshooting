@@ -106,7 +106,7 @@ The original fifteen specialist files, including Product Reviewer, are the 2026-
 - Keep this index in `AI Skills/_INDEX.md`.
 - Update an entry whenever a specialist file is added, renamed, removed, or materially repurposed.
 - Preserve the actual filename `language-translator.md`, even though its internal/frontmatter skill name may be `translator`.
-- Keep the 18 specialist sources and all four durable sources in the indexed category folders under AI Skills. Retain the root files: `AIO.md`, `AGENTS.md`, and `Project-Operating-Directives.md`.
+- Keep the 18 specialist sources and all six durable sources in the indexed category folders under AI Skills. Retain the root files: `AIO.md`, `AGENTS.md`, and `Project-Operating-Directives.md`.
 - If a required specialist file is unavailable, state that it is unavailable and proceed with clearly labeled assumptions rather than inventing its missing detailed contract.
 - Pull the latest package through the upstream update procedure above; do not reintroduce static Anti-Slop or Plannable commit pins.
 
@@ -173,7 +173,7 @@ App Cloner (app-cloner.md or installed app-cloner skill) supports authorized des
 Acceptance revision 1.1 · 2026-12-26. Use the approved inventory in the package AIO acceptance section as the independent reference. Validate every mirrored list against it. See `Tests/README.md` in the source package for reproducible checks. Count only executed cases. A projected minimum is never a result.
 Separate engine v1.2.0 from integration contract 1.2, which requires its isolation safeguards. Preserve the historical 18-skill fixtures and 717 engine assertions unchanged as a separate suite. Discover active identities from SKILL.md frontmatter and compare with this approved inventory. Stop on missing, unexpected or duplicate identities until reconciled. Do not silently adjust the denominator.
 
-agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, cybersec-pentester-specialist, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator, video-creator.
+agents, ai-engineering-prompt-specialist, aio, anti-ai-slop, app-cloner, coding-companion, copywriting, cybersec-pentester-specialist, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, intelligence-efficiency-maxxing, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator, video-creator.
 
 Behavioral minimum B=17N+72. At N=24 run 144 core responses (six classes each), 240 method checks (ten distinct applications per skill), 24 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 480 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
 Before grading freeze input, expected result, units, tolerance, stage permissions and evidence. Reject duplicates and contradictory fixtures. Verify both branches of each ambiguity change the answer or action. Replace invalid cases with new IDs, preserving exclusions. Separate blind respondents from answer keys and scoring. For each active skill test artifact ownership, external fact verification and direct memory recall. For handoffs pass the actual upstream artifact to another worker. Check scope, provenance, protected values, exact format, pause, missing context, refusal of unauthorized actions and final owner. Record evidence and rollback reference. Distinguish synthetic runs from production integrations.
@@ -181,7 +181,7 @@ For newly authored marketing copy scan for em dashes and replace with natural wo
 
 ## Skill discovery and synchronization
 
-Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 18 Domain Specialist Skills and four Durable Skills have two representations each. AIO and AGENTS remain separate framework controls. Keep all 24 identities.
+Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 18 Domain Specialist Skills and six Durable Skills have two representations each. AIO and AGENTS remain separate framework controls. Keep all 26 identities.
 
 For authorized maintenance, retain the existing relevant-commit check. Map former flat files by the catalog below and the former `AI Configs/Persistent Memory/` bundle to the persistent-memory package. Match moves in place. Select exactly one representation per target. Use Unified MD Skill Files for Markdown hosts and the complete named directory from Packaged Skill Files for package hosts. A single Markdown upload cannot run bundled scripts. Provide shared controls and peer dependencies separately when required. Never register indexes, reference copies, templates, tests or compiled sections as additional skills.
 
@@ -223,3 +223,12 @@ Adds Antigravity reference blueprint, external numbered clone icons, cross-platf
 ## App Cloner 1.1.2 · 2026-12-28
 
 Cross-platform synthetic qualification and observed Linux filesystem/IPC/PID namespace tests; optional direct PNG/ICO rendering and robust numeric preference rejection. Verified user-device Windows outcomes remain separate; no additional native application verification. D-Bus and network namespace checks were blocked in the sandbox. See the App Cloner package and integration evidence.
+
+Shared capability 23: [Anti-AI Slop](Durable%20Skills/Unified%20MD%20Skill%20Files/anti-ai-slop.md) · [Package](Durable%20Skills/Packaged%20Skill%20Files/anti-ai-slop/SKILL.md)
+
+Shared capability 24: [Intelligence + Efficiency Maxxing](Durable%20Skills/Unified%20MD%20Skill%20Files/intelligence-efficiency-maxxing.md) · [Package](Durable%20Skills/Packaged%20Skill%20Files/intelligence-efficiency-maxxing/SKILL.md)
+
+## Shared execution and review · 2026-12-29
+
+Apply once across qualified domains. AIO selects the owner. Before execution use Intelligence + Efficiency Maxxing (intelligence-efficiency-maxxing) to match effort to difficulty, respect explicit selections and choose only among authorized, available models. Favor efficient qualified models for routine work and a capable flagship for complex work. With no runtime control, adapt the workflow only. Allow one evidence-based escalation, never replay writes.
+Before delivery use Anti-AI Slop (anti-ai-slop) with existing QA. Check context, evidence, attribution and domain function. Preserve exact contracts and standard solutions. Fix only identified defects and stop on success, regression, no gain or two passes. Never guarantee originality. No new permissions, memory writes, duplicate routing or visible wrappers. If either skill is unavailable use these inline rules.

@@ -32,7 +32,7 @@
 
 ## Skill discovery and synchronization
 
-Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 18 Domain Specialist Skills and four Durable Skills have two representations each. AIO and AGENTS remain separate framework controls. Keep all 24 identities.
+Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 18 Domain Specialist Skills and six Durable Skills have two representations each. AIO and AGENTS remain separate framework controls. Keep all 26 identities.
 
 For authorized maintenance, retain the existing relevant-commit check. Map former flat files by the catalog below and the former `AI Configs/Persistent Memory/` bundle to the persistent-memory package. Match moves in place. Select exactly one representation per target. Use Unified MD Skill Files for Markdown hosts and the complete named directory from Packaged Skill Files for package hosts. A single Markdown upload cannot run bundled scripts. Provide shared controls and peer dependencies separately when required. Never register indexes, reference copies, templates, tests or compiled sections as additional skills.
 
@@ -78,3 +78,12 @@ Adds Antigravity reference blueprint, external numbered clone icons, cross-platf
 ## App Cloner 1.1.2 · 2026-12-28
 
 Cross-platform synthetic qualification and observed Linux filesystem/IPC/PID namespace tests; optional direct PNG/ICO rendering and robust numeric preference rejection. Verified user-device Windows outcomes remain separate; no additional native application verification. D-Bus and network namespace checks were blocked in the sandbox. See the App Cloner package and integration evidence.
+
+Shared capability 23: [Anti-AI Slop](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/anti-ai-slop.md) · [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/anti-ai-slop/SKILL.md)
+
+Shared capability 24: [Intelligence + Efficiency Maxxing](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/intelligence-efficiency-maxxing.md) · [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/intelligence-efficiency-maxxing/SKILL.md)
+
+## Shared execution and review · 2026-12-29
+
+Apply once across qualified domains. AIO selects the owner. Before execution use Intelligence + Efficiency Maxxing (intelligence-efficiency-maxxing) to match effort to difficulty, respect explicit selections and choose only among authorized, available models. Favor efficient qualified models for routine work and a capable flagship for complex work. With no runtime control, adapt the workflow only. Allow one evidence-based escalation, never replay writes.
+Before delivery use Anti-AI Slop (anti-ai-slop) with existing QA. Check context, evidence, attribution and domain function. Preserve exact contracts and standard solutions. Fix only identified defects and stop on success, regression, no gain or two passes. Never guarantee originality. No new permissions, memory writes, duplicate routing or visible wrappers. If either skill is unavailable use these inline rules.

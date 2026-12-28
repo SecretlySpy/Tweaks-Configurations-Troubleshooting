@@ -7,7 +7,7 @@ skills = BASE / 'AI Skills'
 remote = 'https://github.com/SecretlySpy/Tweaks-Configurations-Troubleshooting/blob/main/AI%20Configs/'
 write = sys.argv[1:] == ['--write']
 sources = sorted(skills.glob('*/Unified MD Skill Files/*.md'))
-paths = {p.name: quote(str(p.relative_to(BASE))) for p in sources}
+paths = {p.name: quote(p.relative_to(BASE).as_posix()) for p in sources}
 
 
 def verify(path, data):
@@ -77,7 +77,7 @@ for p in sources:
     if name in ('persistent-memory', 'permission-asker'):
         if text.split('\n---\n', 1)[1] not in (BASE / 'master_command.md').read_text(encoding='utf-8'):
             raise ValueError(f'Compilation drift in {name}')
-    if name == 'permission-asker':
+    if name in ('permission-asker', 'anti-ai-slop', 'intelligence-efficiency-maxxing'):
         verify(folder / 'SKILL.md', text.encode())
         continue
     if name == 'persistent-memory':

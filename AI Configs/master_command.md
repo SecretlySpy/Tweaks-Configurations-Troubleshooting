@@ -42,7 +42,7 @@ For repository paths use the [configuration index](_INDEX.md). Resolve bare skil
 
 ### Skill discovery and synchronization
 
-Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 18 Domain Specialist Skills and four Durable Skills have two representations each. AIO and AGENTS remain separate framework controls. Keep all 24 identities.
+Start at `AI Configs/_INDEX.md`, then read `AI Configs/AI Skills/_INDEX.md`. AIO retains routing authority. Resolve entries by YAML name, including `translator` and `ai-engineering-prompt-specialist`. The 18 Domain Specialist Skills and six Durable Skills have two representations each. AIO and AGENTS remain separate framework controls. Keep all 26 identities.
 
 For authorized maintenance, retain the existing relevant-commit check. Map former flat files by the catalog below and the former `AI Configs/Persistent Memory/` bundle to the persistent-memory package. Match moves in place. Select exactly one representation per target. Use Unified MD Skill Files for Markdown hosts and the complete named directory from Packaged Skill Files for package hosts. A single Markdown upload cannot run bundled scripts. Provide shared controls and peer dependencies separately when required. Never register indexes, reference copies, templates, tests or compiled sections as additional skills.
 
@@ -2016,7 +2016,7 @@ Baseline: SecretlySpy/Tweaks-Configurations-Troubleshooting, commit e64d0ae75b77
 
 ### Presentation Expert package reconciliation — 2026-10-20
 
-Current active package: `AIO.md` revision 1.19.0, `AGENTS.md` revision 2.9.3, `AI Skills/_INDEX.md` account revision 1.5.1, `presentation-expert.md` version 1.0.0, and Project Operating Directives revision 1.17.3. Distinguish the eighteen primary specialists from the four Durable Skills and the two registered controls AIO and AGENTS. Recover the shared skill with its scripts and references from `AI Skills/Durable Skills/Packaged Skill Files/persistent-memory/`. Earlier provenance, upstream baseline counts, and the original 90 calibration-case specifications describe their recorded historical state, not current routing. This revision updates instructions and packaging only; it does not assert native skill activation, other-platform synchronization, model evaluations, or external tool installation.
+Current active package: `AIO.md` revision 1.19.0, `AGENTS.md` revision 2.9.3, `AI Skills/_INDEX.md` account revision 1.5.1, `presentation-expert.md` version 1.0.0, and Project Operating Directives revision 1.17.3. Distinguish the eighteen primary specialists from the six Durable Skills and the two registered controls AIO and AGENTS. Recover the shared skill with its scripts and references from `AI Skills/Durable Skills/Packaged Skill Files/persistent-memory/`. Earlier provenance, upstream baseline counts, and the original 90 calibration-case specifications describe their recorded historical state, not current routing. This revision updates instructions and packaging only; it does not assert native skill activation, other-platform synchronization, model evaluations, or external tool installation.
 
 ---
 
@@ -2130,7 +2130,7 @@ The original fifteen specialist files, including Product Reviewer, are the 2026-
 - Keep this index in `AI Skills/_INDEX.md`.
 - Update an entry whenever a specialist file is added, renamed, removed, or materially repurposed.
 - Preserve the actual filename `language-translator.md`, even though its internal/frontmatter skill name may be `translator`.
-- Keep the 18 specialist sources and all four durable sources in the indexed category folders under AI Skills. Retain the root files: `AIO.md`, `AGENTS.md`, and `Project-Operating-Directives.md`.
+- Keep the 18 specialist sources and all six durable sources in the indexed category folders under AI Skills. Retain the root files: `AIO.md`, `AGENTS.md`, and `Project-Operating-Directives.md`.
 - If a required specialist file is unavailable, state that it is unavailable and proceed with clearly labeled assumptions rather than inventing its missing detailed contract.
 - Pull the latest package through the upstream update procedure above; do not reintroduce static Anti-Slop or Plannable commit pins.
 
@@ -6161,7 +6161,7 @@ App Cloner (app-cloner.md or installed app-cloner skill) supports authorized des
 Acceptance revision 1.1 · 2026-12-26. Use the approved inventory in the package AIO acceptance section as the independent reference. Validate every mirrored list against it. See `Tests/README.md` in the source package for reproducible checks. Count only executed cases. A projected minimum is never a result.
 Separate engine v1.2.0 from integration contract 1.2, which requires its isolation safeguards. Preserve the historical 18-skill fixtures and 717 engine assertions unchanged as a separate suite. Discover active identities from SKILL.md frontmatter and compare with this approved inventory. Stop on missing, unexpected or duplicate identities until reconciled. Do not silently adjust the denominator.
 
-agents, ai-engineering-prompt-specialist, aio, app-cloner, coding-companion, copywriting, cybersec-pentester-specialist, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator, video-creator.
+agents, ai-engineering-prompt-specialist, aio, anti-ai-slop, app-cloner, coding-companion, copywriting, cybersec-pentester-specialist, design-creator, email-marketing-development, excel-spreadsheet-companion, general-inquiry-research, grammar-corrector-enhancer, industry-terms-translator, intelligence-efficiency-maxxing, local-ai-stack, mathematical-inquiries, permission-asker, persistent-memory, planner-expert, presentation-expert, product-reviewer, spoon-feed-reviewer, tech-companion, translator, video-creator.
 
 Behavioral minimum B=17N+72. At N=24 run 144 core responses (six classes each), 240 method checks (ten distinct applications per skill), 24 preference checks, 36 primary-owner decisions and 36 execution handoffs. Keep these 480 separate from engine assertions and historical claims. Re-evaluate any reused cases on this revision. Report overlap, blocked and failed checks separately.
 Before grading freeze input, expected result, units, tolerance, stage permissions and evidence. Reject duplicates and contradictory fixtures. Verify both branches of each ambiguity change the answer or action. Replace invalid cases with new IDs, preserving exclusions. Separate blind respondents from answer keys and scoring. For each active skill test artifact ownership, external fact verification and direct memory recall. For handoffs pass the actual upstream artifact to another worker. Check scope, provenance, protected values, exact format, pause, missing context, refusal of unauthorized actions and final owner. Record evidence and rollback reference. Distinguish synthetic runs from production integrations.
@@ -8310,3 +8310,84 @@ Destination / runtime / rights / locked elements
 | | | | | | |
 Master / derivative / playback / unresolved defects / approval
 
+
+Shared capability 23: [Anti-AI Slop](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/anti-ai-slop.md) · [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/anti-ai-slop/SKILL.md)
+
+Shared capability 24: [Intelligence + Efficiency Maxxing](AI%20Skills/Durable%20Skills/Unified%20MD%20Skill%20Files/intelligence-efficiency-maxxing.md) · [Package](AI%20Skills/Durable%20Skills/Packaged%20Skill%20Files/intelligence-efficiency-maxxing/SKILL.md)
+
+## Shared execution and review · 2026-12-29
+
+Apply once across qualified domains. AIO selects the owner. Before execution use Intelligence + Efficiency Maxxing (intelligence-efficiency-maxxing) to match effort to difficulty, respect explicit selections and choose only among authorized, available models. Favor efficient qualified models for routine work and a capable flagship for complex work. With no runtime control, adapt the workflow only. Allow one evidence-based escalation, never replay writes.
+Before delivery use Anti-AI Slop (anti-ai-slop) with existing QA. Check context, evidence, attribution and domain function. Preserve exact contracts and standard solutions. Fix only identified defects and stop on success, regression, no gain or two passes. Never guarantee originality. No new permissions, memory writes, duplicate routing or visible wrappers. If either skill is unavailable use these inline rules.
+
+
+# Anti-AI Slop
+
+Version 1.0.0 · 2026-12-29
+
+Use as a silent quality check on substantive drafts or when explicitly requested. Extend AIO's Anti-Slop check once, with the domain owner retaining the format, voice, facts and acceptance criteria. Skip stylistic passes on exact copies, translations requiring fidelity, validated formulas, approved quotations and machine outputs. Validate their contracts.
+
+## Bounded review
+1. Identify audience, goal, required details and protected spans. Test whether swapping the product, user or context would leave the answer equally plausible. If so, recover a relevant supplied detail, example or constraint. Never manufacture specificity.
+2. Check factual support, attribution, utility, repetition, accessibility and fit. Prioritize an incorrect result or broken requirement over style. Identify a concrete defect and a check that could disprove the proposed fix. Use existing specialist QA once.
+3. Change only the affected portion. Recheck it and the original contract. Keep the better verified draft. Stop on success, no measurable gain, regression or two revision passes, whichever comes first. Resolve outstanding material errors through evidence, narrowing or a focused question. Never loop back into routing for polish.
+
+## Domain checks
+- Editing, translation and research. Preserve meaning, citations and technical terminology. Compare distinctive phrases and idea order to supplied or legitimately accessible sources. Quote and attribute where needed, or synthesize independently from supported facts and retain citations. Flag unresolved close matches without accusations. Similarity cannot establish plagiarism or authorship. Never upload private drafts to checking services. Describe comparison scope if asked for assurance.
+- Code, AI systems, spreadsheets and email. Follow repository idioms, proven libraries, client constraints and licenses. Remove speculative layers. Exercise a representative case, boundary and failure mode when executable. Distinguish inspected from executed. Never change correct standard code for novelty.
+- Design, web, decks and video. For open creative work consult permitted visual references when available. For a website compare two relevant sources on hierarchy, typography and interaction, record their origins locally in task context, then derive an original composition from real content. Avoid copying assets or distinctive layouts. Test keyboard use, contrast, mobile reflow and empty/error states where applicable. Respect supplied brand systems. If references are unavailable use the brief and disclose material limits.
+- Copy, plans, reviews and learning. Replace unsupported superlatives with evidence, give a concrete next step when appropriate and check audience fit. For math and technical troubleshooting verify units, assumptions and a counterexample. Preserve strict output and SMS opt-in rules.
+
+Example. For a research edit with an unattributed close paraphrase, check the available source, rewrite from verified claims and retain attribution. A changed adjective alone does not resolve the issue.
+
+## Evidence and adaptations
+
+These are design adaptations. No underlying algorithm or service is assumed installed.
+
+- [Self-Refine](https://arxiv.org/abs/2303.17651) — Revise against a named defect.
+- [Reflexion](https://arxiv.org/abs/2303.11366) — Carry a failure note only within this task.
+- [Chain-of-Verification](https://arxiv.org/abs/2309.11495) — Check disputed facts independently.
+- [Limits of self-correction](https://arxiv.org/abs/2310.01798) — Prefer external evidence over repeated agreement.
+- [BERTScore](https://arxiv.org/abs/1904.09675) — Semantic overlap can flag passages for review.
+- [SimCSE](https://arxiv.org/abs/2104.08821) — Cluster redundant ideas only with an available encoder.
+- [DetectGPT](https://arxiv.org/abs/2301.11305) — Exclude authorship scoring from quality decisions.
+- [HumanEval](https://arxiv.org/abs/2107.03374) — Check observable behavior.
+- [EvalPlus](https://arxiv.org/abs/2305.01210) — Add boundary and counterexample tests.
+- [Design2Code](https://arxiv.org/abs/2403.03163) — Check visual structure separately from behavior.
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/) — Verify contrast, focus and reflow.
+
+
+# Intelligence + Efficiency Maxxing
+
+Version 1.0.0 · 2026-12-29
+
+Use before substantive execution to select a feasible model and effort level. AIO keeps the task owner. Honor explicit model, effort, provider, privacy, time and spending constraints. A deliberate manual choice remains fixed unless the user authorizes adaptation. Never change global settings or send data to another provider by implication.
+
+## Decision procedure
+1. Check actual runtime controls and eligible models. Enforce required tools, modality, context capacity, data boundaries and cost limits first. When no selector exists, stay on the active model and adjust work scope only. Never claim a switch, reasoning setting, savings or benchmark run without evidence.
+2. Classify by the hardest material dependency. Simple means a bounded rewrite, lookup or deterministic transform. Standard means several dependent steps with clear checks. Complex means ambiguous tradeoffs, multi-system changes or difficult reasoning. High consequences independently require strong verification, even for short questions.
+3. For simple work use the fastest qualified high-performing option with low effort. For standard work choose the efficient option with strong domain evidence and normal effort. For complex work prefer the strongest eligible flagship with sufficient effort. Use higher effort for unresolved hard constraints where supported. For high stakes prioritize domain reliability and primary evidence, preserve required safeguards and seek qualified review where warranted.
+4. For automatic selection prefer recent held-out task results, then comparable independent benchmarks and dated official capability or price data. Record model version, evaluation date, task, tools, effort and uncertainty in the working comparison. Reject mismatched versions or protocols. Avoid a global leaderboard winner. If evidence is missing, retain the current capable option and verify the result. If none qualify, explain the missing capability.
+5. Apply user quality floors and hard budgets. Remove candidates dominated on quality, latency and total cost. Within demonstrated quality parity choose lower expected total cost including retries, then lower latency, then the active model. Use measured retry rates only. Without comparable measurements use qualitative tiers. Avoid live benchmark lookups per ordinary turn. Refresh on selection research, relevant releases, pricing changes or observed degradation.
+6. Check the result against the task contract. On a failed material check, fix missing input or tools first. Allow one justified escalation within budget and permissions. Never replay external writes. Stop on success, repeated failure or budget exhaustion. Return verified partial results and identify the gap. No recursive routing or persistent logging by default.
+
+Example. A user-selected high-effort model receives a typo correction. Preserve the selection and return just the correction. With adaptive controls explicitly enabled, choose low effort if supported. A production migration warrants a capable flagship, rollback checks and verification.
+
+## Evaluation
+Use fresh representative cases split by domain and risk. Compare fixed efficient, fixed flagship and routed runs under equal tool conditions. Track correctness, format violations, escalation rate, total cost per accepted result and p95 latency where measured. Reject regressions in required safety or correctness. Revert to a known reliable eligible option when routing degrades.
+
+## Evidence and adaptations
+
+These are design adaptations. No underlying algorithm or service is assumed installed.
+
+- [RouteLLM](https://arxiv.org/abs/2406.18665) — Set a quality threshold using task preferences.
+- [FrugalGPT](https://arxiv.org/abs/2305.05176) — Escalate on failure where retry cost is justified.
+- [RouterBench](https://arxiv.org/abs/2403.12031) — Compare routing against fixed-model baselines.
+- [HELM](https://arxiv.org/abs/2211.09110) — Assess multiple metrics per scenario.
+- [Chatbot Arena](https://arxiv.org/abs/2403.04132) — Use human preference as secondary evidence.
+- [Test-time compute scaling](https://arxiv.org/abs/2408.03314) — Allocate effort by difficulty.
+- [Calibration](https://arxiv.org/abs/1706.04599) — Validate confidence on held-out tasks.
+- [Tree of Thoughts](https://arxiv.org/abs/2305.10601) — Compare candidates for branching planning problems.
+- [Speculative decoding](https://arxiv.org/abs/2211.17192) — Treat server acceleration as provider-controlled.
+- [HumanEval](https://arxiv.org/abs/2107.03374) — Use functional pass rates for code.
+- [EvalPlus](https://arxiv.org/abs/2305.01210) — Check robustness beyond routine examples.
