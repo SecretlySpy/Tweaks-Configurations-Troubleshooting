@@ -7,7 +7,10 @@ from registry import BASE, check, identity
 
 def build(root):
     names = check(BASE)
-    root.mkdir(parents=True, exist_ok=False)
+    if root.exists():
+        raise FileExistsError(f"Export destination already exists: {root}")
+    root.parent.mkdir(parents=True, exist_ok=True)
+    root.mkdir(exist_ok=False)
     directives = BASE / "Project-Operating-Directives.md"
     skills = BASE / "AI Skills"
     sources = {identity(p): p for p in skills.glob("*/Unified MD Skill Files/*.md") if p.name != "_INDEX.md"}
@@ -33,4 +36,6 @@ def build(root):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: python -B Tests/export.py NEW_EXPORT_DIRECTORY")
     build(Path(sys.argv[1]))
