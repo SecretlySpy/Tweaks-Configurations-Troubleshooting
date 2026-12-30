@@ -1,5 +1,6 @@
 ---
 title: Repository map
+description: Find the original operating-system guides, app configuration files, and website build notes.
 sources:
   - README.md
 keywords: [repository, directory, original sources, knowledge base, evidence]

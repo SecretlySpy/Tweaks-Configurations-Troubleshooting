@@ -1,5 +1,6 @@
 # Tweaks-Configurations-Troubleshooting
 
+A curated operational repository containing customized operating system optimizations (Windows, Linux, Android/Termux), application and extension configuration exports, hardware and router tuning walkthroughs and troubleshooting manuals.
 
 > **Use at your own risk.** Many scripts and registry modifications directly alter operating system kernels, services, security boundaries, and filesystem states. Always back up system registries, export configurations, and create restore points prior to applying modifications.
 
@@ -7,12 +8,8 @@
 
 ## Repository Overview
 
-
 ```
 Tweaks-Configurations-Troubleshooting/
-│   ├── _INDEX.md                                  # Configuration and migration map
-│   ├── Tests/                                     # Registry, export and acceptance checks
-│   └── Project Guidelines/                        # Canonical project documentation templates
 ├── Setups/                                        # Core system tweaks and configurations
 │   ├── OS Environment/
 │   │   ├── Android/                               # Xiaomi ADB debloat lists & Termux tooling
@@ -20,6 +17,7 @@ Tweaks-Configurations-Troubleshooting/
 │   │   └── Windows/                               # Windows batch scripts, registry tweaks, and guides
 │   ├── Programming Related/                       # Developer tool troubleshooting & setups
 │   └── Softwares_Apps_Extensions Configurations/  # App profiles, adblock rules, browser flags, router setup
+├── knowledge-base/                                # Technical Resources website
 ├── docs-audit/                                    # Content completeness audit & verification reports
 ├── CLI                                            # Quick-reference terminal cheatsheet
 ├── LICENSE                                        # MIT License
@@ -111,6 +109,7 @@ graph LR
 
 ## Detailed Documentation Links
 
+- **Technical Analysis & Compatibility Matrix:** Refer to [`Technical Notes.md`](Technical%20Notes.md) for full static analysis, detailed per-script inputs/outputs, QA findings, defect repairs, and risk ratings.
 - **Execution & Setup Walkthrough:** Refer to [`Tech Stack Setup Guide.md`](Tech%20Stack%20Setup%20Guide.md) for step-by-step instructions on setting execution policies, applying batch/PowerShell/registry files, using ADB on Android, executing Linux sysctl commands, and importing software configuration profiles.
 - **CLI Cheatsheet:** Refer to [`CLI`](CLI) for command-line file manipulation and navigation quick references.
 

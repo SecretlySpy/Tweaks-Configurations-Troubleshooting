@@ -177,6 +177,7 @@ The pre-edit ZIP is `work/docs-site-content-baseline.zip` beside the clone. The 
 The protected-path diff exited **0** with empty output. The working-tree check also returned an empty diff. The website build updates provenance metadata at build time. Its generated changes were discarded from the working tree after verification.
 
 ```text
+git diff --exit-code docs-site-ux-audit-baseline HEAD -- Setups "README.md" "Tech Stack Setup Guide.md" "Technical Notes.md" CLI knowledge-base/src/content knowledge-base/src/data knowledge-base/public knowledge-base/scripts knowledge-base/tests ":(glob)**/*.mjs"
 ```
 
 All seven `.reg` files are byte-identical to the baseline in Git. Five have UTF-16 LE BOMs. `Enable Windows Security.reg` and `Disable Windows Security.reg` lack that BOM in the baseline.

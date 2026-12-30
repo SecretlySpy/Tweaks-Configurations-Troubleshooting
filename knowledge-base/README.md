@@ -58,3 +58,4 @@ Do not execute migrated operating-system commands as part of website QA.
 | `tests/` | Unit, security-boundary, local-state, accessibility, and browser-flow checks |
 | `Project Guidelines/` | Scope, architecture, verification, decisions, setup, and handover records |
 
+Start with [AI Documentation Notes](Project%20Guidelines/AI%20Documentation%20Notes.md) for the authoritative record map.

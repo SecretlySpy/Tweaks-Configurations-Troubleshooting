@@ -262,5 +262,6 @@ The initial visual and content-fidelity audit and remediation for the **Technica
 
 A follow-up refresh on branch `docs-site-ux-audit` addressed the remaining fidelity gaps documented in [`docs-audit/MISSING_CONTENT_REPORT.md`](../../docs-audit/MISSING_CONTENT_REPORT.md) while keeping existing extracted guide wording and generated transcripts intact:
 
+- **Six standalone Reference pages (`/reference/`):** Added curated web references for `CLI`, `README.md`, `Tech Stack Setup Guide.md`, `How to add Brave Search on other Browsers.txt`, and `Enforce Extension on Google Chrome.txt`.
 - **Seven guide-attached companion sections (`src/content/companions/`):** Added numbered procedures, power-scheme handling, an updated three-plan comparison, a chapter map and two Power Slider figures for `Power Option Guides.pdf`, and screenshot maps for the driver-blocking and n8n guides. The [QA follow-up](../../docs-audit/MISSING_CONTENT_REPORT.md#qa-follow-up) records the restored PowerShell/CMD table structure and the status of the ten original Windows troubleshooting hyperlinks.
 - **Privacy & documentation hygiene:** Kept private router assets (`Xiaomi AX6000`) and withheld operational files behind existing review boundaries, preserved GitHub Pages build configuration in `astro.config.mjs`, and removed hosted Pages URL mentions from repository documentation.

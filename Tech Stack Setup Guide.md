@@ -6,6 +6,7 @@ A reproducible onboarding and operational guide for executing the scripts, impor
 
 ## 1. System Orientation & Tech Stack Reference
 
+This repository is a curated operational library of system optimizations and configuration exports. The runtime environment spans native operating system utilities, shell runtimes and declarative formats.
 
 ### Prerequisite & Utility Matrix
 
@@ -274,9 +275,6 @@ All application profiles are located in:
 
 ---
 
-
-This repository contains multi-model orchestration protocols designed for autonomous IDE agents.
-
 ---
 
 ## 4. File Type Handling & Risk Tier Matrix
@@ -289,6 +287,7 @@ This repository contains multi-model orchestration protocols designed for autono
 | **`.pow`** | Power Scheme Archive | `powercfg -import` | **Minor** (Power Profile Management) | Delete imported scheme via `powercfg -delete` |
 | **`.json` / `.ini` / `.cfg`** | App Configuration | User-driven application import | **Minor** (Application-scoped settings) | Reversible via application default reset |
 | **`.txt`** | Text Command Recipes | Manual operator copy-paste | **Minor** to **Major** (depending on command) | Manual command-level reversal |
+| **`.md`** | Documentation | Read by operators | **None** (Static Documentation) | Git version control |
 
 ---
 
