@@ -227,3 +227,17 @@ Plain-text command recipes and optimization procedures targeting Debian, Ubuntu,
 
 ---
 
+## 7. Maintaining setup scripts
+
+1. **Scope of Executable Code:** Executable logic resides primarily in `Setups/OS Environment/Windows/Tweaks for Windows/`. Focus deep static and dynamic testing on this directory when changes occur.
+2. **Encoding Discipline:**
+   - Registry files (`TakeControl.reg`, `TakeControl (Revert).reg`, `Enable/Disable Windows Update.reg`) must strictly retain **UTF-16 LE with BOM**.
+   - Batch scripts must be saved in **ASCII or UTF-8 without BOM** with **CRLF** line endings.
+   - Shell scripts and text guides must use **UTF-8 with LF** line endings.
+3. **Compatibility Safeguards:**
+   - Any script targeting Windows 10/11 features must incorporate the standard numeric `ver` detection block and exit cleanly on unsupported versions.
+   - Never remove rollback / undo scripts (`Uncompact Windows.bat`, `TakeControl (Revert).reg`).
+4. **Documentation Sync:** When modifying scripts or adding configurations, update:
+   - `README.md` (directory map, security disclosures, and navigation).
+   - `Technical Notes.md` (uniform fields: Purpose, Inputs, Outputs, Dependencies, Behavior, compatibility matrix).
+   - `Tech Stack Setup Guide.md` (operator execution workflows, prerequisites, and diagnostics).
